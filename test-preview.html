@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Preview Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f3f4f6;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 200px);
+        }
+        .controls {
+            background: #f9fafb;
+            padding: 2rem;
+            border-right: 1px solid #e5e7eb;
+            overflow-y: auto;
+        }
+        .control-group {
+            margin-bottom: 2rem;
+        }
+        .control-group h3 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.625rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+        input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        input[type="range"] {
+            width: 100%;
+        }
+        select {
+            width: 100%;
+            padding: 0.625rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background: white;
+        }
+        .preview-area {
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        #status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        #status.connected { color: #10b981; background: #f0fdf4; }
+        #status.error { color: #ef4444; background: #fef2f2; }
+        #status.loading { color: #f59e0b; background: #fffbeb; }
+        #previewFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .button {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Real-time Preview Test</h1>
+            <p>Test the Builder API integration</p>
+        </div>
+        
+        <div class="content">
+            <div class="controls">
+                <div class="control-group">
+                    <h3>Template</h3>
+                    <div class="form-group">
+                        <label>Select Template</label>
+                        <select id="templateSelect">
+                            <option value="templates/modern.html">Modern</option>
+                            <option value="templates/minimal.html">Minimal</option>
+                            <option value="templates/creative.html">Creative</option>
+                            <option value="templates/elegant.html">Elegant</option>
+                            <option value="templates/professional.html">Professional</option>
+                        </select>
+                    </div>
+                    <button class="button" onclick="loadSelectedTemplate()">Load Template</button>
+                </div>
+                
+                <div class="control-group">
+                    <h3>Personal Info</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" value="John Doe" onkeyup="updateContent('fullName', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" id="jobTitle" value="Full Stack Developer" onkeyup="updateContent('jobTitle', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" value="john@example.com" onkeyup="updateContent('email', this.value)">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>Theme Colors</h3>
+                    <div class="form-group">
+                        <label>Primary Color</label>
+                        <input type="color" id="primaryColor" value="#6366f1" onchange="updateTheme()">
+                    </div>
+                    <div class="form-group">
+                        <label>Secondary Color</label>
+                        <input type="color" id="secondaryColor" value="#8b5cf6" onchange="updateTheme()">
+                    </div>
+                    <div class="form-group">
+                        <label>Background Color</label>
+                        <input type="color" id="bgColor" value="#ffffff" onchange="updateTheme()">
+                    </div>
+                    <div class="form-group">
+                        <label>Text Color</label>
+                        <input type="color" id="textColor" value="#1f2937" onchange="updateTheme()">
+                    </div>
+                    <div class="form-group">
+                        <label>Border Radius: <span id="borderRadiusValue">8px</span></label>
+                        <input type="range" id="borderRadius" min="0" max="24" value="8" oninput="document.getElementById('borderRadiusValue').textContent=this.value+'px'; updateTheme()">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>Sections</h3>
+                    <div class="form-group">
+                        <label><input type="checkbox" checked onchange="toggleSection('about', this.checked)"> About</label>
+                        <label><input type="checkbox" checked onchange="toggleSection('skills', this.checked)"> Skills</label>
+                        <label><input type="checkbox" checked onchange="toggleSection('experience', this.checked)"> Experience</label>
+                        <label><input type="checkbox" checked onchange="toggleSection('projects', this.checked)"> Projects</label>
+                        <label><input type="checkbox" checked onchange="toggleSection('contact', this.checked)"> Contact</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-area">
+                <div id="status" class="loading">Initializing...</div>
+                <iframe id="previewFrame"></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/js/builder-connector.js"></script>
+    <script>
+        let connector = null;
+        
+        // Initialize connector
+        document.addEventListener('DOMContentLoaded', () => {
+            connector = window.builderConnector;
+            const previewFrame = document.getElementById('previewFrame');
+            connector.init(previewFrame);
+            
+            // Load initial template
+            setTimeout(() => {
+                loadSelectedTemplate();
+            }, 500);
+        });
+        
+        // Listen for connection status
+        window.addEventListener('builder-connected', () => {
+            document.getElementById('status').textContent = '✓ Connected';
+            document.getElementById('status').className = 'connected';
+        });
+        
+        window.addEventListener('builder-error', (e) => {
+            document.getElementById('status').textContent = '✗ Error';
+            document.getElementById('status').className = 'error';
+        });
+        
+        // Load selected template
+        function loadSelectedTemplate() {
+            const templatePath = document.getElementById('templateSelect').value;
+            const status = document.getElementById('status');
+            status.textContent = 'Loading...';
+            status.className = 'loading';
+            
+            const portfolioData = {
+                fullName: document.getElementById('fullName').value,
+                jobTitle: document.getElementById('jobTitle').value,
+                email: document.getElementById('email').value,
+                bio: 'Passionate developer with expertise in modern web technologies.',
+                phone: '+1 234 567 8900',
+                location: 'San Francisco, CA',
+                linkedin: 'https://linkedin.com/in/johndoe',
+                github: 'https://github.com/johndoe'
+            };
+            
+            connector.loadTemplate(templatePath, portfolioData);
+        }
+        
+        // Update content
+        function updateContent(key, value) {
+            if (connector && connector.isTemplateReady()) {
+                connector.updateContent(key, value);
+            }
+        }
+        
+        // Update theme
+        function updateTheme() {
+            if (!connector || !connector.isTemplateReady()) return;
+            
+            const theme = {
+                primaryColor: document.getElementById('primaryColor').value,
+                secondaryColor: document.getElementById('secondaryColor').value,
+                bgColor: document.getElementById('bgColor').value,
+                textColor: document.getElementById('textColor').value,
+                borderRadius: document.getElementById('borderRadius').value
+            };
+            
+            connector.updateTheme(theme);
+        }
+        
+        // Toggle section
+        function toggleSection(sectionId, enabled) {
+            if (connector && connector.isTemplateReady()) {
+                connector.toggleSection(sectionId, enabled);
+            }
+        }
+        
+        console.log('Test page initialized');
+    </script>
+</body>
+</html>

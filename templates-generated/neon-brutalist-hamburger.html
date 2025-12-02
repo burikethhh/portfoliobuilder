@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" data-builder="ready">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{fullName}} - {{jobTitle}}. Professional portfolio.">
+    <title>{{fullName}} - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #00ff00; --bg-dark: #0a0a0a; --neon-pink: #ff006e; --neon-cyan: #00ffff; }
+        body { font-family: 'Space Mono', monospace; background: var(--bg-dark); color: white; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%); animation: neonPulse 4s ease-in-out infinite; pointer-events: none; z-index: -1; }
+        @keyframes neonPulse { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+        header { position: fixed; top: 0; left: 0; right: 0; padding: 1rem 2rem; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--primary); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; }
+        nav ul { display: flex; list-style: none; gap: 0; }
+        nav li { border-left: 2px solid var(--primary); }
+        nav a { display: block; padding: 0.8rem 2rem; color: white; text-decoration: none; font-weight: 700; text-transform: uppercase; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); background: var(--bg-dark); position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px; background: var(--neon-cyan); transform: translateX(-50%); transition: width 0.3s ease; box-shadow: 0 0 10px var(--neon-cyan); }
+        nav a:hover::after, nav a.active::after { width: 80%; }
+        nav a:hover, nav a.active { background: var(--neon-pink); color: black; box-shadow: 0 0 20px var(--neon-pink); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: 2px solid var(--primary); padding: 0.5rem; cursor: pointer; }
+        .hamburger span { width: 25px; height: 2px; background: var(--primary); transition: all 0.3s; }
+        .mobile-menu { display: none; position: fixed; top: 0; right: -100%; width: 300px; height: 100vh; background: var(--bg-dark); border-left: 2px solid var(--primary); padding: 5rem 2rem; transition: right 0.3s; z-index: 999; }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu ul { flex-direction: column; gap: 0; }
+        .mobile-menu li { border-left: none; border-bottom: 2px solid var(--primary); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 998; opacity: 0; transition: opacity 0.3s; }
+        .mobile-overlay.active { display: block; opacity: 1; }
+        main { padding-top: 80px; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; background: linear-gradient(135deg, var(--bg-dark) 0%, #1a0a1a 50%, var(--bg-dark) 100%); }
+        .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 0, 0.05) 2px, rgba(0, 255, 0, 0.05) 4px); pointer-events: none; }
+        .hero-content { max-width: 900px; position: relative; z-index: 1; animation: heroGlitchIn 0.8s ease-out 0.2s both; }
+        @keyframes heroGlitchIn { 0% { opacity: 0; transform: translateY(30px) skewX(-5deg); } 50% { transform: translateY(-5px) skewX(2deg); } 100% { opacity: 1; transform: translateY(0) skewX(0); } }
+        .hero h1 { font-size: 5rem; margin-bottom: 1rem; font-weight: 700; color: var(--neon-pink); text-transform: uppercase; text-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink); animation: flicker 3s infinite alternate; }
+        @keyframes flicker { 0%, 100% { opacity: 1; } 41.99% { opacity: 1; } 42% { opacity: 0.8; } 43% { opacity: 1; } 45% { opacity: 0.9; } 47% { opacity: 1; } }
+        .hero .tagline { font-size: 2rem; color: var(--primary); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 10px var(--primary); }
+        .hero .bio { font-size: 1.1rem; line-height: 1.8; color: white; margin-bottom: 2rem; border: 2px solid var(--primary); padding: 2rem; background: rgba(0, 255, 0, 0.05); }
+        .btn { display: inline-block; padding: 1rem 3rem; margin: 0.5rem; background: transparent; color: var(--neon-cyan); text-decoration: none; border: 3px solid var(--neon-cyan); font-weight: 700; text-transform: uppercase; transition: all 0.3s; box-shadow: 0 0 20px var(--neon-cyan); }
+        .btn:hover { background: var(--neon-cyan); color: black; box-shadow: 0 0 40px var(--neon-cyan); transform: translateY(-3px); }
+        section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; border-top: 2px solid var(--primary); }
+        .section-title { font-size: 4rem; margin-bottom: 3rem; font-weight: 700; text-transform: uppercase; text-align: center; color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); letter-spacing: 5px; }
+        .brutal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .brutal-card { border: 3px solid var(--primary); padding: 2.5rem; background: rgba(0, 255, 0, 0.03); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; will-change: transform; }
+        .brutal-card::before { content: ''; position: absolute; top: 10px; left: 10px; right: -10px; bottom: -10px; border: 3px solid var(--neon-pink); z-index: -1; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .brutal-card:hover { transform: translate(5px, 5px); box-shadow: 0 0 30px rgba(0, 255, 0, 0.3); }
+        .brutal-card:hover::before { transform: translate(-10px, -10px); box-shadow: 0 0 20px var(--neon-pink); }
+        .brutal-card i { font-size: 3rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .brutal-card h3 { font-size: 1.8rem; margin-bottom: 1rem; text-transform: uppercase; color: var(--neon-cyan); }
+        .brutal-card p { color: white; line-height: 1.8; }
+        .skills-brutal { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+        .skill-brutal { padding: 2rem; border: 3px solid var(--neon-cyan); background: rgba(0, 255, 255, 0.05); text-align: center; font-weight: 700; text-transform: uppercase; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 5px 5px 0 var(--neon-pink); will-change: transform; }
+        .skill-brutal:hover { transform: translate(-5px, -5px) scale(1.05); box-shadow: 10px 10px 0 var(--neon-pink), 0 0 25px var(--neon-cyan); background: rgba(0, 255, 255, 0.15); }
+        .contact-brutal { max-width: 800px; margin: 0 auto; border: 3px solid var(--primary); padding: 4rem; background: rgba(0, 255, 0, 0.03); position: relative; }
+        .contact-brutal::before { content: ''; position: absolute; top: 15px; left: 15px; right: -15px; bottom: -15px; border: 3px solid var(--neon-pink); z-index: -1; }
+        .contact-brutal h3 { font-size: 2.5rem; margin-bottom: 2rem; text-transform: uppercase; color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item { display: flex; align-items: center; gap: 1.5rem; padding: 1rem; border: 2px solid var(--primary); background: rgba(0, 255, 0, 0.05); }
+        .contact-item i { font-size: 2rem; color: var(--primary); }
+        .contact-item p { font-size: 1.1rem; }
+        .social-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 3rem; }
+        .social-link { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border: 3px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; transition: all 0.3s; box-shadow: 5px 5px 0 var(--neon-pink); }
+        .social-link:hover { background: var(--neon-cyan); color: black; transform: translate(-5px, -5px); box-shadow: 10px 10px 0 var(--neon-pink); }
+        footer { text-align: center; padding: 2rem; border-top: 2px solid var(--primary); color: var(--primary); font-weight: 700; text-transform: uppercase; }
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .brutal-grid { grid-template-columns: 1fr; }
+        }
+        .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--neon-pink); color: black; padding: 1rem 2rem; z-index: 10000; transition: top 0.3s; text-decoration: none; font-weight: 700; text-transform: uppercase; }
+        .skip-link:focus { top: 0; }
+        .page-loader { position: fixed; inset: 0; background: var(--bg-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; z-index: 9999; transition: opacity 0.5s, visibility 0.5s; }
+        .page-loader.loaded { opacity: 0; visibility: hidden; }
+        .loader { width: 50px; height: 50px; border: 4px solid transparent; border-top-color: var(--primary); border-right-color: var(--neon-pink); border-bottom-color: var(--neon-cyan); animation: spin 1s linear infinite; }
+        .loader-text { color: var(--primary); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.5em; text-transform: uppercase; text-shadow: 0 0 10px var(--primary); animation: textFlicker 2s infinite; }
+        @keyframes textFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    
+
+/* ========== SCROLL ANIMATIONS ========== */
+.fade-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-element.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stagger-item.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========== PERFORMANCE OPTIMIZATIONS ========== */
+.card, .btn, nav, .project-card, .skill-card, 
+.timeline-item, .gradient-card, .social-link {
+    will-change: transform;
+}
+
+.card:hover, .project-card:hover, .skill-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== SMOOTH PARALLAX EFFECTS ========== */
+.parallax-section {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* ========== BUTTON RIPPLE EFFECT ========== */
+.btn, .cta-btn, button, [type="submit"] {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn::after, .cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn:active::after, .cta-btn:active::after {
+    width: 300%;
+    height: 300%;
+    opacity: 0;
+    transition: 0s;
+}
+
+/* ========== MAGNETIC CURSOR EFFECTS ========== */
+.magnetic {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== IMAGE LAZY LOADING WITH BLUR ========== */
+img[loading="lazy"] {
+    filter: blur(10px);
+    transition: filter 0.3s ease;
+}
+
+img[loading="lazy"].loaded {
+    filter: blur(0);
+}
+
+/* ========== SCROLL PROGRESS BAR ========== */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary, #6366f1), var(--secondary, #8b5cf6));
+    z-index: 10000;
+    transition: width 0.1s ease;
+}
+
+/* ========== BACK TO TOP BUTTON ========== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary, #6366f1), var(--secondary, #8b5cf6));
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 9999;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.back-to-top:active {
+    transform: translateY(-5px) scale(0.95);
+}
+
+/* ========== ENHANCED ACCESSIBILITY ========== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+*:focus-visible {
+    outline: 3px solid var(--primary, #6366f1);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ========== LOADING STATES ========== */
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.btn.loading, [type="submit"].loading {
+    pointer-events: none;
+    opacity: 0.7;
+    position: relative;
+}
+
+.btn.loading::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ========== VISUAL POLISH ========== */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary, #6366f1), var(--secondary, #8b5cf6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shadow-depth-sm {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-depth-md {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-depth-lg {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-depth-xl {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== GRADIENT ANIMATIONS ========== */
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gradient-animate {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* ========== REDUCED MOTION SUPPORT ========== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .fade-element,
+    .stagger-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .parallax-section {
+        transform: none !important;
+    }
+}
+
+/* ========== MOBILE TOUCH IMPROVEMENTS ========== */
+@media (max-width: 768px) {
+    /* Increase touch targets */
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    .btn,
+    .nav-link {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Better tap feedback */
+    .btn:active,
+    button:active,
+    a:active {
+        opacity: 0.7;
+        transform: scale(0.98);
+    }
+    
+    /* Prevent text selection on buttons */
+    .btn,
+    button {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* ========== SMOOTH COLOR TRANSITIONS ========== */
+* {
+    transition-property: color, background-color, border-color, fill, stroke;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+/* ========== ENHANCED FORM VALIDATION ========== */
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+    border-color: #ef4444;
+    animation: shake 0.3s ease;
+}
+
+input:valid:not(:placeholder-shown),
+textarea:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ========== SKELETON LOADING ========== */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+</style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="page-loader"><div class="loader"></div><div class="loader-text">LOADING</div></div></div>
+    
+    <header>
+        <div class="nav-container">
+            <div class="logo"><span data-content="fullName">{{fullName}}</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-menu">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+    <div class="mobile-overlay"></div>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content" id="main-content">
+                <h1><span data-content="fullName">{{fullName}}</span></h1>
+                <p class="tagline"><span data-content="jobTitle">{{jobTitle}}</span></p>
+                <p class="bio"><span data-content="bio">{{bio}}</span></p>
+                <div>
+                    <a href="#projects" class="btn">View Work</a>
+                    <a href="#contact" class="btn">Contact</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" data-section="about">
+            <h2 class="section-title">About</h2>
+            <div class="brutal-grid">
+                <div class="brutal-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Background</h3>
+                    <p><span data-content="bio">{{bio}}</span></p>
+                </div>
+                <div class="brutal-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p><span data-content="location">{{location}}</span></p>
+                </div>
+                <div class="brutal-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Experience</h3>
+                    <p>Professional developer with passion for brutalist design.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" data-section="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-brutal">
+                <div class="skill-brutal">HTML5</div>
+                <div class="skill-brutal">CSS3</div>
+                <div class="skill-brutal">JavaScript</div>
+                <div class="skill-brutal">React</div>
+                <div class="skill-brutal">Node.js</div>
+                <div class="skill-brutal">Python</div>
+                <div class="skill-brutal">TypeScript</div>
+                <div class="skill-brutal">MongoDB</div>
+            </div>
+        </section>
+
+        <section id="projects" data-section="projects">
+            <h2 class="section-title">Projects</h2>
+            <div class="brutal-grid">
+                <div class="brutal-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Web Platform</h3>
+                    <p>Full-stack application with bold design choices and modern tech stack.</p>
+                </div>
+                <div class="brutal-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile App</h3>
+                    <p>Cross-platform application with aggressive styling and performance.</p>
+                </div>
+                <div class="brutal-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Design System</h3>
+                    <p>Brutalist design system breaking conventional UI patterns.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" data-section="contact">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-brutal">
+                <h3>Get In Touch</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p><span data-content="email">{{email}}</span></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p><span data-content="phone">{{phone}}</span></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p><span data-content="location">{{location}}</span></p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="{{linkedin}}" class="social-link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="{{github}}" class="social-link" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="{{twitter}}" class="social-link" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2024 <span data-content="fullName">{{fullName}}</span>. All rights reserved.</p></footer>
+
+    <script>
+        window.builderAPI = {
+            updateContent: function(key, value) {
+                document.querySelectorAll('[data-content="' + key + '"]').forEach(el => {
+                    if (el.tagName === 'IMG') { el.src = value; el.alt = value; }
+                    else if (el.tagName === 'A') el.href = value;
+                    else el.textContent = value;
+                });
+            },
+            updateTheme: function(theme) {
+                const root = document.documentElement;
+                if (theme.primaryColor) root.style.setProperty('--primary', theme.primaryColor);
+                if (theme.fontFamily) document.body.style.fontFamily = theme.fontFamily;
+            },
+            toggleSection: function(sectionId, enabled) {
+                const section = document.querySelector('[data-section="' + sectionId + '"]');
+                if (section) section.style.display = enabled ? 'block' : 'none';
+            }
+        };
+        if (window.parent !== window) window.parent.postMessage({ type: 'builder-ready' }, '*');
+        
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileOverlay = document.querySelector('.mobile-overlay');
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+        });
+        mobileOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+        });
+        document.querySelectorAll('.mobile-menu a').forEach(link => link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+        }));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                mobileMenu.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+            }
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) current = section.getAttribute('id');
+            });
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+            });
+        });
+        window.addEventListener('load', () => {
+            const loader = document.querySelector('.page-loader');
+            if (loader) {
+                loader.classList.add('loaded');
+                setTimeout(() => loader.remove(), 500);
+            }
+        });
+    
+
+// ========== SCROLL ANIMATION SYSTEM ==========
+(function() {
+    'use strict';
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                // Stagger animation delay
+                setTimeout(() => {
+                    entry.target.classList.add('animate-in');
+                }, index * 50);
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all elements with animation classes
+    document.querySelectorAll('.fade-element, .card, .skill-item, .project-card, .skill-card, .timeline-item, .gradient-card, section:not(.hero)').forEach(el => {
+        if (!el.classList.contains('fade-element') && !el.classList.contains('animate-in')) {
+            el.classList.add('fade-element');
+        }
+        fadeObserver.observe(el);
+    });
+    
+    // Stagger animations for grid items
+    document.querySelectorAll('.brutal-grid > *').forEach((el, index) => {
+        el.classList.add('stagger-item');
+        el.style.transitionDelay = `${index * 0.15}s`;
+        fadeObserver.observe(el);
+    });
+    document.querySelectorAll('.skills-brutal > *').forEach((el, index) => {
+        el.classList.add('stagger-item');
+        el.style.transitionDelay = `${index * 0.08}s`;
+        fadeObserver.observe(el);
+    });
+    document.querySelectorAll('.cards-grid > *, .skills-grid > *, .projects-grid > *').forEach((el, index) => {
+        el.classList.add('stagger-item');
+        el.style.transitionDelay = `${index * 0.1}s`;
+        fadeObserver.observe(el);
+    });
+})();
+
+// ========== SCROLL PROGRESS BAR ==========
+(function() {
+    let progressBar = document.querySelector('.scroll-progress');
+    
+    if (!progressBar) {
+        progressBar = document.createElement('div');
+        progressBar.className = 'scroll-progress';
+        progressBar.setAttribute('role', 'progressbar');
+        progressBar.setAttribute('aria-label', 'Reading progress');
+        document.body.prepend(progressBar);
+    }
+    
+    function updateScrollProgress() {
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight - windowHeight;
+        const scrolled = window.pageYOffset;
+        const progress = (scrolled / documentHeight) * 100;
+        
+        progressBar.style.width = progress + '%';
+        progressBar.setAttribute('aria-valuenow', Math.round(progress));
+    }
+    
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+})();
+
+// ========== BACK TO TOP BUTTON ==========
+(function() {
+    let backToTop = document.querySelector('.back-to-top');
+    
+    if (!backToTop) {
+        backToTop = document.createElement('button');
+        backToTop.className = 'back-to-top';
+        backToTop.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+        backToTop.setAttribute('aria-label', 'Back to top');
+        backToTop.setAttribute('type', 'button');
+        document.body.appendChild(backToTop);
+    }
+    
+    function toggleBackToTop() {
+        if (window.pageYOffset > 300) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    }
+    
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+})();
+
+// ========== SMOOTH SCROLL WITH EASING ==========
+(function() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#' || href === '#!') return;
+            
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const navHeight = document.querySelector('nav, header')?.offsetHeight || 80;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Update URL without jumping
+                if (history.pushState) {
+                    history.pushState(null, null, href);
+                }
+                
+                // Focus management for accessibility
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+            }
+        });
+    });
+})();
+
+// ========== ACTIVE NAVIGATION HIGHLIGHTING ==========
+(function() {
+    const sections = document.querySelectorAll('section[id], section[data-section]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    
+    if (sections.length && navLinks.length) {
+        function updateActiveNav() {
+            const scrollPos = window.pageYOffset + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.id || section.getAttribute('data-section');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        const linkHref = link.getAttribute('href');
+                        if (linkHref === '#' + sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+    }
+})();
+
+// ========== IMAGE LAZY LOADING WITH BLUR-UP ==========
+(function() {
+    const images = document.querySelectorAll('img[loading="lazy"]');
+    
+    images.forEach(img => {
+        img.addEventListener('load', function() {
+            this.classList.add('loaded');
+        });
+        
+        // If already loaded (cached)
+        if (img.complete) {
+            img.classList.add('loaded');
+        }
+    });
+})();
+
+// ========== BUTTON RIPPLE EFFECT ==========
+(function() {
+    document.querySelectorAll('.btn, .cta-btn, button[type="submit"]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: rgba(255, 255, 255, 0.5);
+                border-radius: 50%;
+                transform: scale(0);
+                animation: ripple-animation 0.6s ease-out;
+                pointer-events: none;
+            `;
+            
+            this.style.position = this.style.position || 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+    
+    // Add ripple animation if not exists
+    if (!document.querySelector('#ripple-animation-style')) {
+        const style = document.createElement('style');
+        style.id = 'ripple-animation-style';
+        style.textContent = `
+            @keyframes ripple-animation {
+                to { transform: scale(4); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+})();
+
+// ========== MAGNETIC CURSOR EFFECT (Desktop Only) ==========
+(function() {
+    if (window.innerWidth > 768) {
+        const magneticElements = document.querySelectorAll('.btn, .social-link, .project-link, .nav-cta');
+        
+        magneticElements.forEach(el => {
+            el.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                this.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+            });
+        });
+    }
+})();
+
+// ========== PARALLAX SCROLLING ==========
+(function() {
+    const parallaxElements = document.querySelectorAll('.hero, .parallax-section');
+    
+    function updateParallax() {
+        const scrolled = window.pageYOffset;
+        
+        parallaxElements.forEach((el, index) => {
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+                const speed = 0.5;
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            }
+        });
+    }
+    
+    if (parallaxElements.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('scroll', () => {
+            window.requestAnimationFrame(updateParallax);
+        }, { passive: true });
+    }
+})();
+
+// ========== FORM VALIDATION ANIMATIONS ==========
+(function() {
+    const forms = document.querySelectorAll('form');
+    
+    forms.forEach(form => {
+        const inputs = form.querySelectorAll('input, textarea, select');
+        
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !this.checkValidity()) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.classList.contains('error') && this.checkValidity()) {
+                    this.classList.remove('error');
+                }
+            });
+        });
+        
+        form.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('[type="submit"]');
+            if (submitBtn && !submitBtn.classList.contains('loading')) {
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+                
+                // Remove loading state after 3 seconds (adjust based on actual form handling)
+                setTimeout(() => {
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                }, 3000);
+            }
+        });
+    });
+})();
+
+// ========== KEYBOARD NAVIGATION ENHANCEMENT ==========
+(function() {
+    // Close modals/menus on Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            // Close mobile menu
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('nav ul, nav .nav-links');
+            const overlay = document.querySelector('.nav-overlay');
+            
+            if (navMenu && navMenu.classList.contains('active')) {
+                menuToggle?.classList.remove('active');
+                navMenu.classList.remove('active');
+                overlay?.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+    
+    // Tab trapping in mobile menu
+    const navMenu = document.querySelector('nav ul, nav .nav-links');
+    if (navMenu) {
+        navMenu.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab' && this.classList.contains('active')) {
+                const focusableElements = this.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])');
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+                
+                if (e.shiftKey && document.activeElement === firstElement) {
+                    lastElement.focus();
+                    e.preventDefault();
+                } else if (!e.shiftKey && document.activeElement === lastElement) {
+                    firstElement.focus();
+                    e.preventDefault();
+                }
+            }
+        });
+    }
+})();
+
+// ========== TOUCH GESTURE SUPPORT ==========
+(function() {
+    if ('ontouchstart' in window) {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+        
+        function handleSwipe() {
+            const swipeThreshold = 100;
+            const diff = touchStartX - touchEndX;
+            
+            // Swipe left to close mobile menu
+            if (diff > swipeThreshold) {
+                const navMenu = document.querySelector('nav ul, nav .nav-links');
+                if (navMenu && navMenu.classList.contains('active')) {
+                    const menuToggle = document.querySelector('.menu-toggle');
+                    const overlay = document.querySelector('.nav-overlay');
+                    
+                    menuToggle?.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    overlay?.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+    }
+})();
+
+// ========== DEBOUNCED RESIZE HANDLER ==========
+(function() {
+    let resizeTimeout;
+    
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            // Close mobile menu on resize to desktop
+            if (window.innerWidth > 768) {
+                const menuToggle = document.querySelector('.menu-toggle');
+                const navMenu = document.querySelector('nav ul, nav .nav-links');
+                const overlay = document.querySelector('.nav-overlay');
+                
+                menuToggle?.classList.remove('active');
+                navMenu?.classList.remove('active');
+                overlay?.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }, 250);
+    });
+})();
+
+// ========== ERROR HANDLING ==========
+window.addEventListener('error', function(e) {
+    console.error('JavaScript Error:', e.error);
+}, true);
+
+console.log('✨ Advanced features loaded successfully');
+
+</script>
+</body>
+</html>

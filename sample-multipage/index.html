@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to my E-Portfolio - Showcasing my journey in web development and scripting languages">
+    <meta name="author" content="Your Name">
+    <title>Home | My E-Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Navigation - Consistent across all pages -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">MyPortfolio</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-image">
+                        <img src="images/profile.jpg" alt="Profile Photo" class="profile-pic">
+                    </div>
+                    <div class="hero-text">
+                        <p class="greeting">Hello, I'm</p>
+                        <h1>Your Full Name</h1>
+                        <p class="tagline">BSIT Student | Web Developer</p>
+                        <p class="intro">Welcome to my E-Portfolio! This website showcases my learning journey in Elective 1 - Scripting Languages, featuring my projects, skills, and reflections.</p>
+                        <div class="hero-buttons">
+                            <a href="about.html" class="btn btn-primary">Learn More About Me</a>
+                            <a href="projects.html" class="btn btn-outline">View My Projects</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Overview Section -->
+        <section class="overview">
+            <div class="container">
+                <h2 class="section-title">What You'll Find Here</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-icon"><i class="fas fa-user"></i></div>
+                        <h3>About Me</h3>
+                        <p>Learn about my background, education, and personal interests.</p>
+                        <a href="about.html" class="card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon"><i class="fas fa-code"></i></div>
+                        <h3>Skills & Competencies</h3>
+                        <p>Discover my technical skills in HTML, CSS, JavaScript, and PHP.</p>
+                        <a href="skills.html" class="card-link">View Skills <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h3>Projects</h3>
+                        <p>Explore the projects and activities I completed in this course.</p>
+                        <a href="projects.html" class="card-link">See Projects <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Reflection</h3>
+                        <p>Read my thoughts on what I learned and how it applies to my future.</p>
+                        <a href="reflection.html" class="card-link">Read Reflection <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Highlight -->
+        <section class="course-highlight">
+            <div class="container">
+                <div class="highlight-content">
+                    <h2>Elective 1: Scripting Languages</h2>
+                    <p>This E-Portfolio demonstrates my proficiency in the following technologies:</p>
+                    <div class="tech-badges">
+                        <span class="badge html"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="badge css"><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span class="badge js"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="badge php"><i class="fab fa-php"></i> PHP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>My E-Portfolio</h3>
+                    <p>Created for Elective 1 - Scripting Languages</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="reflection.html">Reflection</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Your Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

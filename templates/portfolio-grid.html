@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en" data-builder="ready">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="{{fullName}} - {{jobTitle}}. {{bio}}">
+ <meta name="keywords" content="{{fullName}}, portfolio, {{jobTitle}}, web developer, software engineer">
+ <meta name="author" content="{{fullName}}">
+ <meta name="robots" content="index, follow">
+ <meta name="theme-color" content="{{primaryColor}}">
+
+ <!-- Open Graph / Social Media -->
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="{{fullName}} - {{jobTitle}}">
+ <meta property="og:description" content="{{bio}}">
+ <meta property="og:image" content="{{profilePic}}">
+ <meta property="og:url" content="{{website}}">
+ <meta name="twitter:card" content="summary_large_image">
+
+ <!-- Canonical URL -->
+ <link rel="canonical" href="{{website}}">
+
+ <!-- Preconnect for performance -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+ <title>{{fullName}} - Portfolio Grid</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+ <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ :root {
+ --primary: {{primaryColor}};
+ --secondary: {{secondaryColor}};
+ --bg: {{bgColor}};
+ --text: {{textColor}};
+ --border-radius: {{borderRadius}};
+ }
+
+ body {
+ font-family: {{fontFamily}};
+ background: var(--bg);
+ color: var(--text);
+ line-height: 1.6;
+ }
+
+ /* Skip Link */
+ .skip-link {
+ position: absolute;
+ top: -40px;
+ left: 0;
+ background: var(--primary);
+ color: white;
+ padding: 8px 16px;
+ text-decoration: none;
+ z-index: 10000;
+ }
+
+ .skip-link:focus {
+ top: 0;
+ }
+
+ /* Navigation */
+ nav {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 60px;
+ height: 100vh;
+ background: var(--primary);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 2rem;
+ z-index: 1000;
+ }
+
+ nav a {
+ color: white;
+ font-size: 1.5rem;
+ transition: transform 0.3s;
+ }
+
+ nav a:hover {
+ transform: scale(1.2);
+ }
+
+ /* Main Grid Layout */
+ .grid-container {
+ margin-left: 60px;
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+ gap: 0;
+ }
+
+ .grid-item {
+ position: relative;
+ height: 400px;
+ overflow: hidden;
+ background: var(--primary);
+ transition: all 0.5s ease;
+ }
+
+ .grid-item:hover {
+ z-index: 10;
+ transform: scale(1.05);
+ }
+
+ .grid-item.hero {
+ grid-column: span 2;
+ grid-row: span 2;
+ height: auto;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: linear-gradient(135deg, var(--primary), var(--secondary));
+ color: white;
+ text-align: center;
+ padding: 3rem;
+ }
+
+ .grid-item.profile {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: var(--secondary);
+ }
+
+ .grid-item.profile img {
+ width: 80%;
+ height: 80%;
+ object-fit: cover;
+ border-radius: 50%;
+ border: 5px solid white;
+ }
+
+ .grid-item.skill,
+ .grid-item.project {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 2rem;
+ color: white;
+ cursor: pointer;
+ }
+
+ .grid-item.skill {
+ background: var(--primary);
+ }
+
+ .grid-item.project {
+ background: var(--secondary);
+ }
+
+ .grid-item.skill:nth-child(odd) {
+ background: var(--secondary);
+ }
+
+ .grid-item.project:nth-child(even) {
+ background: var(--primary);
+ }
+
+ .grid-item i {
+ font-size: 3rem;
+ margin-bottom: 1rem;
+ }
+
+ .grid-item h2 {
+ font-size: 2rem;
+ margin-bottom: 1rem;
+ }
+
+ .grid-item h3 {
+ font-size: 1.5rem;
+ margin-bottom: 0.5rem;
+ }
+
+ .grid-item p {
+ font-size: 1rem;
+ line-height: 1.6;
+ }
+
+ /* Hero Content */
+ .hero-content h1 {
+ font-size: 3.5rem;
+ margin-bottom: 1rem;
+ }
+
+ .hero-content p {
+ font-size: 1.5rem;
+ margin-bottom: 2rem;
+ }
+
+ .hero-content .bio {
+ font-size: 1.1rem;
+ max-width: 600px;
+ margin: 0 auto 2rem;
+ }
+
+ /* Contact Grid Item */
+ .grid-item.contact {
+ background: var(--text);
+ color: var(--bg);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 1rem;
+ }
+
+ .social-grid {
+ display: flex;
+ gap: 1.5rem;
+ }
+
+ .social-grid a {
+ color: var(--bg);
+ font-size: 2rem;
+ transition: transform 0.3s;
+ }
+
+ .social-grid a:hover {
+ transform: scale(1.2);
+ }
+
+ /* Responsive */
+ @media (max-width: 768px) {
+ .grid-container {
+ grid-template-columns: 1fr;
+ }
+
+ .grid-item.hero {
+ grid-column: span 1;
+ grid-row: span 1;
+ }
+
+ nav {
+ width: 100%;
+ height: 60px;
+ flex-direction: row;
+ bottom: 0;
+ top: auto;
+ }
+
+ .grid-container {
+ margin-left: 0;
+ margin-bottom: 60px;
+ }
+ }
+
+ /* Reduced Motion */
+ @media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after {
+ animation-duration: 0.01ms !important;
+ animation-iteration-count: 1 !important;
+ transition-duration: 0.01ms !important;
+ }
+ html { scroll-behavior: auto; scroll-padding-top: 80px; }
+ .reveal { opacity: 1; transform: none; }
+ }
+
+ /* Print Styles */
+ @media print {
+ nav, .menu-toggle, .parallax-container, .grid-bg, .orb, .particle-canvas { display: none !important; }
+ body { background: #fff !important; color: #000 !important; }
+ section { padding: 2rem 0; page-break-inside: avoid; }
+ .hero { min-height: auto; padding: 2rem 0; }
+ a { text-decoration: underline; }
+ }
+
+ /* ========== ENHANCED NAVIGATION STYLES ========== */
+ nav {
+ transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+
+ nav.scrolled {
+ box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+ }
+
+ /* Enhanced Link Hover Effects */
+ nav a {
+ position: relative;
+ transition: all 0.3s ease;
+ }
+
+ /* Improved Menu Toggle Button */
+ .menu-toggle {
+ display: none;
+ flex-direction: column;
+ gap: 6px;
+ cursor: pointer;
+ padding: 12px;
+ z-index: 1001;
+ background: transparent;
+ border: none;
+ border-radius: 8px;
+ transition: all 0.3s ease;
+ }
+
+ .menu-toggle:hover {
+ background: rgba(128, 128, 128, 0.1);
+ }
+
+ .menu-toggle:focus {
+ outline: 2px solid currentColor;
+ outline-offset: 2px;
+ }
+
+ .menu-toggle span {
+ width: 24px;
+ height: 2.5px;
+ border-radius: 3px;
+ transition: all 0.3s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+ transform-origin: center;
+ }
+
+ .menu-toggle.active span:nth-child(1) {
+ transform: rotate(45deg) translate(6px, 6px);
+ }
+
+ .menu-toggle.active span:nth-child(2) {
+ opacity: 0;
+ transform: scaleX(0);
+ }
+
+ .menu-toggle.active span:nth-child(3) {
+ transform: rotate(-45deg) translate(6px, -6px);
+ }
+
+ /* Tablet Breakpoint */
+ @media (max-width: 1024px) {
+ nav {
+ padding-left: 1.5rem !important;
+ padding-right: 1.5rem !important;
+ }
+
+ nav ul, nav .nav-links {
+ gap: 1rem;
+ }
+
+ nav a {
+ padding: 0.5rem 0.75rem;
+ font-size: 0.9rem;
+ }
+ }
+
+ /* Mobile Navigation Styles */
+ @media (max-width: 768px) {
+ .menu-toggle {
+ display: flex !important;
+ }
+
+ nav ul, nav .nav-links, #navMenu, #navLinks {
+ background: rgba(17, 17, 17, 0.98);
+ position: fixed !important;
+ top: 0 !important;
+ right: 0 !important;
+ width: 100% !important;
+ max-width: 320px !important;
+ height: 100vh !important;
+ height: 100dvh !important;
+ flex-direction: column !important;
+ justify-content: center !important;
+ align-items: center !important;
+ gap: 0 !important;
+ padding: 2rem !important;
+ transform: translateX(100%) !important;
+ transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+ opacity 0.3s ease,
+ visibility 0.3s ease !important;
+ opacity: 0 !important;
+ visibility: hidden !important;
+ z-index: 999 !important;
+ overflow-y: auto !important;
+ -webkit-overflow-scrolling: touch !important;
+ }
+
+ nav ul.active, nav .nav-links.active, #navMenu.active, #navLinks.active {
+ transform: translateX(0) !important;
+ opacity: 1 !important;
+ visibility: visible !important;
+ }
+
+ nav ul li, nav .nav-links li,
+ nav ul a, nav .nav-links a, #navMenu a, #navLinks a {
+ color: #ffffff !important;
+ width: 100% !important;
+ text-align: center !important;
+ padding: 1rem 1.5rem !important;
+ font-size: 1.1rem !important;
+ border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+ transition: all 0.3s ease !important;
+ }
+
+ nav ul a:hover, nav .nav-links a:hover, #navMenu a:hover, #navLinks a:hover {
+ padding-left: 2rem !important;
+ }
+
+ nav ul li:last-child a, nav .nav-links li:last-child a,
+ nav ul a:last-child, nav .nav-links a:last-child {
+ border-bottom: none !important;
+ }
+
+ /* Nav overlay for closing menu */
+ .nav-overlay {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: rgba(0, 0, 0, 0.5);
+ backdrop-filter: blur(4px);
+ -webkit-backdrop-filter: blur(4px);
+ opacity: 0;
+ visibility: hidden;
+ transition: all 0.3s ease;
+ z-index: 998;
+ }
+
+ .nav-overlay.active {
+ opacity: 1;
+ visibility: visible;
+ }
+ }
+
+ /* Small Mobile */
+ @media (max-width: 480px) {
+ nav ul, nav .nav-links, #navMenu, #navLinks {
+ max-width: 100% !important;
+ border-radius: 0 !important;
+ }
+
+ nav ul a, nav .nav-links a, #navMenu a, #navLinks a {
+ font-size: 1rem !important;
+ padding: 0.875rem 1.25rem !important;
+ }
+ }
+
+ /* ========== ENHANCED MOBILE NAVIGATION ========== */
+ .menu-toggle {
+ display: none;
+ flex-direction: column;
+ gap: 5px;
+ cursor: pointer;
+ padding: 10px;
+ z-index: 1001;
+ background: transparent;
+ border: none;
+ }
+ .menu-toggle span {
+ width: 25px;
+ height: 3px;
+ background: currentColor;
+ border-radius: 3px;
+ transition: all 0.3s ease;
+ transform-origin: center;
+ }
+ .menu-toggle.active span:nth-child(1) {
+ transform: rotate(45deg) translate(5px, 5px);
+ }
+ .menu-toggle.active span:nth-child(2) {
+ opacity: 0;
+ transform: scaleX(0);
+ }
+ .menu-toggle.active span:nth-child(3) {
+ transform: rotate(-45deg) translate(5px, -5px);
+ }
+ .nav-overlay {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: rgba(0, 0, 0, 0.5);
+ opacity: 0;
+ visibility: hidden;
+ transition: all 0.3s ease;
+ z-index: 998;
+ backdrop-filter: blur(2px);
+ }
+ .nav-overlay.active {
+ opacity: 1;
+ visibility: visible;
+ }
+
+ @media (max-width: 768px) {
+ .menu-toggle {
+ display: flex !important;
+ }
+ nav ul, nav .nav-links, .nav-list, .nav-menu {
+ position: fixed !important;
+ top: 0 !important;
+ right: -100% !important;
+ width: 280px !important;
+ max-width: 85vw !important;
+ height: 100vh !important;
+ flex-direction: column !important;
+ justify-content: flex-start !important;
+ padding: 80px 0 30px !important;
+ gap: 0 !important;
+ transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+ z-index: 999 !important;
+ overflow-y: auto !important;
+ }
+ nav ul.active, nav .nav-links.active, .nav-list.active, .nav-menu.active {
+ right: 0 !important;
+ }
+ nav ul li, nav .nav-links li, .nav-list li, .nav-menu li {
+ width: 100% !important;
+ margin: 0 !important;
+ }
+ nav ul a, nav .nav-links a, .nav-list a, .nav-menu a {
+ display: block !important;
+ padding: 15px 25px !important;
+ border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+ text-align: left !important;
+ }
+ nav ul a:hover, nav .nav-links a:hover, .nav-list a:hover, .nav-menu a:hover {
+ padding-left: 30px !important;
+ }
+ }
+
+ /* ========== LAYOUT FIXES ========== */
+ *, *::before, *::after { box-sizing: border-box; }
+ html { scroll-behavior: smooth; }
+ body { overflow-x: hidden; min-height: 100vh; }
+ img { max-width: 100%; height: auto; }
+
+ .container {
+ width: 100%;
+ max-width: 1200px;
+ margin: 0 auto;
+ padding-left: 20px;
+ padding-right: 20px;
+ }
+
+ /* Responsive Typography */
+ h1 { font-size: clamp(2rem, 5vw, 4rem); }
+ h2 { font-size: clamp(1.5rem, 4vw, 3rem); }
+ h3 { font-size: clamp(1.25rem, 3vw, 2rem); }
+
+ /* Grid Responsive */
+ @media (max-width: 768px) {
+ .skills-grid, .projects-grid, .cards-grid, .bento-grid, .work-grid,
+ .experience-grid, .education-grid, .services-grid {
+ grid-template-columns: 1fr !important;
+ }
+ .hero-content, .about-grid, .about-content, .contact-wrapper {
+ grid-template-columns: 1fr !important;
+ }
+ .hero { min-height: auto; padding: 100px 20px 60px; }
+ section { padding: 60px 15px; }
+ .profile-pic, .hero-image img {
+ width: 200px !important;
+ height: 200px !important;
+ }
+ }
+
+ /* Form Elements */
+ input, textarea, select {
+ width: 100%;
+ padding: 0.75rem 1rem;
+ border: 2px solid rgba(128, 128, 128, 0.3);
+ border-radius: 8px;
+ font-family: inherit;
+ font-size: 1rem;
+ transition: border-color 0.3s, box-shadow 0.3s;
+ }
+ input:focus, textarea:focus, select:focus {
+ outline: none;
+ border-color: var(--primary, #6366f1);
+ box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+ }
+
+ /* Template-specific fixes for portfolio-grid */
+
+ @media (max-width: 768px) {
+ .portfolio-grid, .masonry-grid { grid-template-columns: 1fr !important; }
+ .grid-item.wide, .grid-item.tall, .grid-item.featured {
+ grid-column: span 1 !important;
+ grid-row: span 1 !important;
+ }
+ }
+
+ /* Mobile Menu Background */
+ @media (max-width: 768px) {
+ nav ul, nav .nav-links, .nav-list, .nav-menu {
+ background: #1a1a1a !important;
+ }
+ nav ul a, nav .nav-links a, .nav-list a, .nav-menu a {
+ color: #e0e0e0 !important;
+ }
+ nav ul a:hover, nav .nav-links a:hover {
+ background: rgba(255,255,255,0.1);
+ }
+
+ /* ========== ENHANCED BUTTON STYLES ========== */
+ .btn, button, [type="submit"], [type="button"], .cta-btn, .nav-cta, .contact-link {
+ position: relative;
+ overflow: hidden;
+ cursor: pointer;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ -webkit-tap-highlight-color: transparent;
+ user-select: none;
+ }
+
+ /* Ripple Effect Container */
+ .btn::after, .cta-btn::after, [type="submit"]::after {
+ content: '';
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ width: 0;
+ height: 0;
+ background: rgba(255, 255, 255, 0.3);
+ border-radius: 50%;
+ transform: translate(-50%, -50%);
+ transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+ opacity: 0;
+ pointer-events: none;
+ }
+
+ .btn:active::after, .cta-btn:active::after, [type="submit"]:active::after {
+ width: 200%;
+ height: 200%;
+ opacity: 0;
+ transition: 0s;
+ }
+
+ /* Button Press Effect */
+ .btn:active, .cta-btn:active, button:active, [type="submit"]:active {
+ transform: scale(0.98);
+ }
+
+ /* Focus Visible States */
+ .btn:focus-visible, button:focus-visible, [type="submit"]:focus-visible {
+ outline: 3px solid var(--primary, #6366f1);
+ outline-offset: 3px;
+ }
+
+ /* Loading State */
+ .btn.loading, [type="submit"].loading {
+ pointer-events: none;
+ opacity: 0.7;
+ }
+ .btn.loading::before, [type="submit"].loading::before {
+ content: '';
+ position: absolute;
+ width: 20px;
+ height: 20px;
+ border: 2px solid transparent;
+ border-top-color: currentColor;
+ border-radius: 50%;
+ animation: btn-spin 0.8s linear infinite;
+ }
+ @keyframes btn-spin {
+ to { transform: rotate(360deg); }
+ }
+
+ /* Social/Icon Buttons */
+ .contact-link, .social-link, .social-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ .contact-link:hover, .social-link:hover, .social-btn:hover {
+ transform: translateY(-5px) scale(1.1);
+ }
+
+ /* Project/Card Buttons */
+ .project-link, .card-link, .view-project {
+ position: relative;
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ }
+ .project-link i, .card-link i, .view-project i {
+ transition: transform 0.3s ease;
+ }
+ .project-link:hover i, .card-link:hover i, .view-project:hover i {
+ transform: translateX(5px);
+ }
+
+ /* ========== ENHANCED NAVIGATION ========== */
+ nav a {
+ position: relative;
+ transition: all 0.3s ease;
+ }
+
+ /* Underline Animation */
+ nav a::before {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ left: 50%;
+ width: 0;
+ height: 2px;
+ background: var(--primary, #6366f1);
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ transform: translateX(-50%);
+ }
+ nav a:hover::before, nav a.active::before {
+ width: 100%;
+ }
+
+ /* Active State */
+ nav a.active {
+ color: var(--primary, #6366f1);
+ }
+
+ /* Smooth Scroll Offset for Fixed Nav */
+ html {
+ scroll-behavior: smooth;
+ scroll-padding-top: 80px;
+ }
+
+ /* Mobile Menu Improvements */
+ @media (max-width: 768px) {
+ nav ul a, nav .nav-links a {
+ position: relative;
+ padding: 15px 25px !important;
+ transition: all 0.3s ease;
+ }
+ nav ul a::before, nav .nav-links a::before {
+ left: 0;
+ bottom: auto;
+ top: 50%;
+ transform: translateY(-50%);
+ width: 3px;
+ height: 0;
+ }
+ nav ul a:hover::before, nav ul a.active::before {
+ height: 70%;
+ width: 3px;
+ }
+ nav ul a:hover, nav .nav-links a:hover {
+ padding-left: 30px !important;
+ }
+ }
+
+
+    /* Builder CSS Variables */
+    :root {
+        --builder-primary: var(--primary, #6366f1);
+        --builder-secondary: var(--secondary, #8b5cf6);
+        --builder-bg: var(--bg, #ffffff);
+        --builder-text: var(--text, #1f2937);
+        --builder-border-radius: var(--border-radius, 8px);
+    }
+    
+    /* Builder Navigation Overrides */
+    nav[data-element="nav"] {
+        background-color: var(--nav-bg, var(--builder-bg));
+        color: var(--nav-text, var(--builder-text));
+    }
+    
+    nav[data-element="nav"] a {
+        color: var(--nav-text, var(--builder-text));
+    }
+    
+    /* Builder Content Placeholders */
+    [data-content] {
+        display: inline;
+    }
+    
+    /* Builder Section Visibility */
+    section[data-section] {
+        display: block;
+    }
+    
+    section[data-section].builder-hidden {
+        display: none !important;
+    }
+        
+    
+
+/* ========== SCROLL ANIMATIONS ========== */
+.fade-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-element.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stagger-item.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========== PERFORMANCE OPTIMIZATIONS ========== */
+.card, .btn, nav, .project-card, .skill-card, 
+.timeline-item, .gradient-card, .social-link {
+    will-change: transform;
+}
+
+.card:hover, .project-card:hover, .skill-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== SMOOTH PARALLAX EFFECTS ========== */
+.parallax-section {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* ========== BUTTON RIPPLE EFFECT ========== */
+.btn, .cta-btn, button, [type="submit"] {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn::after, .cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn:active::after, .cta-btn:active::after {
+    width: 300%;
+    height: 300%;
+    opacity: 0;
+    transition: 0s;
+}
+
+/* ========== MAGNETIC CURSOR EFFECTS ========== */
+.magnetic {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== IMAGE LAZY LOADING WITH BLUR ========== */
+img[loading="lazy"] {
+    filter: blur(10px);
+    transition: filter 0.3s ease;
+}
+
+img[loading="lazy"].loaded {
+    filter: blur(0);
+}
+
+/* ========== SCROLL PROGRESS BAR ========== */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary, #6366f1), var(--secondary, #8b5cf6));
+    z-index: 10000;
+    transition: width 0.1s ease;
+}
+
+/* ========== BACK TO TOP BUTTON ========== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary, #6366f1), var(--secondary, #8b5cf6));
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 9999;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.back-to-top:active {
+    transform: translateY(-5px) scale(0.95);
+}
+
+/* ========== ENHANCED ACCESSIBILITY ========== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+*:focus-visible {
+    outline: 3px solid var(--primary, #6366f1);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ========== LOADING STATES ========== */
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.btn.loading, [type="submit"].loading {
+    pointer-events: none;
+    opacity: 0.7;
+    position: relative;
+}
+
+.btn.loading::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ========== VISUAL POLISH ========== */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary, #6366f1), var(--secondary, #8b5cf6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shadow-depth-sm {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-depth-md {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-depth-lg {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-depth-xl {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== GRADIENT ANIMATIONS ========== */
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gradient-animate {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* ========== REDUCED MOTION SUPPORT ========== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .fade-element,
+    .stagger-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .parallax-section {
+        transform: none !important;
+    }
+}
+
+/* ========== MOBILE TOUCH IMPROVEMENTS ========== */
+@media (max-width: 768px) {
+    /* Increase touch targets */
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    .btn,
+    .nav-link {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Better tap feedback */
+    .btn:active,
+    button:active,
+    a:active {
+        opacity: 0.7;
+        transform: scale(0.98);
+    }
+    
+    /* Prevent text selection on buttons */
+    .btn,
+    button {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* ========== SMOOTH COLOR TRANSITIONS ========== */
+* {
+    transition-property: color, background-color, border-color, fill, stroke;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+/* ========== ENHANCED FORM VALIDATION ========== */
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+    border-color: #ef4444;
+    animation: shake 0.3s ease;
+}
+
+input:valid:not(:placeholder-shown),
+textarea:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ========== SKELETON LOADING ========== */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+</style>
+</head>
+<body>
+ <!-- Skip Link for Accessibility -->
+ <a href="#main-content" class="skip-link">Skip to main content</a>
+ 
+ <!-- Side Navigation -->
+ <header>
+ <nav data-element="nav" role="navigation" aria-label="Main navigation">
+ <a href="#home"><i class="fas fa-home" aria-hidden="true"></i></a>
+ <a href="#about"><i class="fas fa-user" aria-hidden="true"></i></a>
+ <a href="#skills"><i class="fas fa-code" aria-hidden="true"></i></a>
+ <a href="#projects"><i class="fas fa-folder" aria-hidden="true"></i></a>
+ <a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+ </nav>
+ </header>
+
+ <!-- Grid Container -->
+ <div class="grid-container">
+ <!-- Hero Section -->
+ <div class="grid-item hero" id="home">
+ <div class="hero-content">
+ <h1><span data-content="fullName">{{fullName}}</span></h1>
+ <p><span data-content="jobTitle">{{jobTitle}}</span></p>
+ <p class="bio"><span data-content="bio">{{bio}}</span></p>
+ </div>
+ </div>
+
+ <!-- Profile Image -->
+ <div class="grid-item profile" id="about">
+ <img loading="lazy" src="{{profilePic}}" alt="{{fullName}}" loading="lazy" decoding="async">
+ </div>
+
+ <!-- Skills -->
+ <div class="grid-item skill" id="skills">
+ <i class="fab fa-html5" aria-hidden="true"></i>
+ <h3>HTML5</h3>
+ <p>Semantic markup</p>
+ </div>
+
+ <div class="grid-item skill">
+ <i class="fab fa-css3-alt" aria-hidden="true"></i>
+ <h3>CSS3</h3>
+ <p>Modern styling</p>
+ </div>
+
+ <div class="grid-item skill">
+ <i class="fab fa-js" aria-hidden="true"></i>
+ <h3>JavaScript</h3>
+ <p>ES6+ features</p>
+ </div>
+
+ <div class="grid-item skill">
+ <i class="fab fa-react" aria-hidden="true"></i>
+ <h3>React</h3>
+ <p>Component-based</p>
+ </div>
+
+ <div class="grid-item skill">
+ <i class="fab fa-node" aria-hidden="true"></i>
+ <h3>Node.js</h3>
+ <p>Backend dev</p>
+ </div>
+
+ <div class="grid-item skill">
+ <i class="fas fa-database" aria-hidden="true"></i>
+ <h3>Databases</h3>
+ <p>SQL & NoSQL</p>
+ </div>
+
+ <!-- Projects -->
+ <div class="grid-item project" id="projects">
+ <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+ <h3>E-Commerce</h3>
+ <p>Full-featured platform</p>
+ </div>
+
+ <div class="grid-item project">
+ <i class="fas fa-tasks" aria-hidden="true"></i>
+ <h3>Task Manager</h3>
+ <p>Team collaboration</p>
+ </div>
+
+ <div class="grid-item project">
+ <i class="fas fa-cloud" aria-hidden="true"></i>
+ <h3>Weather App</h3>
+ <p>Real-time forecasts</p>
+ </div>
+
+ <div class="grid-item project">
+ <i class="fas fa-camera" aria-hidden="true"></i>
+ <h3>Photo Gallery</h3>
+ <p>Image showcase</p>
+ </div>
+
+ <!-- Contact -->
+ <div class="grid-item contact" id="contact">
+ <h2>Get In Touch</h2>
+ <p><span data-content="email">{{email}}</span></p>
+ <p><span data-content="phone">{{phone}}</span></p>
+ <p><span data-content="location">{{location}}</span></p>
+ <div class="social-grid">
+ <a href="{{linkedin}}"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+ <a href="{{github}}"><i class="fab fa-github" aria-hidden="true"></i></a>
+ <a href="{{twitter}}"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+ <a href="{{website}}"><i class="fas fa-globe" aria-hidden="true"></i></a>
+ </div>
+ </div>
+ </div>
+<script>
+
+ // ========== ENHANCED NAVIGATION & BUTTONS ==========
+ (function() {
+ 'use strict';
+
+ // Smooth scroll for all anchor links
+ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+ anchor.addEventListener('click', function(e) {
+ const href = this.getAttribute('href');
+ if (href === '#' || href === '#!') return;
+
+ const target = document.querySelector(href);
+ if (target) {
+ e.preventDefault();
+ const navHeight = document.querySelector('nav')?.offsetHeight || 70;
+ const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+ window.scrollTo({
+ top: targetPosition,
+ behavior: 'smooth'
+ });
+
+ // Update URL without jumping
+ history.pushState(null, null, href);
+ }
+ });
+ });
+
+ // Active navigation link on scroll
+ const sections = document.querySelectorAll('section[id]');
+ const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+ function updateActiveLink() {
+ const scrollPos = window.scrollY + 100;
+
+ sections.forEach(section => {
+ const sectionTop = section.offsetTop;
+ const sectionHeight = section.offsetHeight;
+ const sectionId = section.getAttribute('id');
+
+ if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+ navLinks.forEach(link => {
+ link.classList.remove('active');
+ if (link.getAttribute('href') === '#' + sectionId) {
+ link.classList.add('active');
+ }
+ });
+ }
+ });
+ }
+
+ window.addEventListener('scroll', updateActiveLink, { passive: true });
+ updateActiveLink(); // Initial call
+
+ // Button ripple effect
+ document.querySelectorAll('.btn, .cta-btn, button[type="submit"]').forEach(btn => {
+ btn.addEventListener('click', function(e) {
+ const ripple = document.createElement('span');
+ const rect = this.getBoundingClientRect();
+ const size = Math.max(rect.width, rect.height);
+ const x = e.clientX - rect.left - size / 2;
+ const y = e.clientY - rect.top - size / 2;
+
+ ripple.style.cssText = `
+ position: absolute;
+ width: ${size}px;
+ height: ${size}px;
+ left: ${x}px;
+ top: ${y}px;
+ background: rgba(255, 255, 255, 0.4);
+ border-radius: 50%;
+ transform: scale(0);
+ animation: ripple-effect 0.6s ease-out;
+ pointer-events: none;
+ `;
+
+ this.style.position = 'relative';
+ this.style.overflow = 'hidden';
+ this.appendChild(ripple);
+
+ setTimeout(() => ripple.remove(), 600);
+ });
+ });
+
+ // Add ripple animation keyframes
+ if (!document.querySelector('#ripple-styles')) {
+ const style = document.createElement('style');
+ style.id = 'ripple-styles';
+ style.textContent = `
+ @keyframes ripple-effect {
+ to { transform: scale(4); opacity: 0; }
+ }
+ `;
+ document.head.appendChild(style);
+ }
+
+ // Mobile menu toggle enhancement
+ const menuToggle = document.querySelector('.menu-toggle');
+ const navMenu = document.querySelector('nav ul, nav .nav-links, .nav-list, .nav-menu');
+ const navOverlay = document.querySelector('.nav-overlay');
+
+ function closeMenu() {
+ menuToggle?.classList.remove('active');
+ navMenu?.classList.remove('active');
+ navOverlay?.classList.remove('active');
+ menuToggle?.setAttribute('aria-expanded', 'false');
+ document.body.style.overflow = '';
+ }
+
+ function openMenu() {
+ menuToggle?.classList.add('active');
+ navMenu?.classList.add('active');
+ navOverlay?.classList.add('active');
+ menuToggle?.setAttribute('aria-expanded', 'true');
+ document.body.style.overflow = 'hidden';
+ }
+
+ menuToggle?.addEventListener('click', function(e) {
+ e.stopPropagation();
+ navMenu?.classList.contains('active') ? closeMenu() : openMenu();
+ });
+
+ // Close menu on link click
+ navMenu?.querySelectorAll('a').forEach(link => {
+ link.addEventListener('click', closeMenu);
+ });
+
+ // Close on overlay click
+ navOverlay?.addEventListener('click', closeMenu);
+
+ // Close on escape key
+ document.addEventListener('keydown', e => {
+ if (e.key === 'Escape') closeMenu();
+ });
+
+ // Close on resize to desktop
+ window.addEventListener('resize', () => {
+ if (window.innerWidth > 768) closeMenu();
+ });
+
+ // Nav scroll effect
+ const nav = document.querySelector('nav');
+ let lastScroll = 0;
+
+ window.addEventListener('scroll', () => {
+ const currentScroll = window.pageYOffset;
+
+ if (nav) {
+ // Add scrolled class
+ nav.classList.toggle('scrolled', currentScroll > 50);
+
+ // Hide/show nav on scroll (optional)
+ if (currentScroll > lastScroll && currentScroll > 300) {
+ nav.style.transform = 'translateY(-100%)';
+ } else {
+ nav.style.transform = 'translateY(0)';
+ }
+ }
+
+ lastScroll = currentScroll;
+ }, { passive: true });
+
+ // Form submission with loading state
+ document.querySelectorAll('form').forEach(form => {
+ form.addEventListener('submit', function(e) {
+ const submitBtn = this.querySelector('[type="submit"]');
+ if (submitBtn && !submitBtn.classList.contains('loading')) {
+ submitBtn.classList.add('loading');
+ submitBtn.dataset.originalText = submitBtn.textContent;
+ submitBtn.textContent = 'Sending...';
+ }
+ });
+ });
+
+ // Keyboard navigation for buttons
+ document.querySelectorAll('.btn, .cta-btn, .contact-link').forEach(btn => {
+ btn.setAttribute('role', 'button');
+ if (!btn.getAttribute('tabindex')) {
+ btn.setAttribute('tabindex', '0');
+ }
+
+ btn.addEventListener('keydown', function(e) {
+ if (e.key === 'Enter' || e.key === ' ') {
+ e.preventDefault();
+ this.click();
+ }
+ });
+ });
+
+ // Reveal animations on scroll using IntersectionObserver
+ const revealElements = document.querySelectorAll('.reveal, section, .skill-item, .project-card, .grid-item');
+
+ if ('IntersectionObserver' in window) {
+ const revealObserver = new IntersectionObserver((entries) => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ entry.target.classList.add('active');
+ revealObserver.unobserve(entry.target);
+ }
+ });
+ }, {
+ threshold: 0.1,
+ rootMargin: '0px 0px -50px 0px'
+ });
+
+ revealElements.forEach(el => {
+ el.classList.add('reveal');
+ revealObserver.observe(el);
+ });
+ } else {
+ revealElements.forEach(el => el.classList.add('active'));
+ }
+
+ })();
+
+</script>
+
+    <script>
+    // Portfolio Builder Real-time Update API
+    window.builderAPI = {
+        updateContent: function(key, value) {
+            const elements = document.querySelectorAll('[data-content="' + key + '"]');
+            elements.forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.value = value;
+                } else if (el.tagName === 'IMG') {
+                    el.src = value;
+                    el.alt = value;
+                } else if (el.tagName === 'A') {
+                    el.href = value;
+                } else {
+                    el.textContent = value;
+                }
+            });
+            
+            // Update any remaining template variables
+            this.replaceVariable(key, value);
+        },
+        
+        replaceVariable: function(key, value) {
+            const walker = document.createTreeWalker(
+                document.body,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+            
+            let node;
+            while (node = walker.nextNode()) {
+                if (node.nodeValue.includes('{{' + key + '}}')) {
+                    const span = document.createElement('span');
+                    span.setAttribute('data-content', key);
+                    span.textContent = value;
+                    node.parentNode.replaceChild(span, node);
+                }
+            }
+        },
+        
+        updateTheme: function(theme) {
+            const root = document.documentElement;
+            if (theme.primaryColor) root.style.setProperty('--primary', theme.primaryColor);
+            if (theme.secondaryColor) root.style.setProperty('--secondary', theme.secondaryColor);
+            if (theme.bgColor) root.style.setProperty('--bg', theme.bgColor);
+            if (theme.textColor) root.style.setProperty('--text', theme.textColor);
+            if (theme.borderRadius !== undefined) root.style.setProperty('--border-radius', theme.borderRadius + 'px');
+            if (theme.fontFamily) document.body.style.fontFamily = theme.fontFamily;
+        },
+        
+        updateNavigation: function(config) {
+            const nav = document.querySelector('[data-element="nav"]');
+            if (!nav) return;
+            
+            const root = document.documentElement;
+            if (config.bgColor) root.style.setProperty('--nav-bg', config.bgColor);
+            if (config.textColor) root.style.setProperty('--nav-text', config.textColor);
+            if (config.opacity !== undefined) nav.style.opacity = config.opacity / 100;
+            
+            if (config.blur) {
+                nav.style.backdropFilter = 'blur(10px)';
+                nav.style.webkitBackdropFilter = 'blur(10px)';
+            } else {
+                nav.style.backdropFilter = 'none';
+                nav.style.webkitBackdropFilter = 'none';
+            }
+        },
+        
+        toggleSection: function(sectionId, enabled) {
+            const section = document.querySelector('[data-section="' + sectionId + '"]');
+            if (section) {
+                if (enabled) {
+                    section.classList.remove('builder-hidden');
+                } else {
+                    section.classList.add('builder-hidden');
+                }
+            }
+        },
+        
+        addSection: function(sectionData) {
+            const section = document.createElement('section');
+            section.id = sectionData.id;
+            section.setAttribute('data-section', sectionData.id);
+            section.style.padding = '5rem 0';
+            
+            section.innerHTML = `
+                <div class="container">
+                    <h2 class="section-title">${sectionData.title}</h2>
+                    <div class="section-content">${sectionData.content}</div>
+                </div>
+            `;
+            
+            const allSections = document.querySelectorAll('section[data-section]');
+            if (sectionData.position >= allSections.length) {
+                document.body.appendChild(section);
+            } else {
+                allSections[sectionData.position].parentNode.insertBefore(
+                    section, 
+                    allSections[sectionData.position]
+                );
+            }
+        },
+        
+        updateSkills: function(skills) {
+            const skillsSection = document.querySelector('[data-section="skills"]');
+            if (!skillsSection) return;
+            
+            const skillBars = skillsSection.querySelectorAll('[data-element="skill-bar"]');
+            skills.forEach((skill, index) => {
+                if (skillBars[index]) {
+                    skillBars[index].style.width = skill.level + '%';
+                    const nameEl = skillBars[index].closest('.skill-card, .skill-item').querySelector('.skill-name');
+                    if (nameEl) nameEl.textContent = skill.name;
+                }
+            });
+        },
+        
+        refresh: function() {
+            // Trigger any animations or re-render logic
+            const sections = document.querySelectorAll('section[data-section]');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                }, 50);
+            });
+        }
+    };
+    
+    // Make API accessible from parent window (for iframe usage)
+    if (window.parent !== window) {
+        window.parent.postMessage({ type: 'builder-ready' }, '*');
+    }
+    
+    console.log('Portfolio Builder API initialized');
+    
+
+// ========== SCROLL ANIMATION SYSTEM ==========
+(function() {
+    'use strict';
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                // Stagger animation delay
+                setTimeout(() => {
+                    entry.target.classList.add('animate-in');
+                }, index * 50);
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all elements with animation classes
+    document.querySelectorAll('.fade-element, .card, .skill-item, .project-card, .skill-card, .timeline-item, .gradient-card, section:not(.hero)').forEach(el => {
+        if (!el.classList.contains('fade-element') && !el.classList.contains('animate-in')) {
+            el.classList.add('fade-element');
+        }
+        fadeObserver.observe(el);
+    });
+    
+    // Stagger animations for grid items
+    document.querySelectorAll('.cards-grid > *, .skills-grid > *, .projects-grid > *').forEach((el, index) => {
+        el.classList.add('stagger-item');
+        el.style.transitionDelay = `${index * 0.1}s`;
+        fadeObserver.observe(el);
+    });
+})();
+
+// ========== SCROLL PROGRESS BAR ==========
+(function() {
+    let progressBar = document.querySelector('.scroll-progress');
+    
+    if (!progressBar) {
+        progressBar = document.createElement('div');
+        progressBar.className = 'scroll-progress';
+        progressBar.setAttribute('role', 'progressbar');
+        progressBar.setAttribute('aria-label', 'Reading progress');
+        document.body.prepend(progressBar);
+    }
+    
+    function updateScrollProgress() {
+        const windowHeight = window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight - windowHeight;
+        const scrolled = window.pageYOffset;
+        const progress = (scrolled / documentHeight) * 100;
+        
+        progressBar.style.width = progress + '%';
+        progressBar.setAttribute('aria-valuenow', Math.round(progress));
+    }
+    
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+})();
+
+// ========== BACK TO TOP BUTTON ==========
+(function() {
+    let backToTop = document.querySelector('.back-to-top');
+    
+    if (!backToTop) {
+        backToTop = document.createElement('button');
+        backToTop.className = 'back-to-top';
+        backToTop.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+        backToTop.setAttribute('aria-label', 'Back to top');
+        backToTop.setAttribute('type', 'button');
+        document.body.appendChild(backToTop);
+    }
+    
+    function toggleBackToTop() {
+        if (window.pageYOffset > 300) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    }
+    
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+})();
+
+// ========== SMOOTH SCROLL WITH EASING ==========
+(function() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#' || href === '#!') return;
+            
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const navHeight = document.querySelector('nav, header')?.offsetHeight || 80;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Update URL without jumping
+                if (history.pushState) {
+                    history.pushState(null, null, href);
+                }
+                
+                // Focus management for accessibility
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+            }
+        });
+    });
+})();
+
+// ========== ACTIVE NAVIGATION HIGHLIGHTING ==========
+(function() {
+    const sections = document.querySelectorAll('section[id], section[data-section]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    
+    if (sections.length && navLinks.length) {
+        function updateActiveNav() {
+            const scrollPos = window.pageYOffset + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.id || section.getAttribute('data-section');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        const linkHref = link.getAttribute('href');
+                        if (linkHref === '#' + sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+    }
+})();
+
+// ========== IMAGE LAZY LOADING WITH BLUR-UP ==========
+(function() {
+    const images = document.querySelectorAll('img[loading="lazy"]');
+    
+    images.forEach(img => {
+        img.addEventListener('load', function() {
+            this.classList.add('loaded');
+        });
+        
+        // If already loaded (cached)
+        if (img.complete) {
+            img.classList.add('loaded');
+        }
+    });
+})();
+
+// ========== BUTTON RIPPLE EFFECT ==========
+(function() {
+    document.querySelectorAll('.btn, .cta-btn, button[type="submit"]').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: rgba(255, 255, 255, 0.5);
+                border-radius: 50%;
+                transform: scale(0);
+                animation: ripple-animation 0.6s ease-out;
+                pointer-events: none;
+            `;
+            
+            this.style.position = this.style.position || 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+    
+    // Add ripple animation if not exists
+    if (!document.querySelector('#ripple-animation-style')) {
+        const style = document.createElement('style');
+        style.id = 'ripple-animation-style';
+        style.textContent = `
+            @keyframes ripple-animation {
+                to { transform: scale(4); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+})();
+
+// ========== MAGNETIC CURSOR EFFECT (Desktop Only) ==========
+(function() {
+    if (window.innerWidth > 768) {
+        const magneticElements = document.querySelectorAll('.btn, .social-link, .project-link, .nav-cta');
+        
+        magneticElements.forEach(el => {
+            el.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                this.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+            });
+        });
+    }
+})();
+
+// ========== PARALLAX SCROLLING ==========
+(function() {
+    const parallaxElements = document.querySelectorAll('.hero, .parallax-section');
+    
+    function updateParallax() {
+        const scrolled = window.pageYOffset;
+        
+        parallaxElements.forEach((el, index) => {
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+                const speed = 0.5;
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            }
+        });
+    }
+    
+    if (parallaxElements.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('scroll', () => {
+            window.requestAnimationFrame(updateParallax);
+        }, { passive: true });
+    }
+})();
+
+// ========== FORM VALIDATION ANIMATIONS ==========
+(function() {
+    const forms = document.querySelectorAll('form');
+    
+    forms.forEach(form => {
+        const inputs = form.querySelectorAll('input, textarea, select');
+        
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !this.checkValidity()) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.classList.contains('error') && this.checkValidity()) {
+                    this.classList.remove('error');
+                }
+            });
+        });
+        
+        form.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('[type="submit"]');
+            if (submitBtn && !submitBtn.classList.contains('loading')) {
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+                
+                // Remove loading state after 3 seconds (adjust based on actual form handling)
+                setTimeout(() => {
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                }, 3000);
+            }
+        });
+    });
+})();
+
+// ========== KEYBOARD NAVIGATION ENHANCEMENT ==========
+(function() {
+    // Close modals/menus on Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            // Close mobile menu
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('nav ul, nav .nav-links');
+            const overlay = document.querySelector('.nav-overlay');
+            
+            if (navMenu && navMenu.classList.contains('active')) {
+                menuToggle?.classList.remove('active');
+                navMenu.classList.remove('active');
+                overlay?.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+    
+    // Tab trapping in mobile menu
+    const navMenu = document.querySelector('nav ul, nav .nav-links');
+    if (navMenu) {
+        navMenu.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab' && this.classList.contains('active')) {
+                const focusableElements = this.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])');
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+                
+                if (e.shiftKey && document.activeElement === firstElement) {
+                    lastElement.focus();
+                    e.preventDefault();
+                } else if (!e.shiftKey && document.activeElement === lastElement) {
+                    firstElement.focus();
+                    e.preventDefault();
+                }
+            }
+        });
+    }
+})();
+
+// ========== TOUCH GESTURE SUPPORT ==========
+(function() {
+    if ('ontouchstart' in window) {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+        
+        function handleSwipe() {
+            const swipeThreshold = 100;
+            const diff = touchStartX - touchEndX;
+            
+            // Swipe left to close mobile menu
+            if (diff > swipeThreshold) {
+                const navMenu = document.querySelector('nav ul, nav .nav-links');
+                if (navMenu && navMenu.classList.contains('active')) {
+                    const menuToggle = document.querySelector('.menu-toggle');
+                    const overlay = document.querySelector('.nav-overlay');
+                    
+                    menuToggle?.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    overlay?.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+    }
+})();
+
+// ========== DEBOUNCED RESIZE HANDLER ==========
+(function() {
+    let resizeTimeout;
+    
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            // Close mobile menu on resize to desktop
+            if (window.innerWidth > 768) {
+                const menuToggle = document.querySelector('.menu-toggle');
+                const navMenu = document.querySelector('nav ul, nav .nav-links');
+                const overlay = document.querySelector('.nav-overlay');
+                
+                menuToggle?.classList.remove('active');
+                navMenu?.classList.remove('active');
+                overlay?.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }, 250);
+    });
+})();
+
+// ========== ERROR HANDLING ==========
+window.addEventListener('error', function(e) {
+    // Ignore expected template placeholder errors (404s for {{variables}})
+    if (e.target && e.target.tagName === 'IMG' && e.target.src.includes('%7B%7B')) {
+        return; // Template placeholder image, ignore
+    }
+    if (e.error) {
+        console.warn('JS Error:', e.error.message || e.error);
+    }
+}, true);
+
+console.log('✨ Advanced features loaded successfully');
+
+</script>
+        
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Builder - Real-time Preview Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        .controls {
+            width: 350px;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            border-right: 1px solid #ddd;
+        }
+        
+        .preview {
+            flex: 1;
+            background: #fff;
+            position: relative;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .control-group input,
+        .control-group textarea,
+        .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .control-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .control-group button {
+            width: 100%;
+            padding: 12px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .control-group button:hover {
+            background: #4f46e5;
+        }
+        
+        .color-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .color-input input[type="color"] {
+            width: 60px;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .color-input input[type="text"] {
+            flex: 1;
+        }
+        
+        h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #1f2937;
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 8px;
+        }
+        
+        .status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: #10b981;
+            color: white;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 1000;
+        }
+        
+        .status.error {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="status" id="status">Preview Ready</div>
+    
+    <div class="container">
+        <div class="controls">
+            <h2>🎨 Template Selection</h2>
+            <div class="control-group">
+                <label>Template</label>
+                <select id="templateSelect">
+                    <optgroup label="Modern">
+                        <option value="templates/modern.html">Modern</option>
+                        <option value="templates/minimal.html">Minimal</option>
+                        <option value="templates/minimal-zen.html">Minimal Zen</option>
+                    </optgroup>
+                    <optgroup label="Creative">
+                        <option value="templates/cyberpunk.html">Cyberpunk</option>
+                        <option value="templates/neon-dreams.html">Neon Dreams</option>
+                        <option value="templates/retro-wave.html">Retro Wave</option>
+                    </optgroup>
+                    <optgroup label="Professional">
+                        <option value="templates/professional.html">Professional</option>
+                        <option value="templates/editorial.html">Editorial</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <h2>👤 Personal Information</h2>
+            <div class="control-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" value="John Doe" placeholder="Your Name">
+            </div>
+            
+            <div class="control-group">
+                <label>Job Title</label>
+                <input type="text" id="jobTitle" value="Full Stack Developer" placeholder="Your Job Title">
+            </div>
+            
+            <div class="control-group">
+                <label>Bio</label>
+                <textarea id="bio" placeholder="Tell us about yourself...">Passionate developer creating amazing web experiences with modern technologies.</textarea>
+            </div>
+            
+            <div class="control-group">
+                <label>Email</label>
+                <input type="email" id="email" value="john@example.com">
+            </div>
+            
+            <div class="control-group">
+                <label>Phone</label>
+                <input type="tel" id="phone" value="+1 (555) 123-4567">
+            </div>
+            
+            <div class="control-group">
+                <label>Location</label>
+                <input type="text" id="location" value="San Francisco, CA">
+            </div>
+            
+            <h2>🌐 Social Links</h2>
+            <div class="control-group">
+                <label>GitHub</label>
+                <input type="url" id="github" value="https://github.com/johndoe">
+            </div>
+            
+            <div class="control-group">
+                <label>LinkedIn</label>
+                <input type="url" id="linkedin" value="https://linkedin.com/in/johndoe">
+            </div>
+            
+            <div class="control-group">
+                <label>Twitter</label>
+                <input type="url" id="twitter" value="https://twitter.com/johndoe">
+            </div>
+            
+            <h2>🎨 Theme Customization</h2>
+            <div class="control-group">
+                <label>Primary Color</label>
+                <div class="color-input">
+                    <input type="color" id="primaryColor" value="#6366f1">
+                    <input type="text" id="primaryColorText" value="#6366f1">
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>Secondary Color</label>
+                <div class="color-input">
+                    <input type="color" id="secondaryColor" value="#8b5cf6">
+                    <input type="text" id="secondaryColorText" value="#8b5cf6">
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>Font Family</label>
+                <select id="fontFamily">
+                    <option value="'Inter', sans-serif">Inter</option>
+                    <option value="'Poppins', sans-serif">Poppins</option>
+                    <option value="'Roboto', sans-serif">Roboto</option>
+                    <option value="'Montserrat', sans-serif">Montserrat</option>
+                    <option value="'Open Sans', sans-serif">Open Sans</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>Border Radius</label>
+                <select id="borderRadius">
+                    <option value="0">Sharp (0px)</option>
+                    <option value="5px">Subtle (5px)</option>
+                    <option value="10px" selected>Rounded (10px)</option>
+                    <option value="15px">Very Rounded (15px)</option>
+                    <option value="20px">Extra Rounded (20px)</option>
+                </select>
+            </div>
+            
+            <h2>🧭 Navigation Style</h2>
+            <div class="control-group">
+                <select id="navStyle">
+                    <option value="centered">Centered</option>
+                    <option value="fixed-solid">Fixed Solid</option>
+                    <option value="fixed-transparent">Fixed Transparent</option>
+                    <option value="hamburger">Hamburger Menu</option>
+                    <option value="minimal">Minimal</option>
+                    <option value="sidebar">Sidebar</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <button id="applyAll">Apply All Changes</button>
+            </div>
+        </div>
+        
+        <div class="preview">
+            <iframe id="previewFrame" src="templates/modern.html"></iframe>
+        </div>
+    </div>
+    
+    <script>
+        const iframe = document.getElementById('previewFrame');
+        const status = document.getElementById('status');
+        
+        let portfolioData = {
+            fullName: 'John Doe',
+            jobTitle: 'Full Stack Developer',
+            bio: 'Passionate developer creating amazing web experiences with modern technologies.',
+            email: 'john@example.com',
+            phone: '+1 (555) 123-4567',
+            location: 'San Francisco, CA',
+            github: 'https://github.com/johndoe',
+            linkedin: 'https://linkedin.com/in/johndoe',
+            twitter: 'https://twitter.com/johndoe',
+            website: 'https://johndoe.com',
+            profilePic: 'https://via.placeholder.com/300',
+            primaryColor: '#6366f1',
+            secondaryColor: '#8b5cf6',
+            fontFamily: "'Inter', sans-serif",
+            borderRadius: '10px',
+            bgColor: '#ffffff',
+            textColor: '#1f2937'
+        };
+        
+        function showStatus(message, isError = false) {
+            status.textContent = message;
+            status.className = 'status' + (isError ? ' error' : '');
+            setTimeout(() => {
+                status.textContent = 'Preview Ready';
+                status.className = 'status';
+            }, 2000);
+        }
+        
+        function updatePreview() {
+            if (!iframe.contentWindow) return;
+            
+            try {
+                iframe.contentWindow.postMessage({
+                    type: 'UPDATE_CONTENT',
+                    data: portfolioData
+                }, '*');
+                showStatus('✓ Updated!');
+            } catch (e) {
+                showStatus('Error updating preview', true);
+                console.error(e);
+            }
+        }
+        
+        function updateTheme() {
+            if (!iframe.contentWindow) return;
+            
+            try {
+                iframe.contentWindow.postMessage({
+                    type: 'UPDATE_THEME',
+                    theme: {
+                        primaryColor: portfolioData.primaryColor,
+                        secondaryColor: portfolioData.secondaryColor,
+                        fontFamily: portfolioData.fontFamily,
+                        borderRadius: portfolioData.borderRadius
+                    }
+                }, '*');
+                showStatus('✓ Theme Updated!');
+            } catch (e) {
+                showStatus('Error updating theme', true);
+                console.error(e);
+            }
+        }
+        
+        // Real-time input listeners
+        document.getElementById('fullName').addEventListener('input', (e) => {
+            portfolioData.fullName = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('jobTitle').addEventListener('input', (e) => {
+            portfolioData.jobTitle = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('bio').addEventListener('input', (e) => {
+            portfolioData.bio = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('email').addEventListener('input', (e) => {
+            portfolioData.email = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('phone').addEventListener('input', (e) => {
+            portfolioData.phone = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('location').addEventListener('input', (e) => {
+            portfolioData.location = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('github').addEventListener('input', (e) => {
+            portfolioData.github = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('linkedin').addEventListener('input', (e) => {
+            portfolioData.linkedin = e.target.value;
+            updatePreview();
+        });
+        
+        document.getElementById('twitter').addEventListener('input', (e) => {
+            portfolioData.twitter = e.target.value;
+            updatePreview();
+        });
+        
+        // Color pickers
+        document.getElementById('primaryColor').addEventListener('input', (e) => {
+            const color = e.target.value;
+            document.getElementById('primaryColorText').value = color;
+            portfolioData.primaryColor = color;
+            updateTheme();
+        });
+        
+        document.getElementById('primaryColorText').addEventListener('input', (e) => {
+            const color = e.target.value;
+            document.getElementById('primaryColor').value = color;
+            portfolioData.primaryColor = color;
+            updateTheme();
+        });
+        
+        document.getElementById('secondaryColor').addEventListener('input', (e) => {
+            const color = e.target.value;
+            document.getElementById('secondaryColorText').value = color;
+            portfolioData.secondaryColor = color;
+            updateTheme();
+        });
+        
+        document.getElementById('secondaryColorText').addEventListener('input', (e) => {
+            const color = e.target.value;
+            document.getElementById('secondaryColor').value = color;
+            portfolioData.secondaryColor = color;
+            updateTheme();
+        });
+        
+        document.getElementById('fontFamily').addEventListener('change', (e) => {
+            portfolioData.fontFamily = e.target.value;
+            updateTheme();
+        });
+        
+        document.getElementById('borderRadius').addEventListener('change', (e) => {
+            portfolioData.borderRadius = e.target.value;
+            updateTheme();
+        });
+        
+        // Navigation style
+        document.getElementById('navStyle').addEventListener('change', (e) => {
+            const style = e.target.value;
+            if (!iframe.contentWindow) return;
+            
+            try {
+                iframe.contentWindow.postMessage({
+                    type: 'CHANGE_NAV_STYLE',
+                    style: style
+                }, '*');
+                showStatus('✓ Navigation Updated!');
+            } catch (e) {
+                showStatus('Error changing navigation', true);
+            }
+        });
+        
+        // Template change
+        document.getElementById('templateSelect').addEventListener('change', (e) => {
+            iframe.src = e.target.value;
+            showStatus('Loading template...');
+        });
+        
+        // Apply all button
+        document.getElementById('applyAll').addEventListener('click', () => {
+            updatePreview();
+            updateTheme();
+            showStatus('✓ All changes applied!');
+        });
+        
+        // Initialize when iframe loads
+        iframe.addEventListener('load', () => {
+            setTimeout(() => {
+                updatePreview();
+                updateTheme();
+                showStatus('✓ Template loaded!');
+            }, 500);
+        });
+        
+        console.log('Portfolio Builder Test Page Initialized');
+    </script>
+</body>
+</html>

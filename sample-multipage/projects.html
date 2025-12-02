@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects and Activities - School projects and outputs completed in Elective 1">
+    <meta name="author" content="Your Name">
+    <title>Projects & Activities | My E-Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">MyPortfolio</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Projects & Activities</h1>
+                <p>School projects, activities, and outputs completed during my studies</p>
+            </div>
+        </section>
+
+        <!-- Project Filter (JavaScript Feature) -->
+        <section class="project-filter">
+            <div class="container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="html">HTML</button>
+                    <button class="filter-btn" data-filter="css">CSS</button>
+                    <button class="filter-btn" data-filter="javascript">JavaScript</button>
+                    <button class="filter-btn" data-filter="php">PHP</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section class="projects-section">
+            <div class="container">
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card" data-category="html css">
+                        <div class="project-image">
+                            <img src="images/project1.jpg" alt="Personal Portfolio Website">
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Personal Portfolio Website</h3>
+                            <p>A responsive portfolio website built using HTML and CSS. Features modern design with flexbox and grid layouts.</p>
+                            <div class="project-tags">
+                                <span class="tag html">HTML</span>
+                                <span class="tag css">CSS</span>
+                            </div>
+                            <div class="project-date">
+                                <i class="fas fa-calendar"></i> October 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card" data-category="javascript">
+                        <div class="project-image">
+                            <img src="images/project2.jpg" alt="Interactive Calculator">
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Interactive Calculator</h3>
+                            <p>A functional calculator with JavaScript. Includes basic arithmetic operations and keyboard support.</p>
+                            <div class="project-tags">
+                                <span class="tag html">HTML</span>
+                                <span class="tag css">CSS</span>
+                                <span class="tag js">JavaScript</span>
+                            </div>
+                            <div class="project-date">
+                                <i class="fas fa-calendar"></i> October 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card" data-category="javascript">
+                        <div class="project-image">
+                            <img src="images/project3.jpg" alt="To-Do List App">
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>To-Do List Application</h3>
+                            <p>A dynamic to-do list with add, delete, and complete functionality using JavaScript DOM manipulation.</p>
+                            <div class="project-tags">
+                                <span class="tag html">HTML</span>
+                                <span class="tag css">CSS</span>
+                                <span class="tag js">JavaScript</span>
+                            </div>
+                            <div class="project-date">
+                                <i class="fas fa-calendar"></i> November 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card" data-category="php">
+                        <div class="project-image">
+                            <img src="images/project4.jpg" alt="Contact Form with PHP">
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Contact Form System</h3>
+                            <p>A contact form with PHP backend processing, form validation, and email functionality.</p>
+                            <div class="project-tags">
+                                <span class="tag html">HTML</span>
+                                <span class="tag css">CSS</span>
+                                <span class="tag php">PHP</span>
+                            </div>
+                            <div class="project-date">
+                                <i class="fas fa-calendar"></i> November 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card" data-category="php">
+                        <div class="project-image">
+                            <img src="images/project5.jpg" alt="Login System">
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Simple Login System</h3>
+                            <p>A login simulation with PHP sessions, form validation, and user authentication logic.</p>
+                            <div class="project-tags">
+                                <span class="tag html">HTML</span>
+                                <span class="tag css">CSS</span>
+                                <span class="tag php">PHP</span>
+                            </div>
+                            <div class="project-date">
+                                <i class="fas fa-calendar"></i> November 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 - This E-Portfolio -->
+                    <div class="project-card featured" data-category="html css javascript php">
+                        <div class="project-badge">Final Project</div>
+                        <div class="project-image">
+                            <img src="images/project6.jpg" alt="E-Portfolio Website">
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>E-Portfolio Website</h3>
+                            <p>This comprehensive E-Portfolio showcasing all skills learned in Elective 1, featuring HTML, CSS, JavaScript, and PHP.</p>
+                            <div class="project-tags">
+                                <span class="tag html">HTML</span>
+                                <span class="tag css">CSS</span>
+                                <span class="tag js">JavaScript</span>
+                                <span class="tag php">PHP</span>
+                            </div>
+                            <div class="project-date">
+                                <i class="fas fa-calendar"></i> December 2024
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section class="activities-section">
+            <div class="container">
+                <h2><i class="fas fa-tasks"></i> Course Activities</h2>
+                <div class="activities-list">
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="activity-content">
+                            <h3>Activity 1: HTML Basics</h3>
+                            <p>Created a simple webpage using HTML tags, headings, paragraphs, and lists.</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="activity-content">
+                            <h3>Activity 2: CSS Styling</h3>
+                            <p>Applied CSS styles including colors, fonts, margins, and basic layouts.</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="activity-content">
+                            <h3>Activity 3: Responsive Design</h3>
+                            <p>Made a webpage responsive using media queries and flexible layouts.</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="activity-content">
+                            <h3>Activity 4: JavaScript Functions</h3>
+                            <p>Wrote JavaScript functions for form validation and DOM manipulation.</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="activity-content">
+                            <h3>Activity 5: PHP Form Handling</h3>
+                            <p>Created a form that processes and displays submitted data using PHP.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Gallery with Lightbox (JavaScript Feature) -->
+        <section class="gallery-section">
+            <div class="container">
+                <h2><i class="fas fa-images"></i> Project Screenshots</h2>
+                <div class="gallery-grid" id="gallery">
+                    <div class="gallery-item" onclick="openLightbox(0)">
+                        <img src="images/screenshot1.jpg" alt="Screenshot 1">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(1)">
+                        <img src="images/screenshot2.jpg" alt="Screenshot 2">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(2)">
+                        <img src="images/screenshot3.jpg" alt="Screenshot 3">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(3)">
+                        <img src="images/screenshot4.jpg" alt="Screenshot 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <button class="lightbox-prev" onclick="changeSlide(-1)">&#10094;</button>
+            <img src="" alt="Lightbox Image" id="lightbox-img">
+            <button class="lightbox-next" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>My E-Portfolio</h3>
+                    <p>Created for Elective 1 - Scripting Languages</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="skills.html">Skills</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="reflection.html">Reflection</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Your Name. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <!-- JavaScript for Project Filter and Lightbox -->
+    <script>
+        // Project Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const categories = card.getAttribute('data-category');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox Functionality
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        let currentSlide = 0;
+
+        function openLightbox(index) {
+            currentSlide = index;
+            lightbox.style.display = 'flex';
+            lightboxImg.src = galleryImages[index].src;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= galleryImages.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = galleryImages.length - 1;
+            lightboxImg.src = galleryImages[currentSlide].src;
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
