@@ -1,769 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keth's Portfolio Builder - Create Your Professional Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/builder.css">
-    <link rel="stylesheet" href="assets/css/realtime-preview.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Techy/Cody Background Effects */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #0a0a0a;
-            z-index: -2;
-        }
-
-        /* Matrix/Code Rain Background */
-        #matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.08;
-            pointer-events: none;
-        }
-
-        /* Floating Code Particles */
-        .code-particles {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            color: #8b5cf6;
-            opacity: 0;
-            animation: floatUp 10s linear infinite;
-            text-shadow: 0 0 10px #8b5cf6;
-        }
-
-        @keyframes floatUp {
-            0% {
-                opacity: 0;
-                transform: translateY(100vh) rotate(0deg);
-            }
-            10% {
-                opacity: 0.4;
-            }
-            90% {
-                opacity: 0.4;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-100px) rotate(10deg);
-            }
-        }
-
-        /* Glow Grid */
-        .glow-grid {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            background-image: 
-                linear-gradient(rgba(139, 92, 246, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        /* Update builder container */
-        .builder-container {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Enhanced Header Styling */
-        .builder-header {
-            background: rgba(10, 10, 10, 0.8) !important;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
-            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
-        }
-
-        .builder-header .logo {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .builder-header .logo h1 {
-            background: linear-gradient(90deg, #8b5cf6, #06b6d4, #10b981);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: relative;
-        }
-
-        .builder-header .logo h1::after {
-            content: '_';
-            animation: blink 1s step-end infinite;
-            -webkit-text-fill-color: #10b981;
-        }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-
-        .builder-header .logo i {
-            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.5));
-        }
-
-        /* Sidebar Enhancement */
-        .sidebar {
-            background: rgba(23, 23, 23, 0.95) !important;
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(139, 92, 246, 0.2) !important;
-        }
-
-        .sidebar-tabs {
-            border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
-        }
-
-        .tab-btn {
-            font-family: 'JetBrains Mono', monospace;
-            transition: all 0.3s;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, #8b5cf6, #06b6d4) !important;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-        }
-
-        /* Preview Area Enhancement */
-        .preview-area {
-            background: rgba(10, 10, 10, 0.5) !important;
-        }
-
-        .preview-header {
-            background: rgba(23, 23, 23, 0.95) !important;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
-        }
-
-        .preview-header h2 {
-            font-family: 'JetBrains Mono', monospace;
-            background: linear-gradient(90deg, #8b5cf6, #06b6d4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Buttons Enhancement */
-        .btn-primary {
-            background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
-            border: none !important;
-            font-family: 'JetBrains Mono', monospace;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-            transition: all 0.3s;
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            font-family: 'JetBrains Mono', monospace;
-            border-color: #10b981 !important;
-            color: #10b981 !important;
-            transition: all 0.3s;
-        }
-
-        .btn-secondary:hover {
-            background: #10b981 !important;
-            color: #0a0a0a !important;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
-        }
-
-        .btn-icon {
-            transition: all 0.3s;
-        }
-
-        .btn-icon:hover {
-            background: rgba(139, 92, 246, 0.2) !important;
-            border-color: #8b5cf6 !important;
-            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
-        }
-
-        .btn-icon.active {
-            background: linear-gradient(135deg, #8b5cf6, #06b6d4) !important;
-            border-color: #8b5cf6 !important;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keth's Portfolio Studio — Canva-Style Portfolio Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Matrix Background Canvas -->
-    <canvas id="matrix-bg"></canvas>
-    
-    <!-- Glow Grid -->
-    <div class="glow-grid"></div>
-    
-    <!-- Code Particles -->
-    <div class="code-particles" id="particles"></div>
-    <div class="builder-container">
-        <!-- Header -->
-        <header class="builder-header">
-            <div class="logo">
-                <i class="fas fa-briefcase"></i>
-                <h1>Portfolio Builder</h1>
-            </div>
-            <div class="header-actions">
-                <button class="btn btn-secondary" id="saveBtn">
-                    <i class="fas fa-save"></i> Save
-                </button>
-                <button class="btn btn-secondary" id="resetBtn" style="background: #ef4444; border-color: #ef4444;">
-                    <i class="fas fa-undo"></i> Reset
-                </button>
-                <button class="btn btn-primary" id="exportBtn">
-                    <i class="fas fa-download"></i> Export
-                </button>
-            </div>
-        </header>
+  <a href="#previewStage" class="skip-link">Skip to live preview</a>
 
-        <div class="builder-main">
-            <!-- Left Sidebar - Templates and Customization -->
-            <aside class="sidebar">
-                <div class="sidebar-tabs">
-                    <button class="tab-btn active" data-tab="templates">
-                        <i class="fas fa-th-large"></i> Templates
-                    </button>
-                    <button class="tab-btn" data-tab="customize">
-                        <i class="fas fa-palette"></i> Customize
-                    </button>
-                    <button class="tab-btn" data-tab="content">
-                        <i class="fas fa-edit"></i> Content
-                    </button>
-                    <button class="tab-btn" data-tab="sections">
-                        <i class="fas fa-layer-group"></i> Sections
-                    </button>
-                </div>
+  <!-- Optional subtle ambient matrix layer (toggled from topbar, off by default for studio clarity) -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-                <div class="sidebar-content">
-                    <!-- Templates Tab -->
-                    <div class="tab-content active" id="templates-tab">
-                        <h3>Choose a Template <span style="font-size: 0.8rem; color: #888;" id="templateCount">(53 templates)</span></h3>
-                        <div class="template-search" style="margin-bottom: 1rem;">
-                            <input type="text" id="templateSearch" placeholder="🔍 Search templates..." style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 0.875rem; transition: all 0.3s;">
-                        </div>
-                        
-                        <!-- Template Source Toggle -->
-                        <div class="template-source-toggle" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-                            <button class="source-btn active" data-source="base" style="flex: 1; padding: 0.6rem; border: 2px solid #7c3aed; background: #7c3aed; color: white; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">Base (38)</button>
-                            <button class="source-btn" data-source="generated" style="flex: 1; padding: 0.6rem; border: 2px solid #e5e7eb; background: white; color: #6b7280; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">Premium (15)</button>
-                        </div>
-                        
-                        <!-- Nav Style Filter (only for generated) -->
-                        <div class="nav-style-filter" id="navStyleFilter" style="display: none; margin-bottom: 1rem;">
-                            <label style="font-size: 0.75rem; color: #888; display: block; margin-bottom: 0.5rem;">Navigation Style:</label>
-                            <select id="navStyleSelect" style="width: 100%; padding: 0.6rem; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 0.85rem;">
-                                <option value="all">All Nav Styles</option>
-                                <option value="hamburger">Hamburger Menu</option>
-                                <option value="fixed-transparent">Fixed Transparent</option>
-                                <option value="fixed-solid">Fixed Solid</option>
-                                <option value="sidebar">Sidebar</option>
-                                <option value="minimal">Minimal</option>
-                                <option value="centered">Centered</option>
-                            </select>
-                        </div>
-                        
-                        <div class="template-categories" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                            <button class="category-btn active" data-category="all" style="padding: 0.4rem 0.8rem; border: none; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">All</button>
-                            <button class="category-btn" data-category="dark" style="padding: 0.4rem 0.8rem; border: 1px solid #e5e7eb; background: white; color: #6b7280; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer;">Dark</button>
-                            <button class="category-btn" data-category="light" style="padding: 0.4rem 0.8rem; border: 1px solid #e5e7eb; background: white; color: #6b7280; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer;">Light</button>
-                            <button class="category-btn" data-category="minimal" style="padding: 0.4rem 0.8rem; border: 1px solid #e5e7eb; background: white; color: #6b7280; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer;">Minimal</button>
-                            <button class="category-btn" data-category="creative" style="padding: 0.4rem 0.8rem; border: 1px solid #e5e7eb; background: white; color: #6b7280; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer;">Creative</button>
-                        </div>
-                        <div class="template-grid" id="templateGrid">
-                            <!-- Templates will be loaded dynamically -->
-                            <div style="text-align: center; padding: 2rem; color: #888;">
-                                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                                <p>Loading templates...</p>
-                            </div>
-                        </div>
-                    </div>
+  <div class="studio-shell" id="studioShell">
+    <!-- Top Studio Bar -->
+    <header class="studio-topbar" role="banner">
+      <div class="topbar-left">
+        <a href="getting-started.html" class="brand-link" title="Back to Landing Page">
+          <span class="brand-badge"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+          <span class="brand-title">Keth Studio</span>
+        </a>
+        <div class="divider-v" aria-hidden="true"></div>
+        <input
+          type="text"
+          id="projectTitleInput"
+          class="project-title-input"
+          value="My Developer Portfolio"
+          aria-label="Project title"
+          maxlength="60"
+        >
+        <span class="autosave-pill" id="autosavePill" aria-live="polite">
+          <i class="fas fa-check-circle" aria-hidden="true"></i> Ready
+        </span>
+      </div>
 
-                    <!-- Customize Tab -->
-                    <div class="tab-content" id="customize-tab">
-                        <h3>Customize Design</h3>
-                        
-                        <div class="color-preview-section">
-                            <h4 style="margin-bottom: 1rem; color: #6b7280;">Color Preview</h4>
-                            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
-                                <div id="primaryColorPreview" style="width: 50px; height: 50px; border-radius: 8px; background: #6366f1; border: 2px solid #e5e7eb;"></div>
-                                <div id="secondaryColorPreview" style="width: 50px; height: 50px; border-radius: 8px; background: #8b5cf6; border: 2px solid #e5e7eb;"></div>
-                                <div id="bgColorPreview" style="width: 50px; height: 50px; border-radius: 8px; background: #ffffff; border: 2px solid #e5e7eb;"></div>
-                                <div id="textColorPreview" style="width: 50px; height: 50px; border-radius: 8px; background: #1f2937; border: 2px solid #e5e7eb;"></div>
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Primary Color <span style="font-size: 0.85rem; color: #6b7280;">(Buttons, Accents)</span></label>
-                            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <input type="color" id="primaryColor" value="#6366f1" style="width: 60px; height: 40px;">
-                                <input type="text" id="primaryColorText" value="#6366f1" style="flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px;">
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Secondary Color <span style="font-size: 0.85rem; color: #6b7280;">(Highlights, Gradients)</span></label>
-                            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <input type="color" id="secondaryColor" value="#8b5cf6" style="width: 60px; height: 40px;">
-                                <input type="text" id="secondaryColorText" value="#8b5cf6" style="flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px;">
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Background Color <span style="font-size: 0.85rem; color: #6b7280;">(Page Background)</span></label>
-                            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <input type="color" id="bgColor" value="#ffffff" style="width: 60px; height: 40px;">
-                                <input type="text" id="bgColorText" value="#ffffff" style="flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px;">
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Text Color <span style="font-size: 0.85rem; color: #6b7280;">(Main Text)</span></label>
-                            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <input type="color" id="textColor" value="#1f2937" style="width: 60px; height: 40px;">
-                                <input type="text" id="textColorText" value="#1f2937" style="flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px;">
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <button id="resetColors" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
-                                <i class="fas fa-undo"></i> Reset to Default Colors
-                            </button>
-                        </div>
-
-                        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e5e7eb;">
-
-                        <div class="control-group">
-                            <label>Font Family</label>
-                            <select id="fontFamily">
-                                <option value="'Inter', sans-serif">Inter</option>
-                                <option value="'Roboto', sans-serif">Roboto</option>
-                                <option value="'Poppins', sans-serif">Poppins</option>
-                                <option value="'Montserrat', sans-serif">Montserrat</option>
-                                <option value="'Playfair Display', serif">Playfair Display</option>
-                                <option value="'Courier New', monospace">Courier New</option>
-                                <option value="'Georgia', serif">Georgia</option>
-                            </select>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Animation Style</label>
-                            <select id="animationStyle">
-                                <option value="fade">Fade In</option>
-                                <option value="slide">Slide Up</option>
-                                <option value="zoom">Zoom In</option>
-                                <option value="bounce">Bounce</option>
-                            </select>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Border Radius <span id="borderRadiusValue" style="color: #6b7280;">8px</span></label>
-                            <input type="range" id="borderRadius" min="0" max="30" value="8" style="width: 100%;">
-                        </div>
-
-                        <div class="control-group">
-                            <label>
-                                <input type="checkbox" id="darkMode" style="margin-right: 0.5rem;">
-                                Enable Dark Mode Adjustments
-                            </label>
-                        </div>
-
-                        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e5e7eb;">
-                        <h4 style="margin-bottom: 1rem; color: #111827; font-size: 1.05rem;">Navigation Settings</h4>
-
-                        <div class="control-group">
-                            <label>Navigation Style</label>
-                            <select id="navStyle">
-                                <option value="default">Default (Template Style)</option>
-                                <option value="fixed-transparent">Fixed Transparent</option>
-                                <option value="fixed-solid">Fixed Solid</option>
-                                <option value="side">Side Navigation</option>
-                                <option value="minimal">Minimal</option>
-                                <option value="centered">Centered</option>
-                                <option value="hamburger">Hamburger Menu (Mobile-First)</option>
-                            </select>
-                        </div>
-
-                        <div class="control-group">
-                            <label>
-                                <input type="checkbox" id="navMobileResponsive" checked style="margin-right: 0.5rem;">
-                                Enable Mobile Responsive Menu
-                            </label>
-                            <small style="color: #6b7280; display: block; margin-top: 0.25rem;">Automatically converts to hamburger menu on mobile devices</small>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Navigation Background</label>
-                            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <input type="color" id="navBgColor" value="#ffffff" style="width: 60px; height: 40px;">
-                                <input type="text" id="navBgColorText" value="#ffffff" style="flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px;">
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Navigation Text Color</label>
-                            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <input type="color" id="navTextColor" value="#1f2937" style="width: 60px; height: 40px;">
-                                <input type="text" id="navTextColorText" value="#1f2937" style="flex: 1; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px;">
-                            </div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Navigation Transparency <span id="navOpacityValue" style="color: #6b7280;">100%</span></label>
-                            <input type="range" id="navOpacity" min="0" max="100" value="100" style="width: 100%;">
-                        </div>
-
-                        <div class="control-group">
-                            <label>
-                                <input type="checkbox" id="navBlur" checked style="margin-right: 0.5rem;">
-                                Enable Backdrop Blur
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Content Tab -->
-                    <div class="tab-content" id="content-tab">
-                        <h3>Edit Content</h3>
-                        
-                        <div class="control-group">
-                            <label>Full Name</label>
-                            <input type="text" id="fullName" placeholder="John Doe">
-                        </div>
-
-                        <div class="control-group">
-                            <label>Title/Role</label>
-                            <input type="text" id="jobTitle" placeholder="Web Developer">
-                        </div>
-
-                        <div class="control-group">
-                            <label>Bio</label>
-                            <textarea id="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Profile Picture</label>
-                            <input type="file" id="profilePic" accept="image/*">
-                            <div class="image-preview" id="profilePreview"></div>
-                        </div>
-
-                        <div class="control-group">
-                            <label>Email</label>
-                            <input type="email" id="email" placeholder="john@example.com">
-                        </div>
-
-                        <div class="control-group">
-                            <label>Phone</label>
-                            <input type="tel" id="phone" placeholder="+1 234 567 8900">
-                        </div>
-
-                        <div class="control-group">
-                            <label>Location</label>
-                            <input type="text" id="location" placeholder="New York, USA">
-                        </div>
-
-                        <h4>Social Links</h4>
-                        <div class="control-group">
-                            <label>LinkedIn</label>
-                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
-                        </div>
-
-                        <div class="control-group">
-                            <label>GitHub</label>
-                            <input type="url" id="github" placeholder="https://github.com/yourusername">
-                        </div>
-
-                        <div class="control-group">
-                            <label>Twitter</label>
-                            <input type="url" id="twitter" placeholder="https://twitter.com/yourusername">
-                        </div>
-
-                        <div class="control-group">
-                            <label>Portfolio Website</label>
-                            <input type="url" id="website" placeholder="https://yourwebsite.com">
-                        </div>
-                    </div>
-
-                    <!-- Sections Tab -->
-                    <div class="tab-content" id="sections-tab">
-                        <h3>Manage Sections</h3>
-                        
-                        <div class="sections-list">
-                            <div class="section-item" data-section="hero">
-                                <input type="checkbox" id="section-hero" checked>
-                                <label for="section-hero">Hero Section</label>
-                                <button class="btn-icon" onclick="editSection('hero')"><i class="fas fa-edit"></i></button>
-                            </div>
-                            <div class="section-item" data-section="about">
-                                <input type="checkbox" id="section-about" checked>
-                                <label for="section-about">About Me</label>
-                                <button class="btn-icon" onclick="editSection('about')"><i class="fas fa-edit"></i></button>
-                            </div>
-                            <div class="section-item" data-section="skills">
-                                <input type="checkbox" id="section-skills" checked>
-                                <label for="section-skills">Skills</label>
-                                <button class="btn-icon" onclick="editSection('skills')"><i class="fas fa-edit"></i></button>
-                            </div>
-                            <div class="section-item" data-section="experience">
-                                <input type="checkbox" id="section-experience" checked>
-                                <label for="section-experience">Experience</label>
-                                <button class="btn-icon" onclick="editSection('experience')"><i class="fas fa-edit"></i></button>
-                            </div>
-                            <div class="section-item" data-section="projects">
-                                <input type="checkbox" id="section-projects" checked>
-                                <label for="section-projects">Projects</label>
-                                <button class="btn-icon" onclick="editSection('projects')"><i class="fas fa-edit"></i></button>
-                            </div>
-                            <div class="section-item" data-section="education">
-                                <input type="checkbox" id="section-education" checked>
-                                <label for="section-education">Education</label>
-                                <button class="btn-icon" onclick="editSection('education')"><i class="fas fa-edit"></i></button>
-                            </div>
-                            <div class="section-item" data-section="contact">
-                                <input type="checkbox" id="section-contact" checked>
-                                <label for="section-contact">Contact</label>
-                                <button class="btn-icon" onclick="editSection('contact')"><i class="fas fa-edit"></i></button>
-                            </div>
-                        </div>
-
-                        <button class="btn btn-block" id="addSectionBtn" onclick="addCustomSection()">
-                            <i class="fas fa-plus"></i> Add Custom Section
-                        </button>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- Center - Live Preview -->
-            <main class="preview-area">
-                <div class="preview-header">
-                    <div>
-                        <h2>Live Preview</h2>
-                        <span id="deviceIndicator" style="font-size: 0.875rem; color: #6b7280; font-weight: 500; display: block; margin-top: 0.25rem;">
-                            <i class="fas fa-desktop" style="margin-right: 0.25rem;"></i> Desktop View
-                        </span>
-                    </div>
-                    <div class="preview-controls">
-                        <button class="btn-icon" id="desktopView" title="Desktop View (Full Width)" data-device="Desktop" onclick="switchDeviceView('desktop')">
-                            <i class="fas fa-desktop"></i>
-                        </button>
-                        <button class="btn-icon" id="tabletView" title="Tablet View (768px)" data-device="Tablet" onclick="switchDeviceView('tablet')">
-                            <i class="fas fa-tablet-alt"></i>
-                        </button>
-                        <button class="btn-icon" id="mobileView" title="Mobile View (375px)" data-device="Mobile" onclick="switchDeviceView('mobile')">
-                            <i class="fas fa-mobile-alt"></i>
-                        </button>
-                        <button class="btn-icon" id="fullscreenView" title="Fullscreen Preview" onclick="toggleFullscreen()">
-                            <i class="fas fa-expand"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="preview-container">
-                    <div class="preview-status">
-                        <span id="connection-indicator" class="status-indicator">Initializing...</span>
-                    </div>
-                    <iframe id="previewFrame" frameborder="0"></iframe>
-                </div>
-            </main>
-
-            <!-- Right Sidebar - Section Editor -->
-            <aside class="section-editor" id="sectionEditor" style="display: none;">
-                <div class="section-editor-header">
-                    <h3 id="sectionEditorTitle">Edit Section</h3>
-                    <button class="btn-icon" id="closeSectionEditor">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                <div class="section-editor-content" id="sectionEditorContent">
-                    <!-- Dynamic content loaded here -->
-                </div>
-            </aside>
+      <div class="topbar-center">
+        <div class="segmented-group" role="group" aria-label="History controls">
+          <button type="button" class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled>
+            <i class="fas fa-undo" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" disabled>
+            <i class="fas fa-redo" aria-hidden="true"></i>
+          </button>
         </div>
-    </div>
 
-    <!-- Modal for Section Editing -->
-    <div class="modal" id="sectionModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle">Edit Section</h3>
-                <button class="btn-icon" id="closeModal">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body" id="modalBody">
-                <!-- Dynamic content -->
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" id="cancelModal">Cancel</button>
-                <button class="btn btn-primary" id="saveModal">Save</button>
-            </div>
+        <div class="segmented-group" role="group" aria-label="Device preview size">
+          <button type="button" class="seg-btn active" data-device="desktop" id="desktopViewBtn" title="Desktop View">
+            <i class="fas fa-desktop" aria-hidden="true"></i><span>Desktop</span>
+          </button>
+          <button type="button" class="seg-btn" data-device="tablet" id="tabletViewBtn" title="Tablet View (768px)">
+            <i class="fas fa-tablet-alt" aria-hidden="true"></i><span>Tablet</span>
+          </button>
+          <button type="button" class="seg-btn" data-device="mobile" id="mobileViewBtn" title="Mobile View (375px)">
+            <i class="fas fa-mobile-alt" aria-hidden="true"></i><span>Mobile</span>
+          </button>
         </div>
+
+        <div class="segmented-group zoom-group" role="group" aria-label="Canvas zoom">
+          <button type="button" class="seg-btn active" data-zoom="fit" title="Fit Canvas">Fit</button>
+          <button type="button" class="seg-btn" data-zoom="0.75" title="75% Zoom">75%</button>
+          <button type="button" class="seg-btn" data-zoom="1" title="100% Zoom">100%</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="btn-ghost cmd-trigger-btn" id="openPaletteBtn" title="Command Palette (Ctrl+K)">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <span>Jump</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="shortcutsHelpBtn" title="Keyboard Shortcuts (?)">
+          <i class="fas fa-keyboard" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="ambientFxBtn" title="Toggle Ambient Matrix FX" aria-pressed="false">
+          <i class="fas fa-sparkles" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="fullscreenBtn" title="Fullscreen Preview">
+          <i class="fas fa-expand" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn-ghost" id="saveCloudBtn" title="Save Project (Ctrl+S)">
+          <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+          <span>Save</span>
+        </button>
+        <button type="button" class="btn-primary" id="exportMainBtn" title="Export Portfolio (Ctrl+E)">
+          <i class="fas fa-download" aria-hidden="true"></i>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Body: Canva Rail + Collapsible Drawer + Canvas -->
+    <div class="studio-workspace">
+      <!-- Left Icon Rail -->
+      <nav class="canva-rail" aria-label="Studio tools">
+        <button type="button" class="rail-btn active" data-panel="templates" aria-pressed="true">
+          <i class="fas fa-th-large" aria-hidden="true"></i>
+          <span>Templates</span>
+        </button>
+        <button type="button" class="rail-btn" data-panel="design" aria-pressed="false">
+          <i class="fas fa-palette" aria-hidden="true"></i>
+          <span>Design</span>
+        </button>
+        <button type="button" class="rail-btn" data-panel="content" aria-pressed="false">
+          <i class="fas fa-pen-nib" aria-hidden="true"></i>
+          <span>Content</span>
+        </button>
+        <button type="button" class="rail-btn" data-panel="layers" aria-pressed="false">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>Layers</span>
+        </button>
+
+        <div class="rail-spacer"></div>
+
+        <button type="button" class="rail-btn" id="importProjectBtn" title="Import Project JSON">
+          <i class="fas fa-file-import" aria-hidden="true"></i>
+          <span>Import</span>
+        </button>
+        <button type="button" class="rail-btn danger-hover" id="resetStudioBtn" title="Reset Workspace">
+          <i class="fas fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset</span>
+        </button>
+      </nav>
+
+      <!-- Collapsible Tool Drawer -->
+      <aside class="studio-drawer" id="studioDrawer" aria-label="Active tool drawer">
+        <div class="drawer-header">
+          <div>
+            <h2 id="drawerTitle">Templates</h2>
+            <p id="drawerSubtitle" class="drawer-subtitle">76 free designs + DIY Builder Engine</p>
+          </div>
+          <button type="button" class="icon-btn" id="collapseDrawerBtn" title="Collapse drawer">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="drawer-body" id="drawerBody">
+          <!-- Dynamically rendered panel content -->
+        </div>
+      </aside>
+
+      <!-- Drawer Reopen Pill when collapsed -->
+      <button type="button" class="drawer-reopen-btn" id="reopenDrawerBtn" title="Open tool drawer" aria-label="Open tool drawer">
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile drawer backdrop -->
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+      <!-- Center Live Preview Canvas -->
+      <main class="canvas-stage" id="previewStage" tabindex="-1">
+        <div class="canvas-meta-bar">
+          <div class="canvas-info-left">
+            <span class="status-pill" id="connectionBadge">
+              <span class="pulse-dot"></span>
+              <span id="connectionText">Loading template...</span>
+            </span>
+            <span class="active-template-pill" id="activeTemplatePill">Alara Sidebar · FREE</span>
+            <div class="segmented-group" role="group" aria-label="Canvas interaction mode">
+              <button type="button" class="seg-btn active" id="modeDirectEditBtn" title="Click any section, photo, or text directly on canvas to open its Design panel">
+                <i class="fas fa-arrow-pointer" aria-hidden="true"></i><span>Click &amp; Edit</span>
+              </button>
+              <button type="button" class="seg-btn" id="modePreviewBtn" title="Test links, lightboxes & navigation">
+                <i class="fas fa-eye" aria-hidden="true"></i><span>Preview</span>
+              </button>
+            </div>
+          </div>
+          <div class="canvas-info-right">
+            <span class="device-readout" id="deviceReadout">Desktop · Full Width</span>
+            <button type="button" class="mini-pill-btn" id="openNewTabBtn" title="Open standalone preview in new tab">
+              <i class="fas fa-external-link-alt" aria-hidden="true"></i> Preview Tab
+            </button>
+          </div>
+        </div>
+
+        <nav class="canvas-breadcrumb" id="canvasBreadcrumb" aria-label="Selection breadcrumb"></nav>
+
+        <div class="canvas-viewport-wrap" id="canvasViewportWrap">
+          <div class="preview-frame-shell desktop" id="previewFrameShell">
+            <iframe
+              id="previewFrame"
+              title="Live Portfolio Preview"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+          </div>
+        </div>
+      </main>
     </div>
+  </div>
 
-    <!-- JSZip for creating zip archives -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    
-    <script src="assets/js/template-engine.js"></script>
-    <script src="assets/js/builder-connector.js"></script>
-    <script src="assets/js/builder.js"></script>
-    <script src="assets/js/realtime-preview.js"></script>
-    
-    <script>
-        // Matrix Rain Background
-        const canvas = document.getElementById('matrix-bg');
-        const ctx = canvas.getContext('2d');
+  <!-- Hidden file input for JSON import & quick canvas photo uploads -->
+  <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+  <input type="file" id="canvasPhotoUploadInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+  <!-- Generic Accessible Studio Modal -->
+  <div class="studio-modal-backdrop" id="studioModalBackdrop" hidden>
+    <div class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+      <div class="studio-modal-header">
+        <h3 id="studioModalTitle">Edit</h3>
+        <button type="button" class="icon-btn" id="studioModalClose" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="studio-modal-body" id="studioModalBody"></div>
+      <div class="studio-modal-footer" id="studioModalFooter"></div>
+    </div>
+  </div>
 
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*(){}[]<>/\\|~`;:アイウエオカキクケコサシスセソタチツテト';
-        const charArray = chars.split('');
-        const fontSize = 14;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#8b5cf6';
-            ctx.font = `${fontSize}px JetBrains Mono, monospace`;
-
-            for (let i = 0; i < drops.length; i++) {
-                const char = charArray[Math.floor(Math.random() * charArray.length)];
-                ctx.fillStyle = Math.random() > 0.98 ? '#10b981' : '#8b5cf6';
-                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        setInterval(drawMatrix, 50);
-
-        // Resize canvas
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-
-        // Code Particles
-        const particlesContainer = document.getElementById('particles');
-        const codeSnippets = [
-            'pahimo kana', 'pahimo na', 'pahimo', 'pm na',
-            'PAHIMO KANA', 'PAHIMO NA', 'PAHIMO', 'PM NA',
-            'const', 'let', 'function', '() =>', 'return',
-            '<div>', '</>', 'npm', 'git', 'async', 'await'
-        ];
-
-        function createParticle() {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (8 + Math.random() * 7) + 's';
-            particle.style.animationDelay = Math.random() * 3 + 's';
-            
-            const colors = ['#8b5cf6', '#06b6d4', '#10b981', '#ec4899'];
-            particle.style.color = colors[Math.floor(Math.random() * colors.length)];
-            particle.style.textShadow = `0 0 10px ${particle.style.color}`;
-            
-            particlesContainer.appendChild(particle);
-
-            setTimeout(() => {
-                particle.remove();
-            }, 15000);
-        }
-
-        // Create initial particles
-        for (let i = 0; i < 12; i++) {
-            setTimeout(createParticle, i * 400);
-        }
-
-        // Continuously create particles
-        setInterval(createParticle, 1200);
-
-        // Fullscreen Preview Toggle
-        function toggleFullscreen() {
-            const previewContainer = document.querySelector('.preview-container');
-            const previewFrame = document.getElementById('previewFrame');
-            const fullscreenBtn = document.getElementById('fullscreenView');
-            const icon = fullscreenBtn.querySelector('i');
-            
-            if (!document.fullscreenElement) {
-                // Enter fullscreen
-                if (previewContainer.requestFullscreen) {
-                    previewContainer.requestFullscreen();
-                } else if (previewContainer.webkitRequestFullscreen) {
-                    previewContainer.webkitRequestFullscreen();
-                } else if (previewContainer.msRequestFullscreen) {
-                    previewContainer.msRequestFullscreen();
-                }
-                
-                // Update icon to compress
-                icon.classList.remove('fa-expand');
-                icon.classList.add('fa-compress');
-                fullscreenBtn.title = 'Exit Fullscreen';
-                
-                // Make iframe take full space
-                setTimeout(() => {
-                    previewFrame.style.width = '100%';
-                    previewFrame.style.height = '100%';
-                    previewFrame.style.maxWidth = '100%';
-                }, 100);
-            } else {
-                // Exit fullscreen
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                } else if (document.msExitFullscreen) {
-                    document.msExitFullscreen();
-                }
-            }
-        }
-        
-        // Listen for fullscreen change events
-        document.addEventListener('fullscreenchange', handleFullscreenChange);
-        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-        document.addEventListener('msfullscreenchange', handleFullscreenChange);
-        
-        function handleFullscreenChange() {
-            const fullscreenBtn = document.getElementById('fullscreenView');
-            const icon = fullscreenBtn.querySelector('i');
-            
-            if (!document.fullscreenElement) {
-                // Exited fullscreen
-                icon.classList.remove('fa-compress');
-                icon.classList.add('fa-expand');
-                fullscreenBtn.title = 'Fullscreen Preview';
-            }
-        }
-    </script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -1,59 +1,2214 @@
-﻿{
-  "base": [
-    {"file": "3d-parallax.html", "name": "3d Parallax"},
-    {"file": "aurora-bento.html", "name": "Aurora Bento"},
-    {"file": "aurora-gradient.html", "name": "Aurora Gradient"},
-    {"file": "bold-typography.html", "name": "Bold Typography"},
-    {"file": "brutalist.html", "name": "Brutalist"},
-    {"file": "catppuccin-dev.html", "name": "Catppuccin Dev"},
-    {"file": "cosmic-purple.html", "name": "Cosmic Purple"},
-    {"file": "creative.html", "name": "Creative"},
-    {"file": "cyberpunk.html", "name": "Cyberpunk"},
-    {"file": "dark-cyber.html", "name": "Dark Cyber"},
-    {"file": "editorial.html", "name": "Editorial"},
-    {"file": "elegant-cream.html", "name": "Elegant Cream"},
-    {"file": "elegant.html", "name": "Elegant"},
-    {"file": "glass-morph.html", "name": "Glass Morph"},
-    {"file": "glassmorphism-pro.html", "name": "Glassmorphism Pro"},
-    {"file": "gradient-glow.html", "name": "Gradient Glow"},
-    {"file": "gradient-mesh.html", "name": "Gradient Mesh"},
-    {"file": "industrial-dark.html", "name": "Industrial Dark"},
-    {"file": "magazine-style.html", "name": "Magazine Style"},
-    {"file": "minimal-zen.html", "name": "Minimal Zen"},
-    {"file": "minimal.html", "name": "Minimal"},
-    {"file": "modern.html", "name": "Modern"},
-    {"file": "mono-dev.html", "name": "Mono Dev"},
-    {"file": "neon-brutalist.html", "name": "Neon Brutalist"},
-    {"file": "neon-dreams.html", "name": "Neon Dreams"},
-    {"file": "neumorphic.html", "name": "Neumorphic"},
-    {"file": "particle-bg.html", "name": "Particle Bg"},
-    {"file": "playful-pop.html", "name": "Playful Pop"},
-    {"file": "portfolio-grid.html", "name": "Portfolio Grid"},
-    {"file": "professional.html", "name": "Professional"},
-    {"file": "retro-wave.html", "name": "Retro Wave"},
-    {"file": "rounded-clean.html", "name": "Rounded Clean"},
-    {"file": "sidebar-dark.html", "name": "Sidebar Dark"},
-    {"file": "sidebar-light.html", "name": "Sidebar Light"},
-    {"file": "split-screen.html", "name": "Split Screen"},
-    {"file": "swiss-minimal.html", "name": "Swiss Minimal"},
-    {"file": "tech-stack.html", "name": "Tech Stack"},
-    {"file": "warm-earth.html", "name": "Warm Earth"}
-  ],
-  "generated": [
-    {"file": "3d-parallax-hamburger.html", "name": "3D Parallax Hamburger"},
-    {"file": "aurora-gradient-hamburger.html", "name": "Aurora Gradient Hamburger"},
-    {"file": "cosmic-purple-sidebar.html", "name": "Cosmic Purple Sidebar"},
-    {"file": "dark-minimal-sidebar.html", "name": "Dark Minimal Sidebar"},
-    {"file": "editorial-clean-hamburger.html", "name": "Editorial Clean Hamburger"},
-    {"file": "glassmorphism-pro-hamburger.html", "name": "Glassmorphism Pro Hamburger"},
-    {"file": "gradient-mesh-sidebar.html", "name": "Gradient Mesh Sidebar"},
-    {"file": "minimal-zen-sidebar.html", "name": "Minimal Zen Sidebar"},
-    {"file": "neon-brutalist-hamburger.html", "name": "Neon Brutalist Hamburger"},
-    {"file": "neon-cyber-hamburger.html", "name": "Neon Cyber Hamburger"},
-    {"file": "portfolio-grid-hamburger.html", "name": "Portfolio Grid Hamburger"},
-    {"file": "professional-dark-sidebar.html", "name": "Professional Dark Sidebar"},
-    {"file": "retro-wave-hamburger.html", "name": "Retro Wave Hamburger"},
-    {"file": "rounded-modern-sidebar.html", "name": "Rounded Modern Sidebar"},
-    {"file": "swiss-minimal-sidebar.html", "name": "Swiss Minimal Sidebar"}
+{
+  "version": "6.0.0",
+  "total": 76,
+  "diyCanvas": {
+    "id": "scratch-canvas",
+    "file": "scratch-canvas.html",
+    "folder": "templates",
+    "source": "diy-engine",
+    "layoutType": "3d-stage",
+    "name": "Build Your Own (DIY Canvas)",
+    "description": "Modular blank Builder Engine canvas with live 3D tilt, grid patterns, tech stack & custom CSS.",
+    "categories": [
+      "diy",
+      "3d",
+      "minimal"
+    ],
+    "navStyle": "fixed-transparent",
+    "tier": "free",
+    "isDiy": true,
+    "pricePHP": 0,
+    "palette": [
+      "#0b0e14",
+      "#06b6d4",
+      "#8b5cf6",
+      "#f8fafc"
+    ],
+    "featured": true
+  },
+  "templates": [
+    {
+      "id": "alara-sidebar",
+      "file": "alara-sidebar.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "sidebar",
+      "arch": "sidebar",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Alara Sidebar",
+      "description": "Sticky left portrait & identity rail paired with a scrollable case-study feed.",
+      "categories": [
+        "dark",
+        "portrait",
+        "designer",
+        "developer"
+      ],
+      "navStyle": "side",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0c0e14",
+        "#818cf8",
+        "#22d3ee",
+        "#f3f4f8"
+      ],
+      "featured": true
+    },
+    {
+      "id": "egnis-editorial",
+      "file": "egnis-editorial.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "editorial-portrait",
+      "arch": "editorial-portrait",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Egnis Editorial",
+      "description": "Full-frame 3:4 portrait showcase, kinetic marquee, and luxury champagne accents.",
+      "categories": [
+        "dark",
+        "portrait",
+        "editorial"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#08080a",
+        "#e5cca0",
+        "#b89860",
+        "#f5f2eb"
+      ],
+      "featured": true
+    },
+    {
+      "id": "swiss-monolith",
+      "file": "swiss-monolith.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "swiss",
+      "arch": "swiss",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Swiss Monolith",
+      "description": "Archival alabaster Swiss grid with Instrument Serif and framed portrait plate.",
+      "categories": [
+        "light",
+        "editorial",
+        "minimal",
+        "portrait"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f6f3ec",
+        "#c2410c",
+        "#181715",
+        "#181715"
+      ],
+      "featured": true
+    },
+    {
+      "id": "lune-journal",
+      "file": "lune-journal.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "monograph",
+      "arch": "monograph",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Lune Journal",
+      "description": "Quiet monochrome monograph built for product leaders and deep-dive writers.",
+      "categories": [
+        "dark",
+        "minimal",
+        "editorial",
+        "designer"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0c0c0e",
+        "#e4e4e7",
+        "#a1a1aa",
+        "#fafafa"
+      ],
+      "featured": false
+    },
+    {
+      "id": "bento-folio",
+      "file": "bento-folio.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "bento",
+      "arch": "bento",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Bento Folio",
+      "description": "12-column asymmetric Bento grid with portrait card and glass case-study tiles.",
+      "categories": [
+        "dark",
+        "bento",
+        "designer",
+        "portrait"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0b0d14",
+        "#38bdf8",
+        "#a855f7",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "nightframe-dev",
+      "file": "nightframe-dev.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "developer",
+      "arch": "developer",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Nightframe Dev",
+      "description": "Blueprint grid engineer showcase with floating pill nav, portrait badge & stack.",
+      "categories": [
+        "dark",
+        "developer",
+        "minimal"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#07090e",
+        "#3b82f6",
+        "#10b981",
+        "#f1f5f9"
+      ],
+      "featured": true
+    },
+    {
+      "id": "nordic-air",
+      "file": "nordic-air.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "glass-light",
+      "arch": "glass-light",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Nordic Air",
+      "description": "Sunlit frosted-glass product designer layout with calm Apple-grade spacing.",
+      "categories": [
+        "light",
+        "designer",
+        "minimal",
+        "portrait"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f3f6fb",
+        "#2563eb",
+        "#0ea5e9",
+        "#0f172a"
+      ],
+      "featured": true
+    },
+    {
+      "id": "warm-atelier",
+      "file": "warm-atelier.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "arch-portrait",
+      "arch": "arch-portrait",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Warm Atelier",
+      "description": "Sand & espresso editorial featuring an arched portrait frame and serif titles.",
+      "categories": [
+        "light",
+        "portrait",
+        "editorial",
+        "designer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f5efe6",
+        "#b45309",
+        "#0f766e",
+        "#1f1916"
+      ],
+      "featured": true
+    },
+    {
+      "id": "mariq-agency",
+      "file": "mariq-agency.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "agency",
+      "arch": "agency",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Mariq Agency",
+      "description": "High-conversion founder & studio showcase with service packages and client proof.",
+      "categories": [
+        "dark",
+        "agency",
+        "designer"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0d0c14",
+        "#6366f1",
+        "#bef264",
+        "#fffffe"
+      ],
+      "featured": true
+    },
+    {
+      "id": "collagist-art",
+      "file": "collagist-art.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "gallery",
+      "arch": "gallery",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Collagist Art",
+      "description": "Expressive art director gallery on crisp off-white with vermilion accents.",
+      "categories": [
+        "light",
+        "portrait",
+        "designer",
+        "editorial",
+        "creative"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fafaf9",
+        "#e11d48",
+        "#18181b",
+        "#18181b"
+      ],
+      "featured": false
+    },
+    {
+      "id": "brutalist-raw",
+      "file": "brutalist-raw.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "brutalist",
+      "arch": "brutalist",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Brutalist Raw",
+      "description": "Neo-brutalist bone & black layout with 3px hard shadows and bold blocks.",
+      "categories": [
+        "light",
+        "brutalist",
+        "agency",
+        "developer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f8f7f2",
+        "#facc15",
+        "#fb7185",
+        "#111111"
+      ],
+      "featured": false
+    },
+    {
+      "id": "tokyo-kinetic",
+      "file": "tokyo-kinetic.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "kinetic",
+      "arch": "kinetic",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Tokyo Kinetic",
+      "description": "Pitch-black & vermilion creative director portfolio with indexed sections.",
+      "categories": [
+        "dark",
+        "portrait",
+        "agency",
+        "editorial",
+        "creative"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#070707",
+        "#ff3b30",
+        "#ffffff",
+        "#f3f3f4"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prism-3d-cube",
+      "file": "prism-3d-cube.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Prism 3D Cube",
+      "description": "Interactive 3D rotating cube showcase paired with mouse-tilt portrait framing.",
+      "categories": [
+        "3d",
+        "dark",
+        "designer",
+        "portrait"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#070812",
+        "#8b5cf6",
+        "#22d3ee",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "voxel-studio-3d",
+      "file": "voxel-studio-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Voxel Studio 3D",
+      "description": "Deep isometric 3D card depth with live animated voxel particle field canvas.",
+      "categories": [
+        "3d",
+        "dark",
+        "developer"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#090d16",
+        "#34d399",
+        "#38bdf8",
+        "#f1f5f9"
+      ],
+      "featured": true
+    },
+    {
+      "id": "orbit-spatial-3d",
+      "file": "orbit-spatial-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Orbit Spatial 3D",
+      "description": "Spatial computing floating rings, vision-glass tiles, and depth tilt hover.",
+      "categories": [
+        "3d",
+        "dark",
+        "designer",
+        "portrait"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0d0f17",
+        "#60a5fa",
+        "#c084fc",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "holo-card-3d",
+      "file": "holo-card-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Holographic Foil 3D",
+      "description": "Iridescent holographic gradient borders with metallic specular sheen on 3D tilt.",
+      "categories": [
+        "3d",
+        "dark",
+        "bento",
+        "designer"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0a0910",
+        "#f472b6",
+        "#38bdf8",
+        "#fafafa"
+      ],
+      "featured": false
+    },
+    {
+      "id": "wireframe-mesh-3d",
+      "file": "wireframe-mesh-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Wireframe Mesh 3D",
+      "description": "Interactive rotating 3D latitude/longitude wireframe sphere rendered on live canvas.",
+      "categories": [
+        "3d",
+        "dark",
+        "developer"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#050811",
+        "#06b6d4",
+        "#818cf8",
+        "#e2e8f0"
+      ],
+      "featured": true
+    },
+    {
+      "id": "depth-parallax-3d",
+      "file": "depth-parallax-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Depth Layer 3D",
+      "description": "Layered soft-light architectural planes with multi-depth shadows and floating dock nav.",
+      "categories": [
+        "3d",
+        "light",
+        "designer",
+        "portrait"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#eef2f9",
+        "#4f46e5",
+        "#0ea5e9",
+        "#0f172a"
+      ],
+      "featured": false
+    },
+    {
+      "id": "cyber-grid-3d",
+      "file": "cyber-grid-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Synth Horizon 3D",
+      "description": "Outrun perspective laser grid horizon running live on canvas with glowing cyan chrome.",
+      "categories": [
+        "3d",
+        "dark",
+        "creative",
+        "developer"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#090414",
+        "#ec4899",
+        "#22d3ee",
+        "#fdf4ff"
+      ],
+      "featured": true
+    },
+    {
+      "id": "clay-morph-3d",
+      "file": "clay-morph-3d.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "3d-stage",
+      "arch": "3d-stage",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Claymorphism 3D",
+      "description": "Soft sculpted clay 3D shadows, playful pill buttons, and warm apricot highlights.",
+      "categories": [
+        "3d",
+        "light",
+        "bento",
+        "designer"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fdf7f2",
+        "#f97316",
+        "#8b5cf6",
+        "#1e1b2e"
+      ],
+      "featured": false
+    },
+    {
+      "id": "zen-whitespace",
+      "file": "zen-whitespace.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "minimal",
+      "arch": "minimal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Zen Whitespace",
+      "description": "Japanese Ma-inspired single-column spine with circular portrait and zero visual noise.",
+      "categories": [
+        "minimal",
+        "light",
+        "portrait",
+        "editorial"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fafaf8",
+        "#18181b",
+        "#71717a",
+        "#18181b"
+      ],
+      "featured": true
+    },
+    {
+      "id": "dieter-braun",
+      "file": "dieter-braun.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "minimal",
+      "arch": "minimal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Dieter Rams Lab",
+      "description": "Industrial design grid with matte anodized grey panels and signal-orange dials.",
+      "categories": [
+        "minimal",
+        "light",
+        "designer",
+        "bento"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#e5e7eb",
+        "#ea580c",
+        "#1f2937",
+        "#111827"
+      ],
+      "featured": true
+    },
+    {
+      "id": "kengo-timber",
+      "file": "kengo-timber.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "sidebar",
+      "arch": "sidebar",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Kengo Stone & Cedar",
+      "description": "Warm limestone & charcoal editorial sidebar crafted for architects and industrial leads.",
+      "categories": [
+        "minimal",
+        "light",
+        "editorial",
+        "portrait"
+      ],
+      "navStyle": "side",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f4efe8",
+        "#92400e",
+        "#44403c",
+        "#1c1917"
+      ],
+      "featured": false
+    },
+    {
+      "id": "mono-index-cv",
+      "file": "mono-index-cv.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "minimal",
+      "arch": "minimal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Read.cv Index Spine",
+      "description": "Ultra-crisp single-column resume index for staff engineers and researchers.",
+      "categories": [
+        "minimal",
+        "dark",
+        "developer"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0f1014",
+        "#e4e4e7",
+        "#6366f1",
+        "#fafafa"
+      ],
+      "featured": false
+    },
+    {
+      "id": "obsidian-quiet",
+      "file": "obsidian-quiet.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "minimal",
+      "arch": "minimal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Obsidian Quiet Glass",
+      "description": "Deep matte obsidian canvas with floating dock nav and silver hairline framing.",
+      "categories": [
+        "minimal",
+        "dark",
+        "designer",
+        "portrait"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#09090b",
+        "#d4d4d8",
+        "#71717a",
+        "#fafafa"
+      ],
+      "featured": true
+    },
+    {
+      "id": "zine-punk-cutout",
+      "file": "zine-punk-cutout.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "brutalist",
+      "arch": "brutalist",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Punk Zine Cutout",
+      "description": "Xerox newsprint brutalism with hot-magenta cutouts, skewed labels, and hard ink borders.",
+      "categories": [
+        "brutalist",
+        "light",
+        "creative",
+        "portrait"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f4f1ea",
+        "#e11d48",
+        "#facc15",
+        "#111111"
+      ],
+      "featured": true
+    },
+    {
+      "id": "acid-rave-grid",
+      "file": "acid-rave-grid.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "brutalist",
+      "arch": "brutalist",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Acid Rave Brutal",
+      "description": "Electric lime on jet black neo-brutalism with sharp tables and condensed poster type.",
+      "categories": [
+        "brutalist",
+        "dark",
+        "agency",
+        "developer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#050505",
+        "#bef264",
+        "#22d3ee",
+        "#fafafa"
+      ],
+      "featured": true
+    },
+    {
+      "id": "gumroad-pop",
+      "file": "gumroad-pop.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "brutalist",
+      "arch": "brutalist",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Gumroad Pop Blocks",
+      "description": "High-converting creator storefront style with bubble-pink accents and crisp black shadows.",
+      "categories": [
+        "brutalist",
+        "light",
+        "designer",
+        "agency"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fffdf7",
+        "#ff90e8",
+        "#ffc900",
+        "#000000"
+      ],
+      "featured": true
+    },
+    {
+      "id": "concrete-monolith",
+      "file": "concrete-monolith.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "sidebar",
+      "arch": "sidebar",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Concrete Monolith",
+      "description": "Raw industrial gray concrete split rail with vermilion stencil numbering and heavy rules.",
+      "categories": [
+        "brutalist",
+        "light",
+        "editorial",
+        "portrait"
+      ],
+      "navStyle": "side",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#d6d3ce",
+        "#dc2626",
+        "#1c1917",
+        "#171717"
+      ],
+      "featured": false
+    },
+    {
+      "id": "sticker-bomb-folio",
+      "file": "sticker-bomb-folio.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "brutalist",
+      "arch": "brutalist",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Sticker Studio Pop",
+      "description": "Playful brutalist cobalt & tangerine hero with tilted badge stickers and bold comic shadows.",
+      "categories": [
+        "brutalist",
+        "light",
+        "creative",
+        "designer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f8fafc",
+        "#2563eb",
+        "#f97316",
+        "#0f172a"
+      ],
+      "featured": false
+    },
+    {
+      "id": "blueprint-brutal",
+      "file": "blueprint-brutal.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "brutalist",
+      "arch": "brutalist",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Drafting Blueprint",
+      "description": "Cobalt CAD engineer blueprint grid with crisp white technical rules and monospace specs.",
+      "categories": [
+        "brutalist",
+        "dark",
+        "developer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0c2d6b",
+        "#facc15",
+        "#ffffff",
+        "#ffffff"
+      ],
+      "featured": true
+    },
+    {
+      "id": "bauhaus-primary",
+      "file": "bauhaus-primary.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "duotone",
+      "arch": "duotone",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Bauhaus Primary Grid",
+      "description": "Modernist Weimar geometric split using primary red, yellow, cobalt, and bold stark rules.",
+      "categories": [
+        "brutalist",
+        "light",
+        "creative",
+        "designer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f5f2eb",
+        "#dc2626",
+        "#2563eb",
+        "#111111"
+      ],
+      "featured": false
+    },
+    {
+      "id": "broadsheet-press",
+      "file": "broadsheet-press.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "editorial",
+      "arch": "editorial",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Broadsheet Press",
+      "description": "Newspaper masthead header, double editorial hairlines, and archival serif headlines.",
+      "categories": [
+        "editorial",
+        "light",
+        "minimal",
+        "portrait"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f9f6ef",
+        "#991b1b",
+        "#1c1917",
+        "#18181b"
+      ],
+      "featured": true
+    },
+    {
+      "id": "polaroid-filmroom",
+      "file": "polaroid-filmroom.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "editorial",
+      "arch": "editorial",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Polaroid Darkroom",
+      "description": "Analog 35mm darkroom look with framed Polaroid-style portrait matte and warm amber.",
+      "categories": [
+        "editorial",
+        "dark",
+        "portrait",
+        "creative"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#141210",
+        "#f59e0b",
+        "#e7e5e4",
+        "#fafaf9"
+      ],
+      "featured": false
+    },
+    {
+      "id": "vogue-lookbook",
+      "file": "vogue-lookbook.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "editorial",
+      "arch": "editorial",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Lookbook Noir Fashion",
+      "description": "Runway lookbook silhouette featuring asymmetric italic serif display headlines and onyx matte.",
+      "categories": [
+        "editorial",
+        "dark",
+        "portrait",
+        "designer"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#09090b",
+        "#fda4af",
+        "#f4f4f5",
+        "#fafafa"
+      ],
+      "featured": true
+    },
+    {
+      "id": "cinema-director",
+      "file": "cinema-director.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "editorial",
+      "arch": "editorial",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Cinema Letterbox 2.39",
+      "description": "Anamorphic widescreen film director reel container with timecode metadata and scarlet LED.",
+      "categories": [
+        "editorial",
+        "dark",
+        "creative",
+        "portrait"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#050507",
+        "#ef4444",
+        "#f8fafc",
+        "#f1f5f9"
+      ],
+      "featured": true
+    },
+    {
+      "id": "terminal-shell-os",
+      "file": "terminal-shell-os.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "terminal",
+      "arch": "terminal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Terminal Bash OS",
+      "description": "Interactive Linux shell window hero with emerald TTY prompt and syntax monospace chrome.",
+      "categories": [
+        "developer",
+        "dark"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#070b09",
+        "#10b981",
+        "#22d3ee",
+        "#ecfdf5"
+      ],
+      "featured": true
+    },
+    {
+      "id": "retro-mac-desktop",
+      "file": "retro-mac-desktop.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "retro-os",
+      "arch": "retro-os",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Retro Mac System 7",
+      "description": "1994 Macintosh window chrome on pixel stipple desktop with bold 1-bit shadow cards.",
+      "categories": [
+        "developer",
+        "creative",
+        "light",
+        "brutalist"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#d1d5db",
+        "#1d4ed8",
+        "#111827",
+        "#111827"
+      ],
+      "featured": true
+    },
+    {
+      "id": "vscode-ide-folio",
+      "file": "vscode-ide-folio.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "ide",
+      "arch": "ide",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "IDE Code Workspace",
+      "description": "Editor tab bar navigation, numbered code gutter, and dark-plus syntax accent colors.",
+      "categories": [
+        "developer",
+        "dark"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#1e1e1e",
+        "#569cd6",
+        "#4ec9b0",
+        "#d4d4d4"
+      ],
+      "featured": true
+    },
+    {
+      "id": "github-pulse-dev",
+      "file": "github-pulse-dev.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "developer",
+      "arch": "developer",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "GitHub Commit Graph",
+      "description": "Repository dark theme with live green contribution blocks header and developer cards.",
+      "categories": [
+        "developer",
+        "dark",
+        "minimal"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0d1117",
+        "#2ea043",
+        "#58a6ff",
+        "#e6edf3"
+      ],
+      "featured": false
+    },
+    {
+      "id": "cyberpunk-hud",
+      "file": "cyberpunk-hud.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "terminal",
+      "arch": "terminal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Cyberpunk 2099 HUD",
+      "description": "High-voltage yellow and cyan netrunner HUD frames with sharp clipped edges.",
+      "categories": [
+        "developer",
+        "brutalist",
+        "dark",
+        "creative"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0a0b10",
+        "#facc15",
+        "#06b6d4",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "crt-amber-retro",
+      "file": "crt-amber-retro.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "terminal",
+      "arch": "terminal",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Amber CRT Monitor",
+      "description": "Warm monochrome phosphor-amber terminal window with scanline CRT vibe.",
+      "categories": [
+        "developer",
+        "dark",
+        "minimal"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#120d05",
+        "#ffb000",
+        "#ff7b00",
+        "#ffd27d"
+      ],
+      "featured": false
+    },
+    {
+      "id": "api-docs-engineer",
+      "file": "api-docs-engineer.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "sidebar",
+      "arch": "sidebar",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Docs API Reference",
+      "description": "Clean Stripe-inspired technical documentation sidebar with crisp slate & violet ink.",
+      "categories": [
+        "developer",
+        "light",
+        "minimal"
+      ],
+      "navStyle": "side",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f8fafc",
+        "#635bff",
+        "#0ea5e9",
+        "#0a2540"
+      ],
+      "featured": false
+    },
+    {
+      "id": "bento-pastel-clay",
+      "file": "bento-pastel-clay.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "bento",
+      "arch": "bento",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Lavender Pastel Bento",
+      "description": "Soft lavender & mint SaaS bento cards with airy whitespace and crisp dark ink.",
+      "categories": [
+        "bento",
+        "light",
+        "designer",
+        "portrait"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f5f3ff",
+        "#7c3aed",
+        "#0d9488",
+        "#1e1b4b"
+      ],
+      "featured": true
+    },
+    {
+      "id": "aurora-mesh-saas",
+      "file": "aurora-mesh-saas.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "bento",
+      "arch": "bento",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Aurora Glass Agency",
+      "description": "Northern-lights gradient canvas with frosted dark glass bento widgets and teal highlights.",
+      "categories": [
+        "bento",
+        "agency",
+        "dark",
+        "designer"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#070b14",
+        "#2dd4bf",
+        "#a855f7",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "split-duotone-studio",
+      "file": "split-duotone-studio.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "duotone",
+      "arch": "duotone",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Duotone Emerald Split",
+      "description": "Bold 45/55 split screen pairing deep forest emerald portrait rail with ivory showcase.",
+      "categories": [
+        "agency",
+        "light",
+        "portrait",
+        "designer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fafaf7",
+        "#065f46",
+        "#d97706",
+        "#111827"
+      ],
+      "featured": false
+    },
+    {
+      "id": "botanical-organic",
+      "file": "botanical-organic.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "lookbook",
+      "arch": "lookbook",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Botanical Sage Studio",
+      "description": "Earthy organic sage & terracotta curves crafted for lifestyle brands and art directors.",
+      "categories": [
+        "creative",
+        "light",
+        "editorial",
+        "portrait"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f3f4ee",
+        "#3f6212",
+        "#c2410c",
+        "#1a2e05"
+      ],
+      "featured": false
+    },
+    {
+      "id": "gold-noir-exec",
+      "file": "gold-noir-exec.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "sidebar",
+      "arch": "sidebar",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Midnight Brass Executive",
+      "description": "Obsidian navy & brushed antique brass executive boardroom lookbook for founders & CTOs.",
+      "categories": [
+        "creative",
+        "dark",
+        "editorial",
+        "portrait"
+      ],
+      "navStyle": "side",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#090c14",
+        "#d4af37",
+        "#93c5fd",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "neon-glass-music",
+      "file": "neon-glass-music.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "dock",
+      "arch": "dock",
+      "niche": null,
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Equalizer Audio Visual",
+      "description": "Vibrant violet & rose sound designer layout featuring animated equalizer waveform bars.",
+      "categories": [
+        "creative",
+        "dark",
+        "3d",
+        "designer"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0c0617",
+        "#e879f9",
+        "#38bdf8",
+        "#fdf4ff"
+      ],
+      "featured": true
+    },
+    {
+      "id": "comic-panel-creator",
+      "file": "comic-panel-creator.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "comic",
+      "arch": "comic",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Ink Comic Issue #01",
+      "description": "Halftone comic panel framing with cyan/crimson inks and skewed title banners.",
+      "categories": [
+        "creative",
+        "light",
+        "brutalist",
+        "designer"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fffbeb",
+        "#ef4444",
+        "#06b6d4",
+        "#111111"
+      ],
+      "featured": false
+    },
+    {
+      "id": "swiss-dark-rail",
+      "file": "swiss-dark-rail.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "sidebar",
+      "arch": "sidebar",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "International Dark Grid",
+      "description": "Charcoal Swiss modernist split sidebar with crimson international typographic accents.",
+      "categories": [
+        "creative",
+        "dark",
+        "editorial",
+        "minimal"
+      ],
+      "navStyle": "side",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#121212",
+        "#ef4444",
+        "#f4f4f5",
+        "#f4f4f5"
+      ],
+      "featured": false
+    },
+    {
+      "id": "floating-dock-macos",
+      "file": "floating-dock-macos.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "dock",
+      "arch": "dock",
+      "niche": null,
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Dock Studio Matte",
+      "description": "Translucent pill navigation dock pinned cleanly over a deep midnight gradient canvas.",
+      "categories": [
+        "creative",
+        "dark",
+        "designer",
+        "bento"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0f172a",
+        "#38bdf8",
+        "#f43f5e",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "fintech-ledger",
+      "file": "fintech-ledger.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "dashboard-widgets",
+      "arch": "dashboard-widgets",
+      "niche": "fintech",
+      "motion": "subtle",
+      "complexity": "dense",
+      "name": "Fintech Ledger",
+      "description": "High-trust financial engineering telemetry dashboard with tabular KPIs and dark emerald accents.",
+      "categories": [
+        "niche",
+        "developer",
+        "dark",
+        "bento"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#080d16",
+        "#34d399",
+        "#38bdf8",
+        "#f1f5f9"
+      ],
+      "featured": true
+    },
+    {
+      "id": "ai-ml-lab",
+      "file": "ai-ml-lab.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "command-bar",
+      "arch": "command-bar",
+      "niche": "ai-ml",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "AI & ML Research Lab",
+      "description": "Command-bar powered machine learning researcher showcase for model cards, papers, and benchmarks.",
+      "categories": [
+        "niche",
+        "developer",
+        "dark",
+        "minimal"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#090915",
+        "#818cf8",
+        "#22d3ee",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "game-dev-shader",
+      "file": "game-dev-shader.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "horizontal-scroll",
+      "arch": "horizontal-scroll",
+      "niche": "game-dev",
+      "motion": "subtle",
+      "complexity": "dense",
+      "name": "Game Dev & Shader Reel",
+      "description": "Horizontal project strip showcase crafted for WebGL shader authors, technical artists, and engine programmers.",
+      "categories": [
+        "niche",
+        "3d",
+        "dark",
+        "creative"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0a0a0f",
+        "#a855f7",
+        "#f43f5e",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "arch-cad-blueprint",
+      "file": "arch-cad-blueprint.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "split-scroll-pin",
+      "arch": "split-scroll-pin",
+      "niche": "architecture",
+      "motion": "none",
+      "complexity": "balanced",
+      "name": "Architectural Blueprint",
+      "description": "Drafting-paper grid aesthetic with sticky left plate tailored for architects and industrial designers.",
+      "categories": [
+        "niche",
+        "editorial",
+        "light",
+        "minimal"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f5f2ea",
+        "#1d4ed8",
+        "#b45309",
+        "#18181b"
+      ],
+      "featured": false
+    },
+    {
+      "id": "legal-executive",
+      "file": "legal-executive.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "timeline-resume",
+      "arch": "timeline-resume",
+      "niche": "legal-executive",
+      "motion": "none",
+      "complexity": "compact",
+      "name": "Counsel & Advisory",
+      "description": "Authoritative timeline CV showcase built for corporate counsel, policy fellows, and executives.",
+      "categories": [
+        "niche",
+        "editorial",
+        "light",
+        "minimal"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f7f5f0",
+        "#1e3a8a",
+        "#92400e",
+        "#111827"
+      ],
+      "featured": false
+    },
+    {
+      "id": "medical-clinical",
+      "file": "medical-clinical.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "card-stack",
+      "arch": "card-stack",
+      "niche": "medical",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Clinical & HealthTech",
+      "description": "Calm clinical card-stack portfolio designed for physicians, biomedical researchers, and HealthTech leads.",
+      "categories": [
+        "niche",
+        "minimal",
+        "light"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f3f7fa",
+        "#0284c7",
+        "#0f766e",
+        "#0f172a"
+      ],
+      "featured": false
+    },
+    {
+      "id": "photo-cinema-reel",
+      "file": "photo-cinema-reel.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "masonry-gallery",
+      "arch": "masonry-gallery",
+      "niche": "photography",
+      "motion": "subtle",
+      "complexity": "dense",
+      "name": "Darkroom Cinema Gallery",
+      "description": "Masonry gallery plaque layout crafted for photographers, colorists, and film directors.",
+      "categories": [
+        "niche",
+        "creative",
+        "editorial",
+        "dark"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#09090b",
+        "#f59e0b",
+        "#e4e4e7",
+        "#fafafa"
+      ],
+      "featured": true
+    },
+    {
+      "id": "audio-sound-stage",
+      "file": "audio-sound-stage.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "horizontal-scroll",
+      "arch": "horizontal-scroll",
+      "niche": "audio-music",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Audio & Mastering Stage",
+      "description": "Studio rack console aesthetic with horizontal track showcase for sound designers and mixing engineers.",
+      "categories": [
+        "niche",
+        "creative",
+        "dark"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0b0e13",
+        "#14b8a6",
+        "#fb923c",
+        "#f8fafc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "product-pm-deck",
+      "file": "product-pm-deck.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "slideshow-deck",
+      "arch": "slideshow-deck",
+      "niche": "product-management",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Product PM Keynote",
+      "description": "Slideshow deck aesthetic presenting product strategy, roadmaps, and revenue growth stories cleanly.",
+      "categories": [
+        "niche",
+        "agency",
+        "light",
+        "minimal"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f4f5f7",
+        "#4f46e5",
+        "#0891b2",
+        "#111827"
+      ],
+      "featured": true
+    },
+    {
+      "id": "educator-course-hub",
+      "file": "educator-course-hub.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "linktree-onepager",
+      "arch": "linktree-onepager",
+      "niche": "creator-educator",
+      "motion": "none",
+      "complexity": "compact",
+      "name": "Creator & Educator Hub",
+      "description": "Centered one-pager linktree layout connecting workshops, cohorts, books, and client advisory links.",
+      "categories": [
+        "niche",
+        "creative",
+        "light",
+        "minimal"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#fbf8f3",
+        "#c2410c",
+        "#0d9488",
+        "#1c1917"
+      ],
+      "featured": false
+    },
+    {
+      "id": "kinetic-marquee-strip",
+      "file": "kinetic-marquee-strip.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "horizontal-scroll",
+      "arch": "horizontal-scroll",
+      "niche": "motion-design",
+      "motion": "rich",
+      "complexity": "dense",
+      "name": "Kinetic Marquee Strip",
+      "description": "High-energy horizontal scrolling portfolio reel with bold citrus accents and live motion rhythm.",
+      "categories": [
+        "motion",
+        "creative",
+        "dark"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#090b10",
+        "#f97316",
+        "#38bdf8",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "scroll-pin-narrative",
+      "file": "scroll-pin-narrative.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "split-scroll-pin",
+      "arch": "split-scroll-pin",
+      "niche": "design-engineering",
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Scroll Pin Narrative",
+      "description": "Sticky split storytelling showcase pairing a pinned portrait stage with editorial prose.",
+      "categories": [
+        "motion",
+        "editorial",
+        "dark",
+        "portrait"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0c0f17",
+        "#22d3ee",
+        "#a855f7",
+        "#f1f5f9"
+      ],
+      "featured": true
+    },
+    {
+      "id": "parallax-prism-layers",
+      "file": "parallax-prism-layers.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "card-stack",
+      "arch": "card-stack",
+      "niche": "3d-motion",
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Parallax Prism Stack",
+      "description": "Layered 3D tilted deck cards with ambient prism glow and mouse-depth parallax.",
+      "categories": [
+        "motion",
+        "3d",
+        "dark",
+        "creative"
+      ],
+      "navStyle": "centered",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#070a12",
+        "#60a5fa",
+        "#f472b6",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "cyber-radar-hud",
+      "file": "cyber-radar-hud.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "dashboard-widgets",
+      "arch": "dashboard-widgets",
+      "niche": "infrastructure",
+      "motion": "rich",
+      "complexity": "dense",
+      "name": "Cyber Telemetry HUD",
+      "description": "Live animated canvas grid backdrop driving a precision telemetry KPI dashboard hero.",
+      "categories": [
+        "motion",
+        "developer",
+        "dark",
+        "3d"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#050a0e",
+        "#2dd4bf",
+        "#38bdf8",
+        "#ecfeff"
+      ],
+      "featured": false
+    },
+    {
+      "id": "aurora-fluid-canvas",
+      "file": "aurora-fluid-canvas.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "masonry-gallery",
+      "arch": "masonry-gallery",
+      "niche": "creative-tech",
+      "motion": "rich",
+      "complexity": "dense",
+      "name": "Aurora Fluid Gallery",
+      "description": "Drifting aurora wave mesh paired with an asymmetric masonry project exhibition grid.",
+      "categories": [
+        "motion",
+        "creative",
+        "dark",
+        "3d"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#070b14",
+        "#818cf8",
+        "#34d399",
+        "#f8fafc"
+      ],
+      "featured": true
+    },
+    {
+      "id": "spotlight-cmd-flux",
+      "file": "spotlight-cmd-flux.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "command-bar",
+      "arch": "command-bar",
+      "niche": "devtools",
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Spotlight Command Flux",
+      "description": "Animated neon command prompt interface engineered for DevTools founders and UI architects.",
+      "categories": [
+        "motion",
+        "developer",
+        "dark"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#08090d",
+        "#e879f9",
+        "#22d3ee",
+        "#f8fafc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "broadsheet-kinetic",
+      "file": "broadsheet-kinetic.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "magazine-spreads",
+      "arch": "magazine-spreads",
+      "niche": "editorial-director",
+      "motion": "rich",
+      "complexity": "dense",
+      "name": "Broadsheet Kinetic",
+      "description": "High-impact daylight magazine spread mixing classical drop-caps with kinetic hover motion.",
+      "categories": [
+        "motion",
+        "editorial",
+        "light"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#faf6ef",
+        "#be123c",
+        "#1d4ed8",
+        "#18181b"
+      ],
+      "featured": true
+    },
+    {
+      "id": "deck-presentation-pro",
+      "file": "deck-presentation-pro.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "slideshow-deck",
+      "arch": "slideshow-deck",
+      "niche": "keynote-pitch",
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Keynote Slide Stage",
+      "description": "Dark-room widescreen slide frame designed for design pitches, keynote demos, and agency reels.",
+      "categories": [
+        "motion",
+        "agency",
+        "dark",
+        "3d"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0a0c12",
+        "#fbbf24",
+        "#38bdf8",
+        "#f8fafc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "pulse-creator-orbit",
+      "file": "pulse-creator-orbit.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "linktree-onepager",
+      "arch": "linktree-onepager",
+      "niche": "creator-hub",
+      "motion": "rich",
+      "complexity": "compact",
+      "name": "Pulse Creator Orbit",
+      "description": "Focused one-pager creator portal with animated glow ring portrait and stacked action links.",
+      "categories": [
+        "motion",
+        "creative",
+        "dark"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#090d16",
+        "#a78bfa",
+        "#34d399",
+        "#f8fafc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "chronos-motion-cv",
+      "file": "chronos-motion-cv.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "timeline-resume",
+      "arch": "timeline-resume",
+      "niche": "staff-engineer",
+      "motion": "rich",
+      "complexity": "balanced",
+      "name": "Chronos Dark Resume",
+      "description": "Sleek dark chronology portfolio uniting left timeline spine rules with electric sky highlights.",
+      "categories": [
+        "motion",
+        "developer",
+        "dark",
+        "minimal"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#080b11",
+        "#38bdf8",
+        "#f59e0b",
+        "#f8fafc"
+      ],
+      "featured": false
+    },
+    {
+      "id": "monsoon-neon-slate",
+      "file": "monsoon-neon-slate.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "dashboard-widgets",
+      "arch": "dashboard-widgets",
+      "niche": "cloud-architect",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Monsoon Neon Slate",
+      "description": "Deep sapphire-storm telemetry surface accented with rain-soaked cyan and electric teal contrast.",
+      "categories": [
+        "developer",
+        "dark",
+        "bento"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#08111e",
+        "#38bdf8",
+        "#2dd4bf",
+        "#f1f5f9"
+      ],
+      "featured": true
+    },
+    {
+      "id": "terracotta-clay-press",
+      "file": "terracotta-clay-press.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "magazine-spreads",
+      "arch": "magazine-spreads",
+      "niche": "brand-director",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Terracotta Clay Press",
+      "description": "Sunbaked Mediterranean paper spread with burnt sienna headings and emerald serif detail.",
+      "categories": [
+        "editorial",
+        "light",
+        "portrait"
+      ],
+      "navStyle": "fixed-solid",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f8f1e9",
+        "#b93815",
+        "#0f766e",
+        "#1c1917"
+      ],
+      "featured": true
+    },
+    {
+      "id": "matcha-ivory-paper",
+      "file": "matcha-ivory-paper.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "split-scroll-pin",
+      "arch": "split-scroll-pin",
+      "niche": "sustainable-design",
+      "motion": "none",
+      "complexity": "compact",
+      "name": "Matcha Ivory Paper",
+      "description": "Botanical studio aesthetic blending serene matcha greens, ochre rules, and pinned split cards.",
+      "categories": [
+        "minimal",
+        "light",
+        "editorial",
+        "portrait"
+      ],
+      "navStyle": "minimal",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#f2f5ee",
+        "#2f6b3c",
+        "#a16207",
+        "#142217"
+      ],
+      "featured": false
+    },
+    {
+      "id": "midnight-copper-folio",
+      "file": "midnight-copper-folio.html",
+      "folder": "templates",
+      "source": "curated",
+      "layoutType": "card-stack",
+      "arch": "card-stack",
+      "niche": "luxury-studio",
+      "motion": "subtle",
+      "complexity": "balanced",
+      "name": "Midnight Copper Folio",
+      "description": "Obsidian dark charcoal stage layered with brushed copper amber deck accents.",
+      "categories": [
+        "dark",
+        "creative",
+        "agency"
+      ],
+      "navStyle": "fixed-transparent",
+      "tier": "free",
+      "pricePHP": 0,
+      "palette": [
+        "#0d0a09",
+        "#f59e0b",
+        "#fb7185",
+        "#fafaf9"
+      ],
+      "featured": false
+    }
   ]
 }

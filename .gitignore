@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+data/
+uploads/
+.DS_Store
+Thumbs.db
+*.log
+.vercel

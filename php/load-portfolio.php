@@ -19,14 +19,20 @@ if (!$portfolioId) {
 }
 
 try {
-    // Sanitize the portfolio ID
-    $portfolioId = preg_replace('/[^a-zA-Z0-9_\-\.]/', '', $portfolioId);
-    
-    // Build the file path
-    $filename = $dataDir . $portfolioId . '.json';
-    
-    // Check if file exists
-    if (!file_exists($filename)) {
+    // Strictly sanitize the portfolio ID (no dots / path traversal)
+    $portfolioId = basename($portfolioId);
+    if (!preg_match('/^[a-zA-Z0-9_-]{4,64}$/', $portfolioId)) {
+        throw new Exception('Invalid portfolio ID');
+    }
+
+    $realBase = realpath($dataDir);
+    if ($realBase === false) {
+        throw new Exception('Data directory unavailable');
+    }
+
+    // Build and verify contained file path
+    $filename = $realBase . DIRECTORY_SEPARATOR . $portfolioId . '.json';
+    if (!file_exists($filename) || strpos(realpath($filename), $realBase . DIRECTORY_SEPARATOR) !== 0) {
         throw new Exception('Portfolio not found');
     }
     

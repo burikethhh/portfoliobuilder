@@ -7,11 +7,16 @@ header('Access-Control-Allow-Headers: Content-Type');
 // Configuration
 $uploadDir = '../assets/uploads/';
 $maxFileSize = 5 * 1024 * 1024; // 5MB
-$allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+$allowedTypes = [
+    'image/jpeg' => 'jpg',
+    'image/png' => 'png',
+    'image/gif' => 'gif',
+    'image/webp' => 'webp'
+];
 
 // Create upload directory if it doesn't exist
 if (!file_exists($uploadDir)) {
-    mkdir($uploadDir, 0777, true);
+    mkdir($uploadDir, 0755, true);
 }
 
 // Check if file was uploaded
@@ -41,12 +46,12 @@ try {
     $mimeType = finfo_file($finfo, $file['tmp_name']);
     finfo_close($finfo);
     
-    if (!in_array($mimeType, $allowedTypes)) {
+    if (!array_key_exists($mimeType, $allowedTypes)) {
         throw new Exception('Invalid file type. Only JPEG, PNG, GIF, and WebP images are allowed');
     }
     
-    // Generate unique filename
-    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    // Derive safe extension from validated MIME type (never trust uploaded filename)
+    $extension = $allowedTypes[$mimeType];
     $filename = uniqid('img_', true) . '.' . $extension;
     $filepath = $uploadDir . $filename;
     

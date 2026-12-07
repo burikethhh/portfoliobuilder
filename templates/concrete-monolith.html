@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en" data-builder="ready">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Concrete Monolith — Interactive portfolio design featuring customizable sections, portrait framing, and multi-stack export.">
+  <meta name="kpb-v3" content="true">
+  <meta name="theme-color" content="#d6d3ce">
+  <title>Alex Rivera — Concrete Monolith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #d6d3ce;
+      --surface: #e5e2dd;
+      --primary: #dc2626;
+      --secondary: #1c1917;
+      --text: #171717;
+      --muted: #44403c;
+      --line: #171717;
+      --border-radius: 0px;
+    }
+    body {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    h1, h2, h3, .sec-title { font-family: 'Archivo Black', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary); margin-bottom: 0.7rem;
+    }
+    .sec-title { font-size: clamp(1.85rem, 3.6vw, 2.75rem); line-height: 1.1; margin-bottom: 1.45rem; font-weight: 800; }
+    .kpb-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 0.88rem 1.55rem;
+      border-radius: var(--border-radius); background: var(--primary); color: #ffffff;
+      font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 0.9rem;
+    }
+    .kpb-btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 0.88rem 1.55rem;
+      border-radius: var(--border-radius); border: 1px solid var(--line); color: var(--text);
+      font-weight: 600; text-decoration: none; font-size: 0.9rem; background: transparent;
+    }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .kpb-project-card, .kpb-stat-item, .kpb-service-card, .kpb-skill-item, .kpb-exp-item, .kpb-edu-item, .kpb-testimonial-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--border-radius);
+    }
+    .kpb-project-card { overflow: hidden; display: flex; flex-direction: column; }
+    .kpb-project-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+    .kpb-project-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--primary); font-weight: 700; }
+    .kpb-project-title { font-size: 1.2rem; font-weight: 700; }
+    .kpb-project-desc { font-size: 0.9rem; color: var(--muted); }
+    .kpb-project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kpb-tag { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--secondary); font-weight: 600; }
+    .kpb-project-actions { display: flex; gap: 1rem; margin-top: auto; padding-top: 0.45rem; }
+    .kpb-open-case { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-family: inherit; }
+    .kpb-project-actions a { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+    .kpb-stat-item, .kpb-service-card, .kpb-skill-item, .kpb-exp-item, .kpb-edu-item, .kpb-testimonial-card { padding: 1.35rem; }
+    .kpb-stat-val { font-size: 2.1rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .kpb-stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+    .kpb-service-head, .kpb-skill-top, .kpb-exp-meta, .kpb-edu-meta { display: flex; justify-content: space-between; color: var(--primary); font-weight: 700; font-size: 0.82rem; margin-bottom: 0.45rem; }
+    .kpb-skill-bar { height: 6px; background: rgba(128,128,128,0.16); border-radius: 999px; margin-top: 0.7rem; overflow: hidden; }
+    .kpb-skill-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+    .about-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.75rem; align-items: center; margin-bottom: 1.75rem; }
+    .about-photo-box { aspect-ratio: 4/3; border-radius: var(--border-radius); border: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; }
+    .arch-form { display: grid; gap: 0.85rem; }
+    .arch-form input, .arch-form textarea { width: 100%; padding: 0.85rem 1rem; border-radius: var(--border-radius); background: var(--bg); border: 1px solid var(--line); color: var(--text); font-family: inherit; }
+    .arch-form textarea { min-height: 110px; }
+    .social-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+    .social-row a { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text); text-decoration: none; }
+    .social-row a:hover { border-color: var(--primary); color: var(--primary); }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+    footer.site-footer { padding: 2.25rem 0; text-align: center; color: var(--muted); font-size: 0.86rem; position: relative; z-index: 2; }
+  
+
+      .layout-shell { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 330px 1fr; min-height: 100vh; }
+      .sticky-rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 2.2rem 1.8rem; border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; z-index: 50; }
+      .rail-portrait { width: 108px; height: 128px; border-radius: var(--border-radius); border: 2px solid var(--primary); margin-bottom: 1rem; }
+      .rail-nav { display: grid; gap: 0.3rem; list-style: none; margin: 1rem 0; }
+      .rail-nav a { display: flex; justify-content: space-between; padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+      .rail-nav a:hover { background: rgba(128,128,128,0.12); color: var(--text); }
+      .feed-stream { padding: 2.5rem clamp(1.4rem, 4vw, 3.5rem); }
+      .hero { padding: 1.5rem 0 3.5rem; }
+      .hero h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.05; margin-bottom: 1rem; }
+      .hero-sub { font-size: 1.05rem; color: var(--muted); margin-bottom: 1.65rem; max-width: 640px; }
+      @media (max-width: 920px) { .layout-shell { grid-template-columns: 1fr; } .sticky-rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); } }
+    
+
+    .menu-toggle { display: none; background: var(--surface); border: 1px solid var(--line); color: var(--text); width: 40px; height: 40px; border-radius: 8px; flex-direction: column; justify-content: center; align-items: center; gap: 4px; cursor: pointer; }
+    .menu-toggle span { width: 17px; height: 2px; background: currentColor; }
+    @media (max-width: 860px) {
+      .hero-grid, .about-split, .contact-grid { grid-template-columns: 1fr; }
+      .menu-toggle { display: flex; }
+      .nav-links, .rail-nav { position: fixed; top: 60px; right: -100%; width: 240px; flex-direction: column; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: right 0.25s; z-index: 1005; }
+      .nav-links.active, .rail-nav.active { right: 14px; }
+    }
+  
+
+  </style>
+  
+<style id="portfolio-paid-polish">
+.builder-hidden { display: none !important; }
+html { scroll-behavior: smooth; }
+img { max-width: 100%; }
+
+:root {
+  --photo-pos-x: 50%;
+  --photo-pos-y: 20%;
+  --photo-zoom: 1;
+  --photo-filter: none;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+  --type-scale: 1;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.45);
+}
+
+.kpb-portrait-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.kpb-portrait-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: var(--photo-pos-x, 50%) var(--photo-pos-y, 20%);
+  transform: scale(var(--photo-zoom, 1));
+  filter: var(--photo-filter, none);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+body.photo-shape-portrait .kpb-portrait-wrap { aspect-ratio: 3 / 4 !important; border-radius: var(--border-radius, 14px) !important; }
+body.photo-shape-editorial .kpb-portrait-wrap { aspect-ratio: 4 / 5 !important; border-radius: var(--border-radius, 16px) !important; }
+body.photo-shape-square .kpb-portrait-wrap { aspect-ratio: 1 / 1 !important; border-radius: var(--border-radius, 16px) !important; }
+body.photo-shape-circle .kpb-portrait-wrap { aspect-ratio: 1 / 1 !important; border-radius: 50% !important; }
+body.photo-shape-arch .kpb-portrait-wrap { aspect-ratio: 3 / 4 !important; border-radius: 999px 999px 18px 18px !important; }
+
+.kpb-project-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.kpb-project-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kpb-project-card:hover .kpb-project-cover {
+  transform: scale(1.04);
+}
+
+/* Case Study Lightbox */
+.kpb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(8, 10, 15, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.kpb-lightbox.open {
+  display: flex;
+}
+
+.kpb-lightbox-card {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #141722;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+}
+
+.kpb-lightbox-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0d1018;
+  overflow: hidden;
+}
+
+.kpb-lightbox-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kpb-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.82);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.kpb-lightbox-body {
+  padding: 26px;
+}
+
+.kpb-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #9ca3b8;
+  margin-bottom: 10px;
+}
+
+.kpb-lightbox-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.kpb-lightbox-desc {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.kpb-lightbox-outcome {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+.kpb-lightbox-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.kpb-lightbox-tags span {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.kpb-lightbox-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kpb-lightbox-links a {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kpb-lightbox-links a.primary {
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+}
+
+.kpb-lightbox-links a.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+}
+
+/* Custom Injected Sections */
+[data-custom-section="true"] {
+  padding: 4.5rem 24px;
+}
+[data-custom-section="true"] .kpb-custom-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+[data-custom-section="true"] .kpb-custom-card {
+  padding: 2rem;
+  border-radius: var(--border-radius, 16px);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(128, 128, 128, 0.06);
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  nav, .menu-toggle, .nav-overlay, .kpb-lightbox, .kpb-photo-edit-btn, .kpb-sec-pill {
+    display: none !important;
+  }
+  body { background: #ffffff !important; color: #111827 !important; }
+  section { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* Tech Stack Strip & Designer Grid */
+.kpb-tech-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+.kpb-hero-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: rgba(128, 128, 128, 0.08);
+  color: inherit;
+  backdrop-filter: blur(8px);
+}
+.kpb-hero-tech-pill i {
+  color: var(--tech-color, var(--primary, #6366f1));
+}
+
+.kpb-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+.kpb-tech-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--border-radius, 12px);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: rgba(128, 128, 128, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.kpb-tech-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--tech-color, var(--primary, #6366f1));
+}
+.kpb-tech-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--tech-color, var(--primary, #6366f1));
+}
+.kpb-tech-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.kpb-tech-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+.kpb-tech-lvl {
+  font-size: 0.73rem;
+  opacity: 0.7;
+}
+
+.kpb-tech-style-cards3d .kpb-tech-item {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+.kpb-tech-style-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kpb-tech-style-pills .kpb-tech-item {
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+.kpb-tech-style-pills .kpb-tech-icon {
+  width: 26px;
+  height: 26px;
+  font-size: 0.95rem;
+}
+.kpb-tech-style-brutalist .kpb-tech-item {
+  border-radius: 0 !important;
+  border: 2px solid currentColor !important;
+  box-shadow: 4px 4px 0 currentColor;
+}
+.kpb-tech-style-minimal .kpb-tech-item {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  background: transparent;
+  padding: 10px 4px;
+}
+.kpb-tech-style-terminal .kpb-tech-item {
+  font-family: 'JetBrains Mono', 'Space Mono', monospace;
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.kpb-tech-style-terminal .kpb-tech-name::before {
+  content: '$ ';
+  color: var(--tech-color, #22d3ee);
+}
+.kpb-tech-style-marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.kpb-tech-style-marquee {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: kpbTechMarquee 26s linear infinite;
+}
+.kpb-tech-style-marquee .kpb-tech-item {
+  flex-shrink: 0;
+  min-width: 175px;
+}
+@keyframes kpbTechMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.kpb-tech-color-accent .kpb-tech-icon,
+.kpb-tech-color-accent .kpb-hero-tech-pill i {
+  color: var(--primary, #6366f1) !important;
+}
+.kpb-tech-color-mono .kpb-tech-icon,
+.kpb-tech-color-mono .kpb-hero-tech-pill i {
+  color: currentColor !important;
+}
+
+/* 3D Perspective Stage & Interactive Hover Physics */
+.kpb-3d-stage {
+  perspective: 1100px;
+}
+[data-tilt-3d],
+body.kpb-hover-tilt3d .kpb-project-card,
+body.kpb-hover-tilt3d .kpb-tech-item,
+body.kpb-hover-tilt3d .kpb-service-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  will-change: transform;
+}
+body.kpb-hover-glow .kpb-project-card:hover,
+body.kpb-hover-glow .kpb-service-card:hover {
+  box-shadow: 0 0 36px color-mix(in srgb, var(--primary, #6366f1) 38%, transparent);
+  transform: translateY(-3px);
+}
+body.kpb-hover-scale .kpb-project-card:hover,
+body.kpb-hover-scale .kpb-service-card:hover {
+  transform: scale(1.028);
+}
+body.kpb-hover-none .kpb-project-card:hover,
+body.kpb-hover-none .kpb-service-card:hover {
+  transform: none !important;
+}
+
+@keyframes kpbSpin3d {
+  0% { transform: rotateX(-16deg) rotateY(0deg); }
+  100% { transform: rotateX(-16deg) rotateY(360deg); }
+}
+
+/* Custom Section Layout Variants */
+[data-custom-section="true"] .kpb-custom-layout-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+[data-custom-section="true"] .kpb-custom-layout-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+[data-custom-section="true"] .kpb-custom-layout-banner {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: var(--border-radius, 18px);
+  background: linear-gradient(135deg, var(--primary, #6366f1), var(--secondary, #06b6d4));
+  color: #ffffff;
+}
+@media (max-width: 780px) {
+  [data-custom-section="true"] .kpb-custom-layout-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility skip link & focus ring */
+.kpb-skip-link {
+  position: fixed;
+  top: -120px;
+  left: 14px;
+  z-index: 12000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--primary, #6366f1);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: top 0.16s var(--ease-out, ease);
+}
+.kpb-skip-link:focus {
+  top: 14px;
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, #38bdf8);
+  outline-offset: 2px;
+}
+
+/* Scroll reveal runtime (paused inside Studio edit mode or reduced motion) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease-out, ease), transform 0.6s var(--ease-out, ease);
+}
+[data-reveal].revealed,
+body[data-kpb-edit-mode="true"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a href="#hero" class="kpb-skip-link">Skip to content</a>
+  
+  
+  <div class="layout-shell">
+    <aside class="sticky-rail">
+      <div>
+        
+    <div class="kpb-portrait-wrap rail-portrait" data-photo-slot="profilePic" data-tilt-3d data-tilt-strength="12">
+      <img class="kpb-portrait-img" data-slot="profilePic" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20750%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23171923%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2322263a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2311131b%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%2250%25%22%20cy%3D%2232%25%22%20r%3D%2255%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22%20stop-opacity%3D%220.38%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2306b6d4%22%20stop-opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22fig%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e2e8f0%22%20stop-opacity%3D%220.92%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2394a3b8%22%20stop-opacity%3D%220.72%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22750%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22750%22%20fill%3D%22url(%23glow)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22255%22%20r%3D%2296%22%20fill%3D%22url(%23fig)%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M125%20695%20C125%20495%2C%20200%20415%2C%20300%20415%20C400%20415%2C%20475%20495%2C%20475%20695%20Z%22%20fill%3D%22url(%23fig)%22%2F%3E%0A%20%20%3Crect%20x%3D%2234%22%20y%3D%2234%22%20width%3D%22532%22%20height%3D%22682%22%20rx%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.14)%22%20stroke-width%3D%221.5%22%2F%3E%0A%20%20%3Ctext%20x%3D%2258%22%20y%3D%22684%22%20fill%3D%22rgba(255%2C255%2C255%2C0.58)%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20letter-spacing%3D%223%22%3ESTUDIO%20PORTRAIT%20%C2%B7%20CLICK%20TO%20UPLOAD%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Portfolio Portrait">
+    </div>
+  
+        <div class="logo" style="font-size:1.3rem;font-weight:800;" data-editable="brand.brandMark">Alex Rivera</div>
+        <div class="eyebrow" style="margin-top:6px;" data-availability-badge data-editable="brand.availabilityText">Available for Commissions</div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="rail-nav" id="navMenu"><li><a href="#hero">Home</a></li><li><a href="#techstack">Stack</a></li><li><a href="#projects">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div class="social-row">
+    <a href="https://linkedin.com" data-social-link="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+    <a href="https://github.com" data-social-link="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+    <a href="https://twitter.com" data-social-link="twitter" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+    <a href="https://dribbble.com" data-social-link="dribbble" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"><i class="fab fa-dribbble" aria-hidden="true"></i></a>
+    <a href="https://instagram.com" data-social-link="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+    <a href="https://example.com" data-social-link="website" target="_blank" rel="noopener noreferrer" aria-label="Website"><i class="fas fa-globe" aria-hidden="true"></i></a></div>
+    </aside>
+    <main class="feed-stream" data-sections-root>
+      <section class="hero" id="hero" data-section="hero">
+        <div class="eyebrow" data-editable="hero.eyebrow">Creative Technologist</div>
+        <h1 data-editable="hero.headline">Engineering memorable digital products.</h1>
+        <p class="hero-sub" data-editable="hero.subheadline">Design-engineered web apps, 3D interfaces, and conversion-focused systems.</p>
+        
+        
+    <div class="cta-row" style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;">
+      <a href="#projects" class="kpb-btn-primary" data-cta="primary"><span data-editable="hero.primaryCtaLabel">Explore Projects</span></a>
+      <a href="#contact" class="kpb-btn-secondary" data-cta="secondary"><span data-editable="hero.secondaryCtaLabel">Start Inquiry</span></a>
+      <a href="#" class="kpb-btn-secondary builder-hidden" data-cta="resume" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+    <div class="kpb-tech-strip" data-hero-tech-strip><span class="kpb-hero-tech-pill" style="--tech-color:#E34F26;"><i class="fab fa-html5" aria-hidden="true"></i> HTML5</span><span class="kpb-hero-tech-pill" style="--tech-color:#1572B6;"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS3</span><span class="kpb-hero-tech-pill" style="--tech-color:#F7DF1E;"><i class="fab fa-js-square" aria-hidden="true"></i> JavaScript</span><span class="kpb-hero-tech-pill" style="--tech-color:#777BB4;"><i class="fab fa-php" aria-hidden="true"></i> PHP 8</span><span class="kpb-hero-tech-pill" style="--tech-color:#61DAFB;"><i class="fab fa-react" aria-hidden="true"></i> React</span><span class="kpb-hero-tech-pill" style="--tech-color:#339933;"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span><span class="kpb-hero-tech-pill" style="--tech-color:#A855F7;"><i class="fas fa-cubes" aria-hidden="true"></i> Three.js</span><span class="kpb-hero-tech-pill" style="--tech-color:#F24E1E;"><i class="fab fa-figma" aria-hidden="true"></i> Figma</span></div>
+  
+      </section>
+
+    <section id="techstack" data-section="techstack">
+      
+        <div class="eyebrow">Technology Stack</div>
+        <h2 class="sec-title" data-editable="techStack.heading">Technologies &amp; Stack</h2>
+        <p style="color:var(--muted);margin-bottom:1.25rem;" data-editable="techStack.subheading">Core languages, frameworks, 3D engines, and production tools I ship with.</p>
+        <div class="kpb-tech-grid kpb-tech-style-brutalist kpb-tech-color-mono" data-list="techstack"><div class="kpb-tech-item" style="--tech-color:#E34F26;"><div class="kpb-tech-icon"><i class="fab fa-html5" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.0.name">HTML5</span><span class="kpb-tech-lvl" data-editable="techStack.items.0.level">Semantic</span></div></div><div class="kpb-tech-item" style="--tech-color:#1572B6;"><div class="kpb-tech-icon"><i class="fab fa-css3-alt" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.1.name">CSS3</span><span class="kpb-tech-lvl" data-editable="techStack.items.1.level">Modern Grid/3D</span></div></div><div class="kpb-tech-item" style="--tech-color:#F7DF1E;"><div class="kpb-tech-icon"><i class="fab fa-js-square" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.2.name">JavaScript</span><span class="kpb-tech-lvl" data-editable="techStack.items.2.level">ES2025</span></div></div><div class="kpb-tech-item" style="--tech-color:#777BB4;"><div class="kpb-tech-icon"><i class="fab fa-php" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.3.name">PHP 8</span><span class="kpb-tech-lvl" data-editable="techStack.items.3.level">Server Side</span></div></div><div class="kpb-tech-item" style="--tech-color:#61DAFB;"><div class="kpb-tech-icon"><i class="fab fa-react" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.4.name">React</span><span class="kpb-tech-lvl" data-editable="techStack.items.4.level">SPA / SSR</span></div></div><div class="kpb-tech-item" style="--tech-color:#339933;"><div class="kpb-tech-icon"><i class="fab fa-node-js" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.5.name">Node.js</span><span class="kpb-tech-lvl" data-editable="techStack.items.5.level">Runtime</span></div></div><div class="kpb-tech-item" style="--tech-color:#A855F7;"><div class="kpb-tech-icon"><i class="fas fa-cubes" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.6.name">Three.js</span><span class="kpb-tech-lvl" data-editable="techStack.items.6.level">3D WebGL</span></div></div><div class="kpb-tech-item" style="--tech-color:#F24E1E;"><div class="kpb-tech-icon"><i class="fab fa-figma" aria-hidden="true"></i></div><div class="kpb-tech-meta"><span class="kpb-tech-name" data-editable="techStack.items.7.name">Figma</span><span class="kpb-tech-lvl" data-editable="techStack.items.7.level">UI Systems</span></div></div></div>
+      
+    </section>
+
+    <section id="projects" data-section="projects">
+      
+        <div class="eyebrow">Selected Work</div>
+        <h2 class="sec-title">Featured Case Studies</h2>
+        <div class="projects-grid" data-list="projects">
+    <article class="kpb-project-card"
+      data-case-title="Apex Telemetry Engine"
+      data-case-client="Northstar Cloud"
+      data-case-year="2026"
+      data-case-category="SaaS Product"
+      data-case-desc="Real-time analytics workspace processing 40k events/sec with zero-latency filtering."
+      data-case-outcome="Reduced diagnostic latency by 64% across 18 enterprise teams."
+      data-case-tags="TypeScript,React,WebSockets"
+      data-case-image="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230b1021%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23191d3a%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c1)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22780%22%20cy%3D%22110%22%20r%3D%22220%22%20fill%3D%22%236366f1%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22190%22%20cy%3D%22520%22%20r%3D%22190%22%20fill%3D%22%2306b6d4%22%20opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2276%22%20y%3D%2264%22%20width%3D%22808%22%20height%3D%22472%22%20rx%3D%2222%22%20fill%3D%22%2311162b%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.14)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2276%22%20y%3D%2264%22%20width%3D%22808%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23181f3a%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22114%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23ef4444%22%2F%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23f59e0b%22%2F%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22142%22%20width%3D%22210%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23818cf8%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22170%22%20width%3D%22320%22%20height%3D%2222%22%20rx%3D%226%22%20fill%3D%22%23f8fafc%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22224%22%20width%3D%22220%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(129%2C140%2C248%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22364%22%20y%3D%22224%22%20width%3D%22220%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(34%2C211%2C238%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22612%22%20y%3D%22224%22%20width%3D%22232%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(16%2C185%2C129%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22370%22%20width%3D%22728%22%20height%3D%22132%22%20rx%3D%2214%22%20fill%3D%22%230d1224%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20470%20C240%20430%2C%20310%20455%2C%20410%20410%20C510%20365%2C%20620%20435%2C%20810%20385%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fsvg%3E"
+      data-case-live="https://example.com"
+      data-case-repo="https://github.com">
+      <div class="kpb-project-media" data-photo-slot="projects.0.image">
+        <img class="kpb-project-cover" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230b1021%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23191d3a%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c1)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22780%22%20cy%3D%22110%22%20r%3D%22220%22%20fill%3D%22%236366f1%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22190%22%20cy%3D%22520%22%20r%3D%22190%22%20fill%3D%22%2306b6d4%22%20opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2276%22%20y%3D%2264%22%20width%3D%22808%22%20height%3D%22472%22%20rx%3D%2222%22%20fill%3D%22%2311162b%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.14)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2276%22%20y%3D%2264%22%20width%3D%22808%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23181f3a%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22114%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23ef4444%22%2F%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23f59e0b%22%2F%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22142%22%20width%3D%22210%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23818cf8%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22170%22%20width%3D%22320%22%20height%3D%2222%22%20rx%3D%226%22%20fill%3D%22%23f8fafc%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22224%22%20width%3D%22220%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(129%2C140%2C248%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22364%22%20y%3D%22224%22%20width%3D%22220%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(34%2C211%2C238%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22612%22%20y%3D%22224%22%20width%3D%22232%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(16%2C185%2C129%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22370%22%20width%3D%22728%22%20height%3D%22132%22%20rx%3D%2214%22%20fill%3D%22%230d1224%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20470%20C240%20430%2C%20310%20455%2C%20410%20410%20C510%20365%2C%20620%20435%2C%20810%20385%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fsvg%3E" alt="Apex Telemetry Engine">
+      </div>
+      <div class="kpb-project-body">
+        <div class="kpb-project-meta">
+          <span data-editable="projects.0.client">Northstar Cloud</span>
+          <span data-editable="projects.0.year">2026</span>
+        </div>
+        <h3 class="kpb-project-title" data-editable="projects.0.title">Apex Telemetry Engine</h3>
+        <p class="kpb-project-desc" data-editable="projects.0.description">Real-time analytics workspace processing 40k events/sec with zero-latency filtering.</p>
+        <div class="kpb-project-tags"><span class="kpb-tag">TypeScript</span><span class="kpb-tag">React</span><span class="kpb-tag">WebSockets</span></div>
+        <div class="kpb-project-actions">
+          <button type="button" class="kpb-open-case">Case Study &rarr;</button>
+          <a href="https://example.com" target="_blank" rel="noopener noreferrer">Live</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="kpb-project-card"
+      data-case-title="Maison Editorial Store"
+      data-case-client="Atelier Aurelia"
+      data-case-year="2025"
+      data-case-category="Commerce"
+      data-case-desc="High-fashion editorial storefront blending print-grade typography with 1-click checkout."
+      data-case-outcome="Lifted mobile checkout conversion by 38% in Q1."
+      data-case-tags="Next.js,PayMongo,Motion"
+      data-case-image="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231c1917%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23292218%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c2)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22180%22%20r%3D%22240%22%20fill%3D%22%23d4af37%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%2274%22%20width%3D%22780%22%20height%3D%22452%22%20rx%3D%2218%22%20fill%3D%22%23f7f3eb%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22114%22%20width%3D%22320%22%20height%3D%22372%22%20rx%3D%2212%22%20fill%3D%22%23e7dfd0%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22290%22%20cy%3D%22285%22%20r%3D%2295%22%20fill%3D%22%23d4af37%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22132%22%20width%3D%22160%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23b45309%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22166%22%20width%3D%22320%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23181715%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22212%22%20width%3D%22280%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23181715%22%20opacity%3D%220.78%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22268%22%20width%3D%22300%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2378716c%22%20opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22294%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2378716c%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22376%22%20width%3D%22150%22%20height%3D%2244%22%20rx%3D%2222%22%20fill%3D%22%23181715%22%2F%3E%0A%20%20%3C%2Fsvg%3E"
+      data-case-live="https://example.com"
+      data-case-repo="https://github.com">
+      <div class="kpb-project-media" data-photo-slot="projects.1.image">
+        <img class="kpb-project-cover" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231c1917%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23292218%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c2)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22180%22%20r%3D%22240%22%20fill%3D%22%23d4af37%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%2274%22%20width%3D%22780%22%20height%3D%22452%22%20rx%3D%2218%22%20fill%3D%22%23f7f3eb%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22114%22%20width%3D%22320%22%20height%3D%22372%22%20rx%3D%2212%22%20fill%3D%22%23e7dfd0%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22290%22%20cy%3D%22285%22%20r%3D%2295%22%20fill%3D%22%23d4af37%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22132%22%20width%3D%22160%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23b45309%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22166%22%20width%3D%22320%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23181715%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22212%22%20width%3D%22280%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23181715%22%20opacity%3D%220.78%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22268%22%20width%3D%22300%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2378716c%22%20opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22294%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2378716c%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22376%22%20width%3D%22150%22%20height%3D%2244%22%20rx%3D%2222%22%20fill%3D%22%23181715%22%2F%3E%0A%20%20%3C%2Fsvg%3E" alt="Maison Editorial Store">
+      </div>
+      <div class="kpb-project-body">
+        <div class="kpb-project-meta">
+          <span data-editable="projects.1.client">Atelier Aurelia</span>
+          <span data-editable="projects.1.year">2025</span>
+        </div>
+        <h3 class="kpb-project-title" data-editable="projects.1.title">Maison Editorial Store</h3>
+        <p class="kpb-project-desc" data-editable="projects.1.description">High-fashion editorial storefront blending print-grade typography with 1-click checkout.</p>
+        <div class="kpb-project-tags"><span class="kpb-tag">Next.js</span><span class="kpb-tag">PayMongo</span><span class="kpb-tag">Motion</span></div>
+        <div class="kpb-project-actions">
+          <button type="button" class="kpb-open-case">Case Study &rarr;</button>
+          <a href="https://example.com" target="_blank" rel="noopener noreferrer">Live</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="kpb-project-card"
+      data-case-title="PulsePay Mobile Wallet"
+      data-case-client="Veloce Fintech"
+      data-case-year="2025"
+      data-case-category="Fintech App"
+      data-case-desc="Biometric mobile payments app connecting GCash, Maya, and instant QR settlements."
+      data-case-outcome="Scaled cleanly to 120k active monthly merchants."
+      data-case-tags="React Native,Node.js,Crypto"
+      data-case-image="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2305131f%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b2438%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c3)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22260%22%20fill%3D%22%230ea5e9%22%20opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22690%22%20cy%3D%22240%22%20r%3D%22200%22%20fill%3D%22%2310b981%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22195%22%20y%3D%2274%22%20width%3D%22240%22%20height%3D%22452%22%20rx%3D%2234%22%20fill%3D%22%230f172a%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.22)%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22116%22%20width%3D%22200%22%20height%3D%22110%22%20rx%3D%2218%22%20fill%3D%22%230ea5e9%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22246%22%20width%3D%22200%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22328%22%20width%3D%22200%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22110%22%20width%3D%22270%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22150%22%20width%3D%22330%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23f8fafc%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22210%22%20width%3D%22290%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22238%22%20width%3D%22250%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22300%22%20width%3D%22310%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%23111c2e%22%20stroke%3D%22rgba(16%2C185%2C129%2C0.4)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22550%22%20y%3D%22335%22%20width%3D%2290%22%20height%3D%2290%22%20rx%3D%2216%22%20fill%3D%22%2310b981%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22665%22%20y%3D%22345%22%20width%3D%22130%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22665%22%20y%3D%22378%22%20width%3D%2295%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2338bdf8%22%2F%3E%0A%20%20%3C%2Fsvg%3E"
+      data-case-live="https://example.com"
+      data-case-repo="https://github.com">
+      <div class="kpb-project-media" data-photo-slot="projects.2.image">
+        <img class="kpb-project-cover" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2305131f%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b2438%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c3)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22260%22%20fill%3D%22%230ea5e9%22%20opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22690%22%20cy%3D%22240%22%20r%3D%22200%22%20fill%3D%22%2310b981%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22195%22%20y%3D%2274%22%20width%3D%22240%22%20height%3D%22452%22%20rx%3D%2234%22%20fill%3D%22%230f172a%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.22)%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22116%22%20width%3D%22200%22%20height%3D%22110%22%20rx%3D%2218%22%20fill%3D%22%230ea5e9%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22246%22%20width%3D%22200%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22328%22%20width%3D%22200%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22110%22%20width%3D%22270%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22150%22%20width%3D%22330%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23f8fafc%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22210%22%20width%3D%22290%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22238%22%20width%3D%22250%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22300%22%20width%3D%22310%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%23111c2e%22%20stroke%3D%22rgba(16%2C185%2C129%2C0.4)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22550%22%20y%3D%22335%22%20width%3D%2290%22%20height%3D%2290%22%20rx%3D%2216%22%20fill%3D%22%2310b981%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22665%22%20y%3D%22345%22%20width%3D%22130%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22665%22%20y%3D%22378%22%20width%3D%2295%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2338bdf8%22%2F%3E%0A%20%20%3C%2Fsvg%3E" alt="PulsePay Mobile Wallet">
+      </div>
+      <div class="kpb-project-body">
+        <div class="kpb-project-meta">
+          <span data-editable="projects.2.client">Veloce Fintech</span>
+          <span data-editable="projects.2.year">2025</span>
+        </div>
+        <h3 class="kpb-project-title" data-editable="projects.2.title">PulsePay Mobile Wallet</h3>
+        <p class="kpb-project-desc" data-editable="projects.2.description">Biometric mobile payments app connecting GCash, Maya, and instant QR settlements.</p>
+        <div class="kpb-project-tags"><span class="kpb-tag">React Native</span><span class="kpb-tag">Node.js</span><span class="kpb-tag">Crypto</span></div>
+        <div class="kpb-project-actions">
+          <button type="button" class="kpb-open-case">Case Study &rarr;</button>
+          <a href="https://example.com" target="_blank" rel="noopener noreferrer">Live</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="kpb-project-card"
+      data-case-title="Prism Token Architecture"
+      data-case-client="Kinetix Studio"
+      data-case-year="2024"
+      data-case-category="Design System"
+      data-case-desc="Multi-brand Figma-to-CSS token pipeline uniting 12 digital products."
+      data-case-outcome="Cut UI delivery cycles in half across 4 product squads."
+      data-case-tags="Design Systems,Vite,AST"
+      data-case-image="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23120d1d%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22140%22%20r%3D%22220%22%20fill%3D%22%23ec4899%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22760%22%20cy%3D%22460%22%20r%3D%22240%22%20fill%3D%22%238b5cf6%22%20opacity%3D%220.24%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2296%22%20y%3D%2288%22%20width%3D%22360%22%20height%3D%22200%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(236%2C72%2C153%2C0.45)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22488%22%20y%3D%2288%22%20width%3D%22376%22%20height%3D%22200%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(139%2C92%2C246%2C0.45)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2296%22%20y%3D%22316%22%20width%3D%22500%22%20height%3D%22196%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.16)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22628%22%20y%3D%22316%22%20width%3D%22236%22%20height%3D%22196%22%20rx%3D%2220%22%20fill%3D%22%23a855f7%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22132%22%20y%3D%22128%22%20width%3D%22140%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23f472b6%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22132%22%20y%3D%22164%22%20width%3D%22250%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22524%22%20y%3D%22136%22%20width%3D%22120%22%20height%3D%22104%22%20rx%3D%2216%22%20fill%3D%22%2306b6d4%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22668%22%20y%3D%22146%22%20width%3D%22150%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22668%22%20y%3D%22180%22%20width%3D%22110%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23a78bfa%22%2F%3E%0A%20%20%3C%2Fsvg%3E"
+      data-case-live="https://example.com"
+      data-case-repo="https://github.com">
+      <div class="kpb-project-media" data-photo-slot="projects.3.image">
+        <img class="kpb-project-cover" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23120d1d%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22140%22%20r%3D%22220%22%20fill%3D%22%23ec4899%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22760%22%20cy%3D%22460%22%20r%3D%22240%22%20fill%3D%22%238b5cf6%22%20opacity%3D%220.24%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2296%22%20y%3D%2288%22%20width%3D%22360%22%20height%3D%22200%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(236%2C72%2C153%2C0.45)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22488%22%20y%3D%2288%22%20width%3D%22376%22%20height%3D%22200%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(139%2C92%2C246%2C0.45)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2296%22%20y%3D%22316%22%20width%3D%22500%22%20height%3D%22196%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.16)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22628%22%20y%3D%22316%22%20width%3D%22236%22%20height%3D%22196%22%20rx%3D%2220%22%20fill%3D%22%23a855f7%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22132%22%20y%3D%22128%22%20width%3D%22140%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23f472b6%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22132%22%20y%3D%22164%22%20width%3D%22250%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22524%22%20y%3D%22136%22%20width%3D%22120%22%20height%3D%22104%22%20rx%3D%2216%22%20fill%3D%22%2306b6d4%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22668%22%20y%3D%22146%22%20width%3D%22150%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22668%22%20y%3D%22180%22%20width%3D%22110%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23a78bfa%22%2F%3E%0A%20%20%3C%2Fsvg%3E" alt="Prism Token Architecture">
+      </div>
+      <div class="kpb-project-body">
+        <div class="kpb-project-meta">
+          <span data-editable="projects.3.client">Kinetix Studio</span>
+          <span data-editable="projects.3.year">2024</span>
+        </div>
+        <h3 class="kpb-project-title" data-editable="projects.3.title">Prism Token Architecture</h3>
+        <p class="kpb-project-desc" data-editable="projects.3.description">Multi-brand Figma-to-CSS token pipeline uniting 12 digital products.</p>
+        <div class="kpb-project-tags"><span class="kpb-tag">Design Systems</span><span class="kpb-tag">Vite</span><span class="kpb-tag">AST</span></div>
+        <div class="kpb-project-actions">
+          <button type="button" class="kpb-open-case">Case Study &rarr;</button>
+          <a href="https://example.com" target="_blank" rel="noopener noreferrer">Live</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">Code</a>
+        </div>
+      </div>
+    </article></div>
+      
+    </section>
+
+    <section id="about" data-section="about">
+      
+        <div class="eyebrow">Background</div>
+        <h2 class="sec-title" data-editable="about.heading">Craft meets pragmatic architecture.</h2>
+        <div class="about-split">
+          <div>
+            <p style="color:var(--muted);margin-bottom:1rem;" data-editable="about.story">Over the past seven years I have helped seed-to-Series B teams ship polished web products from zero to scale.</p>
+            <p style="color:var(--muted);" data-editable="about.extendedBio">Every project blends clear user research, resilient TypeScript systems, and obsessive visual polish.</p>
+          </div>
+          <div class="kpb-portrait-wrap about-photo-box" data-photo-slot="aboutPic">
+            <img class="kpb-portrait-img" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22abg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22sun%22%20cx%3D%2272%25%22%20cy%3D%2228%25%22%20r%3D%2248%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f59e0b%22%20stop-opacity%3D%220.32%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url(%23abg)%22%2F%3E%0A%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url(%23sun)%22%2F%3E%0A%20%20%3Crect%20x%3D%2285%22%20y%3D%2290%22%20width%3D%22630%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22%230f172a%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.12)%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22135%22%20width%3D%22260%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.85%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22172%22%20width%3D%22420%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22198%22%20width%3D%22350%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.35%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22250%22%20width%3D%22260%22%20height%3D%22180%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%20stroke%3D%22rgba(139%2C92%2C246%2C0.4)%22%2F%3E%0A%20%20%3Crect%20x%3D%22415%22%20y%3D%22250%22%20width%3D%22260%22%20height%3D%22180%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%20stroke%3D%22rgba(6%2C182%2C212%2C0.4)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22255%22%20cy%3D%22340%22%20r%3D%2246%22%20fill%3D%22%238b5cf6%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M455%20385%20L515%20320%20L570%20365%20L635%20295%22%20fill%3D%22none%22%20stroke%3D%22%2310b981%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%2285%22%20y%3D%22535%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22600%22%20letter-spacing%3D%222.5%22%3EWORKSPACE%20VISUAL%20%C2%B7%20REPLACE%20WITH%20YOUR%20PHOTO%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Studio Workspace">
+          </div>
+        </div>
+        <div class="cards-grid" data-list="stats">
+    <div class="kpb-stat-item"><div class="kpb-stat-val" data-editable="about.stats.0.value">7+</div><div class="kpb-stat-lbl" data-editable="about.stats.0.label">Years Experience</div></div>
+    <div class="kpb-stat-item"><div class="kpb-stat-val" data-editable="about.stats.1.value">42</div><div class="kpb-stat-lbl" data-editable="about.stats.1.label">Shipped Products</div></div>
+    <div class="kpb-stat-item"><div class="kpb-stat-val" data-editable="about.stats.2.value">99%</div><div class="kpb-stat-lbl" data-editable="about.stats.2.label">Client Satisfaction</div></div></div>
+      
+    </section>
+
+    <section id="services" data-section="services">
+      <div class="eyebrow">Services</div><h2 class="sec-title">How We Work Together</h2><div class="cards-grid" data-list="services">
+    <div class="kpb-service-card"><div class="kpb-service-head"><span class="kpb-service-num">01</span><span class="kpb-service-price" data-editable="services.0.priceTag">From ₱25k</span></div><h3 data-editable="services.0.title">Product UI/UX &amp; Prototyping</h3><p data-editable="services.0.description">End-to-end interface architecture, interactive prototypes, and high-converting design systems.</p></div>
+    <div class="kpb-service-card"><div class="kpb-service-head"><span class="kpb-service-num">02</span><span class="kpb-service-price" data-editable="services.1.priceTag">From ₱40k</span></div><h3 data-editable="services.1.title">Full-Stack Web Engineering</h3><p data-editable="services.1.description">Fast, scalable React, Vite, and Node.js applications with payment &amp; API integrations.</p></div>
+    <div class="kpb-service-card"><div class="kpb-service-head"><span class="kpb-service-num">03</span><span class="kpb-service-price" data-editable="services.2.priceTag">Retainer</span></div><h3 data-editable="services.2.title">Design System &amp; Speed Audits</h3><p data-editable="services.2.description">Core Web Vitals tuning, accessibility compliance, and component library refactoring.</p></div></div>
+    </section>
+
+    <section id="skills" data-section="skills">
+      <div class="eyebrow">Proficiency</div><h2 class="sec-title">Core Capabilities</h2><div class="cards-grid" data-list="skills">
+    <div class="kpb-skill-item"><div class="kpb-skill-top"><span class="kpb-skill-name" data-editable="skills.0.name">TypeScript &amp; React</span><span class="kpb-skill-pct">95%</span></div><div class="kpb-skill-meta" data-editable="skills.0.category">Frontend</div><div class="kpb-skill-bar"><div class="kpb-skill-fill" style="width:95%"></div></div></div>
+    <div class="kpb-skill-item"><div class="kpb-skill-top"><span class="kpb-skill-name" data-editable="skills.1.name">UI Systems &amp; Figma</span><span class="kpb-skill-pct">92%</span></div><div class="kpb-skill-meta" data-editable="skills.1.category">Design</div><div class="kpb-skill-bar"><div class="kpb-skill-fill" style="width:92%"></div></div></div>
+    <div class="kpb-skill-item"><div class="kpb-skill-top"><span class="kpb-skill-name" data-editable="skills.2.name">Node.js &amp; Payments</span><span class="kpb-skill-pct">89%</span></div><div class="kpb-skill-meta" data-editable="skills.2.category">Backend</div><div class="kpb-skill-bar"><div class="kpb-skill-fill" style="width:89%"></div></div></div>
+    <div class="kpb-skill-item"><div class="kpb-skill-top"><span class="kpb-skill-name" data-editable="skills.3.name">Motion &amp; Web Perf</span><span class="kpb-skill-pct">90%</span></div><div class="kpb-skill-meta" data-editable="skills.3.category">Craft</div><div class="kpb-skill-bar"><div class="kpb-skill-fill" style="width:90%"></div></div></div></div>
+    </section>
+
+    <section id="experience" data-section="experience">
+      <div class="eyebrow">Timeline</div><h2 class="sec-title">Work Experience</h2><div class="cards-grid" data-list="experience">
+    <div class="kpb-exp-item"><div class="kpb-exp-meta"><span class="kpb-exp-company" data-editable="experience.0.company">Northstar Digital</span><span class="kpb-exp-period" data-editable="experience.0.period">2022 — Present</span></div><h3 data-editable="experience.0.role">Lead Product Engineer</h3><p data-editable="experience.0.description">Directed flagship SaaS products, multi-gateway payment suites, and design token systems.</p></div>
+    <div class="kpb-exp-item"><div class="kpb-exp-meta"><span class="kpb-exp-company" data-editable="experience.1.company">Studio Vanguard</span><span class="kpb-exp-period" data-editable="experience.1.period">2019 — 2022</span></div><h3 data-editable="experience.1.role">Senior Frontend Developer</h3><p data-editable="experience.1.description">Engineered interactive editorial web applications with 99+ Lighthouse performance.</p></div></div>
+    </section>
+
+    <section id="education" data-section="education">
+      <div class="eyebrow">Academic</div><h2 class="sec-title">Education</h2><div class="cards-grid" data-list="education">
+    <div class="kpb-edu-item"><div class="kpb-edu-meta"><span data-editable="education.0.school">University of Technology</span><span data-editable="education.0.year">2015 — 2019</span></div><h3 data-editable="education.0.degree">B.S. Computer Science</h3><p data-editable="education.0.description">Focused on Human-Computer Interaction, distributed web systems, and software design.</p></div></div>
+    </section>
+
+    <section id="testimonials" data-section="testimonials">
+      <div class="eyebrow">Proof</div><h2 class="sec-title">Client Testimonials</h2><div class="cards-grid" data-list="testimonials">
+    <blockquote class="kpb-testimonial-card"><p class="kpb-quote" data-editable="testimonials.0.quote">&ldquo;Rare combination of editorial visual taste and razor-sharp engineering delivery.&rdquo;</p><footer class="kpb-quote-author"><strong data-editable="testimonials.0.author">Elena Vance</strong><span data-editable="testimonials.0.role">VP Product, Northstar</span></footer></blockquote>
+    <blockquote class="kpb-testimonial-card"><p class="kpb-quote" data-editable="testimonials.1.quote">&ldquo;Doubled our onboarding completion within three weeks of launching the redesign.&rdquo;</p><footer class="kpb-quote-author"><strong data-editable="testimonials.1.author">Marco Reyes</strong><span data-editable="testimonials.1.role">Founder, Veloce</span></footer></blockquote></div>
+    </section>
+
+    <section id="contact" data-section="contact">
+      
+        <div class="eyebrow">Connect</div>
+        <h2 class="sec-title" data-editable="contact.heading">Let&apos;s Build Together</h2>
+        <p style="color:var(--muted);margin-bottom:1.5rem;" data-editable="contact.subheading">Share your project timeline, goals, or role details.</p>
+        <div class="contact-grid">
+          <div class="kpb-service-card">
+            <p style="margin-bottom:0.75rem;"><strong>Email:</strong> <a href="mailto:alex@example.com" data-contact-link="email" data-editable="contact.email" style="color:var(--primary);">alex@example.com</a></p>
+            <p style="margin-bottom:0.75rem;"><strong>Phone:</strong> <a href="tel:+639175550142" data-contact-link="phone" data-editable="contact.phone" style="color:var(--text);">+63 917 555 0142</a></p>
+            <p><strong>Location:</strong> <span data-editable="contact.location">Manila, Philippines</span></p>
+            <div class="social-row">
+    <a href="https://linkedin.com" data-social-link="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+    <a href="https://github.com" data-social-link="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+    <a href="https://twitter.com" data-social-link="twitter" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+    <a href="https://dribbble.com" data-social-link="dribbble" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"><i class="fab fa-dribbble" aria-hidden="true"></i></a>
+    <a href="https://instagram.com" data-social-link="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+    <a href="https://example.com" data-social-link="website" target="_blank" rel="noopener noreferrer" aria-label="Website"><i class="fas fa-globe" aria-hidden="true"></i></a></div>
+          </div>
+          <div class="kpb-service-card">
+            <form class="arch-form" id="portfolioContactForm">
+              <input type="text" placeholder="Your Name" required>
+              <input type="email" placeholder="Your Email" required>
+              <textarea placeholder="Project brief..." required></textarea>
+              <button type="submit" class="kpb-btn-primary" data-editable="contact.ctaButtonText">Send Inquiry</button>
+              <p id="contactFeedback" style="display:none;font-size:0.88rem;"></p>
+            </form>
+          </div>
+        </div>
+      
+    </section>
+  </main></div>
+
+  <footer class="site-footer">
+    &copy; <span class="current-year">2026</span> <span data-editable="footer.copyrightName">Alex Rivera</span> · <span data-editable="footer.tagline">Concrete Monolith</span>
+  </footer>
+  
+
+  
+<div class="kpb-lightbox" id="kpbLightbox" role="dialog" aria-modal="true" aria-labelledby="kpbLightboxTitle">
+  <div class="kpb-lightbox-card">
+    <div class="kpb-lightbox-media">
+      <img id="kpbLightboxImg" src="" alt="Case study preview">
+      <button type="button" class="kpb-lightbox-close" id="kpbLightboxClose" aria-label="Close case study">&times;</button>
+    </div>
+    <div class="kpb-lightbox-body">
+      <div class="kpb-lightbox-meta" id="kpbLightboxMeta"></div>
+      <h3 class="kpb-lightbox-title" id="kpbLightboxTitle"></h3>
+      <p class="kpb-lightbox-desc" id="kpbLightboxDesc"></p>
+      <div class="kpb-lightbox-outcome" id="kpbLightboxOutcome"></div>
+      <div class="kpb-lightbox-tags" id="kpbLightboxTags"></div>
+      <div class="kpb-lightbox-links" id="kpbLightboxLinks"></div>
+    </div>
+  </div>
+</div>
+  <script>
+(function() {
+  'use strict';
+
+  var toggle = document.getElementById('menuToggle') || document.querySelector('.menu-toggle');
+  var menu = document.getElementById('navMenu') || document.querySelector('nav ul, .nav-links');
+  if (toggle && menu && !toggle.dataset.kpbBound) {
+    toggle.dataset.kpbBound = '1';
+    var overlay = document.querySelector('.nav-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'nav-overlay';
+      document.body.appendChild(overlay);
+    }
+    var setOpen = function(open) {
+      toggle.classList.toggle('active', open);
+      menu.classList.toggle('active', open);
+      overlay.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('active'));
+    });
+    overlay.addEventListener('click', function() { setOpen(false); });
+    menu.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() { setOpen(false); });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && menu.classList.contains('active')) setOpen(false);
+    });
+  }
+
+  var form = document.getElementById('portfolioContactForm');
+  var feedback = document.getElementById('contactFeedback');
+  if (form && feedback) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      feedback.textContent = 'Message prepared! Your inquiry is ready to send.';
+      feedback.style.color = '#dc2626';
+      feedback.style.display = 'block';
+      form.reset();
+    });
+  }
+
+  var lightbox = document.getElementById('kpbLightbox');
+  var closeBtn = document.getElementById('kpbLightboxClose');
+
+  function openLightboxFromCard(card) {
+    if (!lightbox || !card) return;
+    var titleEl = document.getElementById('kpbLightboxTitle');
+    var descEl = document.getElementById('kpbLightboxDesc');
+    var metaEl = document.getElementById('kpbLightboxMeta');
+    var outEl = document.getElementById('kpbLightboxOutcome');
+    var tagsEl = document.getElementById('kpbLightboxTags');
+    var linksEl = document.getElementById('kpbLightboxLinks');
+    var imgEl = document.getElementById('kpbLightboxImg');
+
+    var d = card.dataset;
+    if (imgEl) imgEl.src = d.caseImage || (card.querySelector('img') ? card.querySelector('img').src : '');
+    if (titleEl) titleEl.textContent = d.caseTitle || 'Project Case Study';
+    if (descEl) descEl.textContent = d.caseDesc || '';
+    if (metaEl) {
+      metaEl.innerHTML = [d.caseClient, d.caseYear, d.caseCategory]
+        .filter(Boolean)
+        .map(function(x) { return '<span>' + x + '</span>'; })
+        .join(' · ');
+    }
+    if (outEl) {
+      outEl.style.display = d.caseOutcome ? 'block' : 'none';
+      outEl.textContent = d.caseOutcome ? 'Outcome: ' + d.caseOutcome : '';
+    }
+    if (tagsEl) {
+      var tags = (d.caseTags || '').split(',').map(function(t) { return t.trim(); }).filter(Boolean);
+      tagsEl.innerHTML = tags.map(function(t) { return '<span>' + t + '</span>'; }).join('');
+    }
+    if (linksEl) {
+      var links = [];
+      if (d.caseLive && d.caseLive !== '#') {
+        links.push('<a class="primary" href="' + d.caseLive + '" target="_blank" rel="noopener noreferrer">Live Showcase</a>');
+      }
+      if (d.caseRepo && d.caseRepo !== '#') {
+        links.push('<a class="secondary" href="' + d.caseRepo + '" target="_blank" rel="noopener noreferrer">Source Repository</a>');
+      }
+      linksEl.innerHTML = links.join('');
+    }
+    lightbox.classList.add('open');
+  }
+
+  document.addEventListener('click', function(e) {
+    var openTrigger = e.target.closest('.kpb-open-case');
+    if (openTrigger) {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightboxFromCard(openTrigger.closest('.kpb-project-card'));
+      return;
+    }
+    if (document.body.dataset.kpbEditMode === 'true') return;
+    if (e.target.closest('a, button, .kpb-photo-edit-btn')) return;
+    var card = e.target.closest('.kpb-project-card');
+    if (card) {
+      openLightboxFromCard(card);
+    }
+  });
+
+  if (closeBtn && lightbox) {
+    closeBtn.addEventListener('click', function() { lightbox.classList.remove('open'); });
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  }
+
+  // Interactive 3D perspective card/stage mouse tilt (works in studio preview + exports)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    var activeTiltEl = null;
+    document.addEventListener('mousemove', function(e) {
+      var allowGlobalTilt = document.body.dataset.hoverEffect === 'tilt3d';
+      var selector = allowGlobalTilt
+        ? '[data-tilt-3d], .kpb-project-card, .kpb-tech-item, .kpb-service-card'
+        : '[data-tilt-3d]';
+      var target = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (activeTiltEl && activeTiltEl !== target) {
+        activeTiltEl.style.transform = '';
+      }
+      activeTiltEl = target;
+      if (!target) return;
+      var rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var maxDeg = Number(target.dataset.tiltStrength || document.body.dataset.tiltStrength || 10);
+      var px = (e.clientX - rect.left) / rect.width - 0.5;
+      var py = (e.clientY - rect.top) / rect.height - 0.5;
+      var rx = (-py * maxDeg * 2).toFixed(2);
+      var ry = (px * maxDeg * 2).toFixed(2);
+      target.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(8px)';
+    });
+    document.addEventListener('mouseleave', function() {
+      if (activeTiltEl) {
+        activeTiltEl.style.transform = '';
+        activeTiltEl = null;
+      }
+    });
+  }
+
+  // IntersectionObserver scroll-reveal (safe fallback prevents hidden sections)
+  if (!reduceMotion && 'IntersectionObserver' in window && window.parent === window) {
+    var revealTargets = document.querySelectorAll('[data-section], .kpb-project-card, .kpb-service-card, .kpb-skill-card, .kpb-exp-item, .kpb-edu-item, .kpb-review-card');
+    if (revealTargets.length) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      revealTargets.forEach(function(el) {
+        if (!el.hasAttribute('data-reveal') && el.getAttribute('data-section') !== 'hero') {
+          el.setAttribute('data-reveal', '');
+          io.observe(el);
+        }
+      });
+      setTimeout(function() {
+        document.querySelectorAll('[data-reveal]:not(.revealed)').forEach(function(el) {
+          el.classList.add('revealed');
+        });
+      }, 1100);
+    }
+  }
+})();
+</script>
+  <script id="portfolio-builder-api">
+(function() {
+  'use strict';
+
+  var DEFAULT_PORTRAIT = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20750%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23171923%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2322263a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2311131b%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%2250%25%22%20cy%3D%2232%25%22%20r%3D%2255%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22%20stop-opacity%3D%220.38%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2306b6d4%22%20stop-opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22fig%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e2e8f0%22%20stop-opacity%3D%220.92%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2394a3b8%22%20stop-opacity%3D%220.72%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22750%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22750%22%20fill%3D%22url(%23glow)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22255%22%20r%3D%2296%22%20fill%3D%22url(%23fig)%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M125%20695%20C125%20495%2C%20200%20415%2C%20300%20415%20C400%20415%2C%20475%20495%2C%20475%20695%20Z%22%20fill%3D%22url(%23fig)%22%2F%3E%0A%20%20%3Crect%20x%3D%2234%22%20y%3D%2234%22%20width%3D%22532%22%20height%3D%22682%22%20rx%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.14)%22%20stroke-width%3D%221.5%22%2F%3E%0A%20%20%3Ctext%20x%3D%2258%22%20y%3D%22684%22%20fill%3D%22rgba(255%2C255%2C255%2C0.58)%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20letter-spacing%3D%223%22%3ESTUDIO%20PORTRAIT%20%C2%B7%20CLICK%20TO%20UPLOAD%3C%2Ftext%3E%0A%3C%2Fsvg%3E";
+  var DEFAULT_ABOUT = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22abg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23111827%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22sun%22%20cx%3D%2272%25%22%20cy%3D%2228%25%22%20r%3D%2248%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f59e0b%22%20stop-opacity%3D%220.32%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url(%23abg)%22%2F%3E%0A%20%20%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url(%23sun)%22%2F%3E%0A%20%20%3Crect%20x%3D%2285%22%20y%3D%2290%22%20width%3D%22630%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22%230f172a%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.12)%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22135%22%20width%3D%22260%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.85%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22172%22%20width%3D%22420%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22198%22%20width%3D%22350%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.35%22%2F%3E%0A%20%20%3Crect%20x%3D%22125%22%20y%3D%22250%22%20width%3D%22260%22%20height%3D%22180%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%20stroke%3D%22rgba(139%2C92%2C246%2C0.4)%22%2F%3E%0A%20%20%3Crect%20x%3D%22415%22%20y%3D%22250%22%20width%3D%22260%22%20height%3D%22180%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%20stroke%3D%22rgba(6%2C182%2C212%2C0.4)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22255%22%20cy%3D%22340%22%20r%3D%2246%22%20fill%3D%22%238b5cf6%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M455%20385%20L515%20320%20L570%20365%20L635%20295%22%20fill%3D%22none%22%20stroke%3D%22%2310b981%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ctext%20x%3D%2285%22%20y%3D%22535%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22600%22%20letter-spacing%3D%222.5%22%3EWORKSPACE%20VISUAL%20%C2%B7%20REPLACE%20WITH%20YOUR%20PHOTO%3C%2Ftext%3E%0A%3C%2Fsvg%3E";
+  var DEFAULT_COVERS = ["data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230b1021%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23191d3a%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c1)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22780%22%20cy%3D%22110%22%20r%3D%22220%22%20fill%3D%22%236366f1%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22190%22%20cy%3D%22520%22%20r%3D%22190%22%20fill%3D%22%2306b6d4%22%20opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2276%22%20y%3D%2264%22%20width%3D%22808%22%20height%3D%22472%22%20rx%3D%2222%22%20fill%3D%22%2311162b%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.14)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2276%22%20y%3D%2264%22%20width%3D%22808%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23181f3a%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22114%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23ef4444%22%2F%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%23f59e0b%22%2F%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2287%22%20r%3D%227%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22142%22%20width%3D%22210%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23818cf8%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22170%22%20width%3D%22320%22%20height%3D%2222%22%20rx%3D%226%22%20fill%3D%22%23f8fafc%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22224%22%20width%3D%22220%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(129%2C140%2C248%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22364%22%20y%3D%22224%22%20width%3D%22220%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(34%2C211%2C238%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22612%22%20y%3D%22224%22%20width%3D%22232%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%231b2342%22%20stroke%3D%22rgba(16%2C185%2C129%2C0.35)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%22370%22%20width%3D%22728%22%20height%3D%22132%22%20rx%3D%2214%22%20fill%3D%22%230d1224%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.08)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20470%20C240%20430%2C%20310%20455%2C%20410%20410%20C510%20365%2C%20620%20435%2C%20810%20385%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fsvg%3E","data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231c1917%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23292218%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c2)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22720%22%20cy%3D%22180%22%20r%3D%22240%22%20fill%3D%22%23d4af37%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%2274%22%20width%3D%22780%22%20height%3D%22452%22%20rx%3D%2218%22%20fill%3D%22%23f7f3eb%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22130%22%20y%3D%22114%22%20width%3D%22320%22%20height%3D%22372%22%20rx%3D%2212%22%20fill%3D%22%23e7dfd0%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22290%22%20cy%3D%22285%22%20r%3D%2295%22%20fill%3D%22%23d4af37%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22132%22%20width%3D%22160%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23b45309%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22166%22%20width%3D%22320%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23181715%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22212%22%20width%3D%22280%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23181715%22%20opacity%3D%220.78%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22268%22%20width%3D%22300%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2378716c%22%20opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22294%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2378716c%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22376%22%20width%3D%22150%22%20height%3D%2244%22%20rx%3D%2222%22%20fill%3D%22%23181715%22%2F%3E%0A%20%20%3C%2Fsvg%3E","data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22c3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2305131f%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b2438%22%2F%3E%0A%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22url(%23c3)%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22260%22%20fill%3D%22%230ea5e9%22%20opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22690%22%20cy%3D%22240%22%20r%3D%22200%22%20fill%3D%22%2310b981%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22195%22%20y%3D%2274%22%20width%3D%22240%22%20height%3D%22452%22%20rx%3D%2234%22%20fill%3D%22%230f172a%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.22)%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22116%22%20width%3D%22200%22%20height%3D%22110%22%20rx%3D%2218%22%20fill%3D%22%230ea5e9%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22246%22%20width%3D%22200%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22215%22%20y%3D%22328%22%20width%3D%22200%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22110%22%20width%3D%22270%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%2310b981%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22150%22%20width%3D%22330%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23f8fafc%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22210%22%20width%3D%22290%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22238%22%20width%3D%22250%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%2394a3b8%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22520%22%20y%3D%22300%22%20width%3D%22310%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%23111c2e%22%20stroke%3D%22rgba(16%2C185%2C129%2C0.4)%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22550%22%20y%3D%22335%22%20width%3D%2290%22%20height%3D%2290%22%20rx%3D%2216%22%20fill%3D%22%2310b981%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22665%22%20y%3D%22345%22%20width%3D%22130%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22665%22%20y%3D%22378%22%20width%3D%2295%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%2338bdf8%22%2F%3E%0A%20%20%3C%2Fsvg%3E","data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20600%22%3E%0A%20%20%20%20%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23120d1d%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22140%22%20r%3D%22220%22%20fill%3D%22%23ec4899%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22760%22%20cy%3D%22460%22%20r%3D%22240%22%20fill%3D%22%238b5cf6%22%20opacity%3D%220.24%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2296%22%20y%3D%2288%22%20width%3D%22360%22%20height%3D%22200%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(236%2C72%2C153%2C0.45)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22488%22%20y%3D%2288%22%20width%3D%22376%22%20height%3D%22200%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(139%2C92%2C246%2C0.45)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2296%22%20y%3D%22316%22%20width%3D%22500%22%20height%3D%22196%22%20rx%3D%2220%22%20fill%3D%22%231d1530%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.16)%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22628%22%20y%3D%22316%22%20width%3D%22236%22%20height%3D%22196%22%20rx%3D%2220%22%20fill%3D%22%23a855f7%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22132%22%20y%3D%22128%22%20width%3D%22140%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23f472b6%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22132%22%20y%3D%22164%22%20width%3D%22250%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22524%22%20y%3D%22136%22%20width%3D%22120%22%20height%3D%22104%22%20rx%3D%2216%22%20fill%3D%22%2306b6d4%22%20opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22668%22%20y%3D%22146%22%20width%3D%22150%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%22668%22%20y%3D%22180%22%20width%3D%22110%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23a78bfa%22%2F%3E%0A%20%20%3C%2Fsvg%3E"];
+  var editMode = window.parent !== window;
+  var selectedSectionId = null;
+  var selectedPhotoSlot = null;
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hexToRgba(color, opacityPercent) {
+    var alpha = Math.max(0, Math.min(1, Number(opacityPercent == null ? 92 : opacityPercent) / 100));
+    var raw = String(color || '').trim();
+    if (!raw || raw === 'transparent') return 'rgba(15, 23, 42, ' + alpha + ')';
+    if (raw.indexOf('rgb') === 0) return raw;
+    var hex = raw.replace('#', '');
+    if (hex.length === 3) {
+      hex = hex.split('').map(function(c) { return c + c; }).join('');
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(hex)) return 'rgba(15, 23, 42, ' + alpha + ')';
+    var r = parseInt(hex.slice(0, 2), 16);
+    var g = parseInt(hex.slice(2, 4), 16);
+    var b = parseInt(hex.slice(4, 6), 16);
+    return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+  }
+
+  function ensureStyleTag(id) {
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('style');
+      el.id = id;
+      document.head.appendChild(el);
+    }
+    return el;
+  }
+
+  function loadGoogleFont(fontFamily) {
+    if (!fontFamily) return;
+    var primaryFont = String(fontFamily).split(',')[0].replace(/['"]/g, '').trim();
+    var sys = ['Arial', 'Helvetica', 'Georgia', 'Courier New', 'Times New Roman', 'system-ui', 'sans-serif', 'serif', 'monospace'];
+    if (!primaryFont || sys.indexOf(primaryFont) !== -1) return;
+    var linkId = 'builder-font-' + primaryFont.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    if (document.getElementById(linkId)) return;
+    var link = document.createElement('link');
+    link.id = linkId;
+    link.rel = 'stylesheet';
+    var encoded = encodeURIComponent(primaryFont).replace(/%20/g, '+');
+    link.href = 'https://fonts.googleapis.com/css2?family=' + encoded + ':wght@300;400;500;600;700;800&display=swap';
+    document.head.appendChild(link);
+  }
+
+  function getByPath(obj, pathStr) {
+    var parts = String(pathStr || '').split('.');
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+
+  function setEditableText(el, value) {
+    if (document.activeElement === el) return;
+    var str = value == null ? '' : String(value);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.value = str;
+    } else {
+      el.textContent = str;
+    }
+  }
+
+  function syncSimpleEditableFields(state) {
+    document.querySelectorAll('[data-editable]').forEach(function(el) {
+      var pathStr = el.getAttribute('data-editable');
+      if (!pathStr) return;
+      var val = getByPath(state, pathStr);
+      if (val !== undefined) {
+        setEditableText(el, val);
+      }
+    });
+
+    // Update email / phone / CTA hrefs
+    var emailVal = state.contact && state.contact.email;
+    if (emailVal) {
+      document.querySelectorAll('a[data-contact-link="email"]').forEach(function(a) {
+        a.href = 'mailto:' + emailVal;
+      });
+    }
+    var phoneVal = state.contact && state.contact.phone;
+    if (phoneVal) {
+      document.querySelectorAll('a[data-contact-link="phone"]').forEach(function(a) {
+        a.href = 'tel:' + phoneVal;
+      });
+    }
+
+    var hero = state.hero || {};
+    document.querySelectorAll('[data-cta="primary"]').forEach(function(a) {
+      if (hero.primaryCtaHref) a.href = hero.primaryCtaHref;
+    });
+    document.querySelectorAll('[data-cta="secondary"]').forEach(function(a) {
+      if (hero.secondaryCtaHref) a.href = hero.secondaryCtaHref;
+    });
+    document.querySelectorAll('[data-cta="resume"]').forEach(function(a) {
+      if (hero.resumeUrl) {
+        a.href = hero.resumeUrl;
+        a.classList.remove('builder-hidden');
+      } else {
+        a.classList.add('builder-hidden');
+      }
+    });
+
+    // Availability pill
+    var brand = state.brand || {};
+    document.querySelectorAll('[data-availability-badge]').forEach(function(b) {
+      b.classList.toggle('builder-hidden', brand.availabilityEnabled === false);
+    });
+
+    // Marquee track if present
+    if (hero.marqueeItems) {
+      var items = String(hero.marqueeItems).split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+      document.querySelectorAll('[data-marquee-track]').forEach(function(track) {
+        if (items.length) {
+          var unit = items.map(function(x) { return '<span>' + esc(x) + '</span>'; }).join(' <em>/</em> ');
+          track.innerHTML = unit + ' <em>/</em> ' + unit;
+        }
+      });
+    }
+
+    // Social links
+    var socials = state.socialLinks || {};
+    document.querySelectorAll('[data-social-link]').forEach(function(a) {
+      var key = a.getAttribute('data-social-link');
+      var url = socials[key];
+      if (url && String(url).trim()) {
+        a.href = url;
+        a.classList.remove('builder-hidden');
+      } else {
+        a.classList.add('builder-hidden');
+      }
+    });
+
+    // Update page title
+    var fullName = state.brand && state.brand.brandMark ? state.brand.brandMark : (state.hero && state.hero.headline);
+    var role = state.hero && state.hero.eyebrow;
+    if (fullName) {
+      document.title = role ? (fullName + ' — ' + role) : fullName;
+    }
+  }
+
+  function applyPhotoConfig(photo) {
+    if (!photo) return;
+    var root = document.documentElement;
+    root.style.setProperty('--photo-pos-x', (photo.posX == null ? 50 : photo.posX) + '%');
+    root.style.setProperty('--photo-pos-y', (photo.posY == null ? 20 : photo.posY) + '%');
+    root.style.setProperty('--photo-zoom', String(photo.zoom == null ? 1 : photo.zoom));
+
+    var filterMap = {
+      none: 'none',
+      bw: 'grayscale(100%) contrast(1.1)',
+      moody: 'contrast(1.14) saturate(0.84) brightness(0.95)',
+      warm: 'sepia(18%) saturate(1.15) contrast(1.04)',
+      soft: 'brightness(1.04) contrast(0.95) saturate(1.04)'
+    };
+    root.style.setProperty('--photo-filter', filterMap[photo.filter || 'none'] || 'none');
+
+    document.body.classList.remove(
+      'photo-shape-portrait',
+      'photo-shape-editorial',
+      'photo-shape-square',
+      'photo-shape-circle',
+      'photo-shape-arch'
+    );
+    if (photo.shape && photo.shape !== 'auto') {
+      document.body.classList.add('photo-shape-' + photo.shape);
+    }
+
+    var profileSrc = photo.profilePic && !photo.profilePic.includes('{{') ? photo.profilePic : DEFAULT_PORTRAIT;
+    document.querySelectorAll('[data-photo-slot="profilePic"] img, img.kpb-portrait-img[data-slot="profilePic"]').forEach(function(img) {
+      if (img.src !== profileSrc) img.src = profileSrc;
+    });
+
+    var aboutSrc = photo.aboutPic && !photo.aboutPic.includes('{{') ? photo.aboutPic : (photo.profilePic || DEFAULT_ABOUT);
+    document.querySelectorAll('[data-photo-slot="aboutPic"] img').forEach(function(img) {
+      if (img.src !== aboutSrc) img.src = aboutSrc;
+    });
+  }
+
+  function renderDynamicLists(state) {
+    var activePath = (document.activeElement && document.activeElement.getAttribute)
+      ? (document.activeElement.getAttribute('data-editable') || '')
+      : '';
+
+    // 1. About Stats
+    if (Array.isArray(state.about && state.about.stats) && activePath.indexOf('about.stats.') !== 0) {
+      document.querySelectorAll('[data-list="stats"]').forEach(function(box) {
+        box.innerHTML = state.about.stats.map(function(st, idx) {
+          return '<div class="kpb-stat-item">' +
+            '<div class="kpb-stat-val" data-editable="about.stats.' + idx + '.value">' + esc(st.value) + '</div>' +
+            '<div class="kpb-stat-lbl" data-editable="about.stats.' + idx + '.label">' + esc(st.label) + '</div>' +
+          '</div>';
+        }).join('');
+      });
+    }
+
+    // 2. Services
+    if (Array.isArray(state.services) && activePath.indexOf('services.') !== 0) {
+      document.querySelectorAll('[data-list="services"]').forEach(function(box) {
+        box.innerHTML = state.services.map(function(srv, idx) {
+          return '<div class="kpb-service-card">' +
+            '<div class="kpb-service-head">' +
+              '<span class="kpb-service-num">0' + (idx + 1) + '</span>' +
+              '<span class="kpb-service-price" data-editable="services.' + idx + '.priceTag">' + esc(srv.priceTag || '') + '</span>' +
+            '</div>' +
+            '<h3 data-editable="services.' + idx + '.title">' + esc(srv.title) + '</h3>' +
+            '<p data-editable="services.' + idx + '.description">' + esc(srv.description) + '</p>' +
+          '</div>';
+        }).join('');
+      });
+    }
+
+    // 3. Skills
+    if (Array.isArray(state.skills) && activePath.indexOf('skills.') !== 0) {
+      document.querySelectorAll('[data-list="skills"]').forEach(function(box) {
+        box.innerHTML = state.skills.map(function(sk, idx) {
+          var lvl = Math.max(0, Math.min(100, Number(sk.level == null ? 85 : sk.level)));
+          return '<div class="kpb-skill-item">' +
+            '<div class="kpb-skill-top">' +
+              '<span class="kpb-skill-name" data-editable="skills.' + idx + '.name">' + esc(sk.name) + '</span>' +
+              '<span class="kpb-skill-pct">' + lvl + '%</span>' +
+            '</div>' +
+            '<div class="kpb-skill-meta" data-editable="skills.' + idx + '.category">' + esc(sk.category || 'Core') + '</div>' +
+            '<div class="kpb-skill-bar"><div class="kpb-skill-fill" style="width:' + lvl + '%"></div></div>' +
+          '</div>';
+        }).join('');
+      });
+    }
+
+    // 4. Projects (Photo-First Case Studies + Lightbox Attributes)
+    if (Array.isArray(state.projects) && activePath.indexOf('projects.') !== 0) {
+      document.querySelectorAll('[data-list="projects"]').forEach(function(box) {
+        box.innerHTML = state.projects.map(function(proj, idx) {
+          var cover = proj.image && !proj.image.includes('{{') ? proj.image : DEFAULT_COVERS[idx % DEFAULT_COVERS.length];
+          var tags = Array.isArray(proj.technologies) ? proj.technologies : [];
+          return '<article class="kpb-project-card" ' +
+            'data-case-title="' + esc(proj.title) + '" ' +
+            'data-case-client="' + esc(proj.client || '') + '" ' +
+            'data-case-year="' + esc(proj.year || '') + '" ' +
+            'data-case-category="' + esc(proj.category || '') + '" ' +
+            'data-case-desc="' + esc(proj.description || '') + '" ' +
+            'data-case-outcome="' + esc(proj.outcome || '') + '" ' +
+            'data-case-tags="' + esc(tags.join(',')) + '" ' +
+            'data-case-image="' + esc(cover) + '" ' +
+            'data-case-live="' + esc(proj.liveUrl || '') + '" ' +
+            'data-case-repo="' + esc(proj.repoUrl || '') + '">' +
+            '<div class="kpb-project-media" data-photo-slot="projects.' + idx + '.image">' +
+              '<img class="kpb-project-cover" src="' + esc(cover) + '" alt="' + esc(proj.title) + '">' +
+            '</div>' +
+            '<div class="kpb-project-body">' +
+              '<div class="kpb-project-meta">' +
+                '<span data-editable="projects.' + idx + '.client">' + esc(proj.client || 'Featured') + '</span>' +
+                '<span data-editable="projects.' + idx + '.year">' + esc(proj.year || '2026') + '</span>' +
+              '</div>' +
+              '<h3 class="kpb-project-title" data-editable="projects.' + idx + '.title">' + esc(proj.title) + '</h3>' +
+              '<p class="kpb-project-desc" data-editable="projects.' + idx + '.description">' + esc(proj.description) + '</p>' +
+              (tags.length ? '<div class="kpb-project-tags">' + tags.map(function(t) { return '<span class="kpb-tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+              '<div class="kpb-project-actions">' +
+                '<button type="button" class="kpb-open-case">Case Study &rarr;</button>' +
+                (proj.liveUrl && proj.liveUrl !== '#' ? '<a href="' + esc(proj.liveUrl) + '" target="_blank" rel="noopener noreferrer">Live</a>' : '') +
+                (proj.repoUrl && proj.repoUrl !== '#' ? '<a href="' + esc(proj.repoUrl) + '" target="_blank" rel="noopener noreferrer">Code</a>' : '') +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      });
+    }
+
+    // 5. Experience
+    if (Array.isArray(state.experience) && activePath.indexOf('experience.') !== 0) {
+      document.querySelectorAll('[data-list="experience"]').forEach(function(box) {
+        box.innerHTML = state.experience.map(function(exp, idx) {
+          return '<div class="kpb-exp-item">' +
+            '<div class="kpb-exp-meta">' +
+              '<span class="kpb-exp-company" data-editable="experience.' + idx + '.company">' + esc(exp.company) + '</span>' +
+              '<span class="kpb-exp-period" data-editable="experience.' + idx + '.period">' + esc(exp.period) + '</span>' +
+            '</div>' +
+            '<h3 data-editable="experience.' + idx + '.role">' + esc(exp.role) + '</h3>' +
+            '<p data-editable="experience.' + idx + '.description">' + esc(exp.description) + '</p>' +
+          '</div>';
+        }).join('');
+      });
+    }
+
+    // 6. Education
+    if (Array.isArray(state.education) && activePath.indexOf('education.') !== 0) {
+      document.querySelectorAll('[data-list="education"]').forEach(function(box) {
+        box.innerHTML = state.education.map(function(edu, idx) {
+          return '<div class="kpb-edu-item">' +
+            '<div class="kpb-edu-meta">' +
+              '<span data-editable="education.' + idx + '.school">' + esc(edu.school) + '</span>' +
+              '<span data-editable="education.' + idx + '.year">' + esc(edu.year) + '</span>' +
+            '</div>' +
+            '<h3 data-editable="education.' + idx + '.degree">' + esc(edu.degree) + '</h3>' +
+            '<p data-editable="education.' + idx + '.description">' + esc(edu.description) + '</p>' +
+          '</div>';
+        }).join('');
+      });
+    }
+
+    // 7. Testimonials
+    if (Array.isArray(state.testimonials) && activePath.indexOf('testimonials.') !== 0) {
+      document.querySelectorAll('[data-list="testimonials"]').forEach(function(box) {
+        box.innerHTML = state.testimonials.map(function(tm, idx) {
+          return '<blockquote class="kpb-testimonial-card">' +
+            '<p class="kpb-quote" data-editable="testimonials.' + idx + '.quote">&ldquo;' + esc(tm.quote) + '&rdquo;</p>' +
+            '<footer class="kpb-quote-author">' +
+              '<strong data-editable="testimonials.' + idx + '.author">' + esc(tm.author) + '</strong>' +
+              '<span data-editable="testimonials.' + idx + '.role">' + esc(tm.role) + '</span>' +
+            '</footer>' +
+          '</blockquote>';
+        }).join('');
+      });
+    }
+
+    // 8. Tech Stack Designer + Compact Hero Strip
+    renderTechStack(state, activePath);
+  }
+
+  function renderTechStack(state, activePath) {
+    var ts = state.techStack || {};
+    var items = Array.isArray(ts.items) ? ts.items : [];
+    var styleMode = ts.displayStyle || 'cards3d';
+    var colorMode = ts.colorMode || 'brand';
+
+    document.querySelectorAll('[data-hero-tech-strip]').forEach(function(strip) {
+      if (ts.showInHero === false || !items.length) {
+        strip.classList.add('builder-hidden');
+        strip.innerHTML = '';
+        return;
+      }
+      strip.classList.remove('builder-hidden', 'kpb-tech-color-brand', 'kpb-tech-color-accent', 'kpb-tech-color-mono');
+      strip.classList.add('kpb-tech-color-' + colorMode);
+      strip.innerHTML = items.slice(0, 8).map(function(it) {
+        var c = esc(it.color || '#6366f1');
+        var ic = esc(it.iconClass || 'fas fa-code');
+        return '<span class="kpb-hero-tech-pill" style="--tech-color:' + c + ';">' +
+          '<i class="' + ic + '" aria-hidden="true"></i> ' + esc(it.name) +
+        '</span>';
+      }).join('');
+    });
+
+    if (activePath && activePath.indexOf('techStack.') === 0) return;
+
+    document.querySelectorAll('[data-list="techstack"]').forEach(function(box) {
+      box.className = 'kpb-tech-grid kpb-tech-style-' + styleMode + ' kpb-tech-color-' + colorMode;
+      var cardHtml = function(it, idx) {
+        var c = esc(it.color || '#6366f1');
+        var ic = esc(it.iconClass || 'fas fa-code');
+        return '<div class="kpb-tech-item" style="--tech-color:' + c + ';">' +
+          '<div class="kpb-tech-icon"><i class="' + ic + '" aria-hidden="true"></i></div>' +
+          '<div class="kpb-tech-meta">' +
+            '<span class="kpb-tech-name" data-editable="techStack.items.' + idx + '.name">' + esc(it.name) + '</span>' +
+            '<span class="kpb-tech-lvl" data-editable="techStack.items.' + idx + '.level">' + esc(it.level || it.category || 'Stack') + '</span>' +
+          '</div>' +
+        '</div>';
+      };
+
+      if (styleMode === 'marquee' && items.length) {
+        var row = items.map(cardHtml).join('');
+        box.className = 'kpb-tech-style-marquee-wrap kpb-tech-color-' + colorMode;
+        box.innerHTML = '<div class="kpb-tech-style-marquee">' + row + row + '</div>';
+      } else {
+        box.innerHTML = items.map(cardHtml).join('');
+      }
+    });
+  }
+
+  function applyBuilderEngine(builder, state) {
+    var existing = document.getElementById('builder-engine-overrides');
+    if (!builder || typeof builder !== 'object') {
+      if (existing) existing.remove();
+      return;
+    }
+
+    var hover = builder.hoverEffect || 'lift';
+    document.body.dataset.hoverEffect = hover;
+    document.body.dataset.tiltStrength = String(builder.tilt3dStrength == null ? 10 : builder.tilt3dStrength);
+    document.body.classList.remove('kpb-hover-lift', 'kpb-hover-tilt3d', 'kpb-hover-glow', 'kpb-hover-scale', 'kpb-hover-none');
+    document.body.classList.add('kpb-hover-' + hover);
+
+    var isActive = Boolean(
+      builder.enabledOverrides ||
+      (builder.heroLayout && builder.heroLayout !== 'default') ||
+      (builder.bgPattern && builder.bgPattern !== 'default') ||
+      (builder.bgImage && String(builder.bgImage).trim()) ||
+      (builder.headingFont && String(builder.headingFont).trim()) ||
+      (builder.bodyFont && String(builder.bodyFont).trim()) ||
+      (builder.fontScale != null && Number(builder.fontScale) !== 100) ||
+      (builder.containerWidth != null && Number(builder.containerWidth) !== 1180) ||
+      (builder.sectionSpacing != null && Number(builder.sectionSpacing) !== 76) ||
+      (builder.cardStyle && builder.cardStyle !== 'default') ||
+      (builder.projectColumns && builder.projectColumns !== 'auto') ||
+      (builder.buttonShape && builder.buttonShape !== 'default') ||
+      (builder.customCss && String(builder.customCss).trim())
+    );
+
+    if (!isActive) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    var el = existing || ensureStyleTag('builder-engine-overrides');
+    var rules = [];
+
+    if (builder.headingFont) {
+      loadGoogleFont(builder.headingFont);
+      rules.push('h1, h2, h3, h4, .hero h1, .sec-title, .kpb-stat-val { font-family: ' + builder.headingFont + ' !important; }');
+    }
+    if (builder.bodyFont) {
+      loadGoogleFont(builder.bodyFont);
+      rules.push('body, p, li, input, textarea, select, button { font-family: ' + builder.bodyFont + ' !important; }');
+    }
+    if (builder.fontScale && Number(builder.fontScale) !== 100) {
+      rules.push('html { font-size: ' + Number(builder.fontScale) + '% !important; }');
+    }
+    if (builder.containerWidth && Number(builder.containerWidth) !== 1180) {
+      var cw = Number(builder.containerWidth) + 'px';
+      rules.push('.container, .inner, .wrap, .content-wrap, .layout-shell, [data-custom-section] .kpb-custom-inner { max-width: ' + cw + ' !important; }');
+    }
+    if (builder.sectionSpacing != null && Number(builder.sectionSpacing) !== 76) {
+      var sp = Number(builder.sectionSpacing) + 'px';
+      rules.push('section[data-section], [data-custom-section] { padding-top: ' + sp + ' !important; padding-bottom: ' + sp + ' !important; }');
+    }
+    if (builder.projectColumns && builder.projectColumns !== 'auto') {
+      var cols = Math.max(1, Math.min(3, Number(builder.projectColumns) || 2));
+      rules.push('[data-list="projects"] { display: grid !important; grid-template-columns: repeat(' + cols + ', minmax(0, 1fr)) !important; }');
+    }
+
+    // Background image + pattern overlay
+    var bgAlpha = Math.max(0, Math.min(0.95, Number(builder.bgOverlayOpacity == null ? 72 : builder.bgOverlayOpacity) / 100)).toFixed(2);
+    if (builder.bgImage) {
+      var safeBgUrl = String(builder.bgImage).replace(/["'()]/g, '');
+      rules.push('body { background-image: linear-gradient(rgba(10,12,18,' + bgAlpha + '), rgba(10,12,18,' + bgAlpha + ')), url("' + safeBgUrl + '") !important; background-size: cover !important; background-attachment: fixed !important; background-position: center !important; }');
+    } else if (builder.bgPattern && builder.bgPattern !== 'default') {
+      var patMap = {
+        none: 'background-image: none !important;',
+        grid: 'background-image: linear-gradient(rgba(148,163,184,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.09) 1px, transparent 1px) !important; background-size: 38px 38px !important;',
+        dots: 'background-image: radial-gradient(rgba(148,163,184,0.22) 1.25px, transparent 1.25px) !important; background-size: 22px 22px !important;',
+        mesh: 'background-image: radial-gradient(circle at 15% 15%, rgba(139,92,246,0.22), transparent 42%), radial-gradient(circle at 85% 25%, rgba(6,182,212,0.2), transparent 40%), radial-gradient(circle at 50% 88%, rgba(236,72,153,0.14), transparent 42%) !important;',
+        perspective3d: 'background-image: linear-gradient(to bottom, transparent 45%, rgba(56,189,248,0.08) 100%), linear-gradient(rgba(56,189,248,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.12) 1px, transparent 1px) !important; background-size: 100% 100%, 48px 48px, 48px 48px !important;',
+        grain: 'background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0) !important; background-size: 4px 4px !important;',
+        diagonal: 'background-image: repeating-linear-gradient(-45deg, rgba(148,163,184,0.07) 0, rgba(148,163,184,0.07) 1px, transparent 1px, transparent 14px) !important;'
+      };
+      if (patMap[builder.bgPattern]) {
+        rules.push('body { ' + patMap[builder.bgPattern] + ' }');
+      }
+    }
+
+    // Hero Layout overrides
+    if (builder.heroLayout && builder.heroLayout !== 'default') {
+      if (builder.heroLayout === 'centered') {
+        rules.push('[data-section="hero"] .hero-grid, [data-section="hero"] .hero-inner { grid-template-columns: 1fr !important; text-align: center !important; justify-items: center !important; } [data-section="hero"] .cta-row, [data-section="hero"] .kpb-tech-strip { justify-content: center !important; }');
+      } else if (builder.heroLayout === 'split-left') {
+        rules.push('[data-section="hero"] .hero-grid { grid-template-columns: 0.9fr 1.1fr !important; } [data-section="hero"] [data-photo-slot="profilePic"], [data-section="hero"] .hero-visual { order: -1 !important; }');
+      } else if (builder.heroLayout === 'split-right') {
+        rules.push('[data-section="hero"] .hero-grid { grid-template-columns: 1.15fr 0.85fr !important; } [data-section="hero"] [data-photo-slot="profilePic"], [data-section="hero"] .hero-visual { order: 2 !important; }');
+      } else if (builder.heroLayout === '3d-stage') {
+        rules.push('[data-section="hero"] { perspective: 1200px !important; } [data-section="hero"] .kpb-portrait-wrap { transform: rotateY(-10deg) rotateX(4deg) !important; box-shadow: 18px 24px 55px rgba(0,0,0,0.45) !important; transition: transform 0.35s ease !important; } [data-section="hero"] .kpb-portrait-wrap:hover { transform: rotateY(0deg) rotateX(0deg) !important; }');
+      } else if (builder.heroLayout === 'bento') {
+        rules.push('[data-section="hero"] .hero-grid { padding: 28px !important; border-radius: 22px !important; border: 1px solid rgba(148,163,184,0.22) !important; background: rgba(148,163,184,0.05) !important; }');
+      } else if (builder.heroLayout === 'editorial-band') {
+        rules.push('[data-section="hero"] h1 { font-size: clamp(2.8rem, 6vw, 5rem) !important; line-height: 0.96 !important; letter-spacing: -0.04em !important; }');
+      }
+    }
+
+    // Card Style overrides
+    var cardSelector = '.kpb-project-card, .kpb-service-card, .kpb-skill-item, .kpb-exp-item, .kpb-edu-item, .kpb-testimonial-card, .kpb-tech-item';
+    if (builder.cardStyle === 'flat') {
+      rules.push(cardSelector + ' { box-shadow: none !important; border: 1px solid rgba(148,163,184,0.16) !important; }');
+    } else if (builder.cardStyle === 'elevated') {
+      rules.push(cardSelector + ' { box-shadow: 0 18px 42px rgba(0,0,0,0.28) !important; }');
+    } else if (builder.cardStyle === 'glass') {
+      rules.push(cardSelector + ' { background: rgba(255,255,255,0.06) !important; backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important; border: 1px solid rgba(255,255,255,0.16) !important; }');
+    } else if (builder.cardStyle === 'brutalist') {
+      rules.push(cardSelector + ' { border-radius: 0 !important; border: 2px solid currentColor !important; box-shadow: 6px 6px 0 currentColor !important; }');
+    } else if (builder.cardStyle === '3d-tilt') {
+      rules.push(cardSelector + ' { box-shadow: 0 22px 46px rgba(0,0,0,0.34) !important; transform-style: preserve-3d !important; }');
+    } else if (builder.cardStyle === 'outline') {
+      rules.push(cardSelector + ' { background: transparent !important; border: 1.5px dashed rgba(148,163,184,0.45) !important; box-shadow: none !important; }');
+    }
+
+    // Button Shape overrides
+    var btnSelector = '.kpb-btn-primary, .kpb-btn-secondary, button[type="submit"], .kpb-open-case';
+    if (builder.buttonShape === 'sharp') {
+      rules.push(btnSelector + ' { border-radius: 0 !important; }');
+    } else if (builder.buttonShape === 'rounded') {
+      rules.push(btnSelector + ' { border-radius: 10px !important; }');
+    } else if (builder.buttonShape === 'pill') {
+      rules.push(btnSelector + ' { border-radius: 999px !important; }');
+    } else if (builder.buttonShape === 'brutalist') {
+      rules.push(btnSelector + ' { border-radius: 0 !important; border: 2px solid currentColor !important; box-shadow: 4px 4px 0 currentColor !important; }');
+    }
+
+    if (builder.customCss) {
+      rules.push(String(builder.customCss).replace(new RegExp('<' + '/style', 'gi'), ''));
+    }
+
+    el.textContent = rules.join('\n');
+  }
+
+  function applySectionStyles(sectionStyles) {
+    var existing = document.getElementById('builder-section-styles');
+    if (!sectionStyles || typeof sectionStyles !== 'object') {
+      if (existing) existing.remove();
+      return;
+    }
+
+    var safeRx = new RegExp('[^a-zA-Z0-9_-]', 'g');
+    var rules = [];
+
+    Object.keys(sectionStyles).forEach(function(rawId) {
+      var st = sectionStyles[rawId];
+      if (!st || typeof st !== 'object') return;
+      var safeId = String(rawId || '').replace(safeRx, '');
+      if (!safeId) return;
+
+      var sel =
+        safeId === 'nav'
+          ? 'nav[data-element="nav"]'
+          : safeId === 'footer'
+            ? 'footer.site-footer'
+            : '[data-section="' + safeId + '"]';
+
+      if (st.bgColor) {
+        rules.push(sel + ' { background: ' + st.bgColor + ' !important; }');
+      }
+      if (st.textColor) {
+        rules.push(
+          sel + ', ' + sel + ' h1, ' + sel + ' h2, ' + sel + ' h3, ' + sel + ' h4, ' + sel + ' p, ' + sel + ' span, ' + sel + ' a { color: ' + st.textColor + '; }'
+        );
+      }
+      if (st.accentColor) {
+        rules.push(
+          sel + ' { --primary: ' + st.accentColor + '; }\n' +
+          sel + ' .eyebrow, ' + sel + ' .kpb-stat-val, ' + sel + ' .kpb-open-case { color: ' + st.accentColor + ' !important; }\n' +
+          sel + ' .kpb-btn-primary, ' + sel + ' button[type="submit"] { background: ' + st.accentColor + ' !important; }'
+        );
+      }
+      if (st.paddingY !== undefined && st.paddingY !== '' && st.paddingY !== null) {
+        var py = Number(st.paddingY);
+        rules.push(sel + ' { padding-top: ' + py + 'px !important; padding-bottom: ' + py + 'px !important; }');
+      }
+      if (st.align && st.align !== 'default') {
+        rules.push(sel + ' { text-align: ' + st.align + ' !important; }');
+      }
+      if (st.columns && st.columns !== 'auto') {
+        var cols = Math.max(1, Math.min(3, Number(st.columns) || 2));
+        rules.push(sel + ' [data-list] { display: grid !important; grid-template-columns: repeat(' + cols + ', minmax(0, 1fr)) !important; }');
+      }
+      if (st.borderRadius !== undefined && st.borderRadius !== '' && st.borderRadius !== null) {
+        var rad = Number(st.borderRadius) + 'px';
+        var cRadSel = sel + ' .kpb-project-card, ' + sel + ' .kpb-service-card, ' + sel + ' .kpb-skill-item, ' + sel + ' .kpb-exp-item, ' + sel + ' .kpb-edu-item, ' + sel + ' .kpb-testimonial-card, ' + sel + ' .kpb-tech-item';
+        rules.push(sel + ' { --border-radius: ' + rad + '; } ' + cRadSel + ' { border-radius: ' + rad + ' !important; }');
+      }
+      if (st.cardStyle && st.cardStyle !== 'default') {
+        var cSel = sel + ' .kpb-project-card, ' + sel + ' .kpb-service-card, ' + sel + ' .kpb-skill-item, ' + sel + ' .kpb-exp-item, ' + sel + ' .kpb-edu-item, ' + sel + ' .kpb-testimonial-card, ' + sel + ' .kpb-tech-item';
+        if (st.cardStyle === 'flat') {
+          rules.push(cSel + ' { box-shadow: none !important; border: 1px solid rgba(148,163,184,0.18) !important; }');
+        } else if (st.cardStyle === 'elevated') {
+          rules.push(cSel + ' { box-shadow: 0 18px 42px rgba(0,0,0,0.32) !important; }');
+        } else if (st.cardStyle === 'glass') {
+          rules.push(cSel + ' { background: rgba(255,255,255,0.07) !important; backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important; border: 1px solid rgba(255,255,255,0.18) !important; }');
+        } else if (st.cardStyle === 'brutalist') {
+          rules.push(cSel + ' { border-radius: 0 !important; border: 2px solid currentColor !important; box-shadow: 6px 6px 0 currentColor !important; }');
+        } else if (st.cardStyle === 'outline') {
+          rules.push(cSel + ' { background: transparent !important; border: 1.5px dashed rgba(148,163,184,0.45) !important; box-shadow: none !important; }');
+        }
+      }
+    });
+
+    if (!rules.length) {
+      if (existing) existing.remove();
+      return;
+    }
+    var el = existing || ensureStyleTag('builder-section-styles');
+    el.textContent = rules.join('\n');
+  }
+
+  function applyTheme(theme) {
+    if (!theme) return;
+    var root = document.documentElement;
+    if (theme.borderRadius !== undefined) {
+      root.style.setProperty('--border-radius', theme.borderRadius + 'px');
+    }
+    if (theme.fontFamily) {
+      loadGoogleFont(theme.fontFamily);
+      document.body.style.fontFamily = theme.fontFamily;
+    }
+
+    var customEl = document.getElementById('builder-custom-colors');
+    if (theme.useCustomColors) {
+      var el = customEl || ensureStyleTag('builder-custom-colors');
+      var bg = theme.bgColor || '#0f172a';
+      var text = theme.textColor || '#f8fafc';
+      var primary = theme.primaryColor || '#6366f1';
+      var secondary = theme.secondaryColor || '#06b6d4';
+      var rad = (theme.borderRadius == null ? 14 : theme.borderRadius) + 'px';
+      el.textContent =
+        ':root { --bg: ' + bg + '; --text: ' + text + '; --primary: ' + primary + '; --secondary: ' + secondary + '; --border-radius: ' + rad + '; }\n' +
+        'body { background: ' + bg + ' !important; color: ' + text + ' !important; }\n' +
+        'h1, h2, h3, h4 { color: ' + text + '; }\n' +
+        '.kpb-btn-primary, button[type="submit"] { background: ' + primary + ' !important; color: #ffffff !important; border-radius: ' + rad + ' !important; }\n' +
+        '.kpb-skill-fill { background: linear-gradient(90deg, ' + primary + ', ' + secondary + ') !important; }\n' +
+        '.kpb-project-card, .kpb-service-card, .kpb-skill-item, .kpb-exp-item, .kpb-edu-item, .kpb-testimonial-card { border-radius: ' + rad + ' !important; }';
+    } else if (customEl) {
+      customEl.remove();
+    }
+
+    if (theme.animationStyle) {
+      var animEl = ensureStyleTag('builder-animation-style');
+      var kfMap = {
+        fade: 'from { opacity: 0; } to { opacity: 1; }',
+        slide: 'from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); }',
+        zoom: 'from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); }',
+        bounce: '0% { opacity: 0; transform: translateY(20px); } 65% { opacity: 1; transform: translateY(-4px); } 100% { opacity: 1; transform: translateY(0); }',
+        none: ''
+      };
+      var kf = kfMap[theme.animationStyle] || '';
+      animEl.textContent = kf
+        ? '@keyframes kpbReveal { ' + kf + ' } section, .kpb-project-card, .kpb-service-card { animation: kpbReveal 0.45s ease both; }'
+        : '';
+    }
+  }
+
+  function applyNavigation(nav) {
+    if (!nav) return;
+    var existing = document.getElementById('builder-nav-override');
+    if ((!nav.style || nav.style === 'default') && !nav.forceCustomColors) {
+      if (existing) existing.remove();
+      return;
+    }
+    var el = existing || ensureStyleTag('builder-nav-override');
+    var bgRgba = hexToRgba(nav.bgColor || '#0f172a', nav.opacity);
+    var txt = nav.textColor || '#ffffff';
+    var blur = nav.blur !== false
+      ? 'backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important;'
+      : 'backdrop-filter: none !important;';
+
+    var layout = '';
+    if (nav.style === 'fixed-transparent' || nav.style === 'fixed-solid') {
+      layout = 'nav[data-element="nav"] { position: sticky !important; top: 0 !important; width: 100% !important; z-index: 1000 !important; }';
+    } else if (nav.style === 'centered') {
+      layout = 'nav[data-element="nav"] .nav-container { justify-content: center !important; gap: 2rem !important; flex-wrap: wrap !important; }';
+    } else if (nav.style === 'minimal') {
+      layout = 'nav[data-element="nav"] { background: transparent !important; border-bottom: 1px solid rgba(128,128,128,0.18) !important; }';
+    }
+    var colors = (nav.style === 'minimal' && !nav.forceCustomColors)
+      ? 'nav[data-element="nav"] a { color: ' + txt + ' !important; }'
+      : 'nav[data-element="nav"] { background: ' + (nav.style === 'fixed-solid' ? (nav.bgColor || '#0f172a') : bgRgba) + ' !important; color: ' + txt + ' !important; ' + blur + ' } nav[data-element="nav"] a, nav[data-element="nav"] .logo { color: ' + txt + ' !important; }';
+
+    el.textContent = layout + '\n' + colors;
+  }
+
+  function applySectionsAndOrder(state) {
+    var container = document.querySelector('[data-sections-root]') || document.querySelector('main');
+    if (container && Array.isArray(state.sectionOrder)) {
+      state.sectionOrder.forEach(function(secId) {
+        var el = container.querySelector('[data-section="' + secId + '"]');
+        if (el && el.parentNode === container) {
+          container.appendChild(el);
+        }
+      });
+    }
+
+    var lockedMap = state.lockedSections || {};
+    var navElLock = document.querySelector('nav[data-element="nav"]');
+    if (navElLock) navElLock.setAttribute('data-kpb-locked', lockedMap.nav ? 'true' : 'false');
+    var footElLock = document.querySelector('footer.site-footer');
+    if (footElLock) footElLock.setAttribute('data-kpb-locked', lockedMap.footer ? 'true' : 'false');
+
+    if (state.sections) {
+      Object.keys(state.sections).forEach(function(secId) {
+        var el = document.querySelector('[data-section="' + secId + '"]');
+        if (el) {
+          el.classList.toggle('builder-hidden', state.sections[secId].enabled === false);
+          el.setAttribute('data-kpb-locked', lockedMap[secId] ? 'true' : 'false');
+        }
+      });
+    }
+
+    var activePath = (document.activeElement && document.activeElement.getAttribute)
+      ? (document.activeElement.getAttribute('data-editable') || '')
+      : '';
+    if (Array.isArray(state.customSections) && activePath.indexOf('customSections.') !== 0) {
+      var activeIds = {};
+      state.customSections.forEach(function(cs, idx) {
+        if (!cs || !cs.id) return;
+        activeIds[cs.id] = true;
+        var sec = document.querySelector('[data-section="' + cs.id + '"]');
+        if (!sec) {
+          sec = document.createElement('section');
+          sec.id = cs.id;
+          sec.setAttribute('data-section', cs.id);
+          sec.setAttribute('data-custom-section', 'true');
+          var contactEl = document.querySelector('[data-section="contact"]');
+          if (contactEl && contactEl.parentNode) {
+            contactEl.parentNode.insertBefore(sec, contactEl);
+          } else if (container) {
+            container.appendChild(sec);
+          }
+        }
+        var layout = cs.layout || 'card';
+        var innerBody = '';
+        if (layout === 'embed') {
+          innerBody = '<div class="kpb-custom-card kpb-custom-layout-embed">' + String(cs.content || '') + '</div>';
+        } else if (layout === 'banner') {
+          innerBody = '<div class="kpb-custom-layout-banner"><p style="white-space:pre-line;font-size:1.12rem;line-height:1.7;" data-editable="customSections.' + idx + '.content">' + esc(cs.content) + '</p></div>';
+        } else if (layout === 'columns') {
+          var parts = String(cs.content || '').split(/\n\n+/).filter(Boolean);
+          innerBody = '<div class="kpb-custom-card kpb-custom-layout-columns" data-editable="customSections.' + idx + '.content">' +
+            (parts.length ? parts.map(function(p) { return '<p style="line-height:1.7;">' + esc(p) + '</p>'; }).join('') : esc(cs.content)) +
+          '</div>';
+        } else {
+          var wrapCls = layout === 'split' && cs.image ? 'kpb-custom-card kpb-custom-layout-split' : 'kpb-custom-card';
+          innerBody = '<div class="' + wrapCls + '">' +
+            (cs.image ? '<div class="kpb-project-media" style="border-radius:12px;" data-photo-slot="customSections.' + idx + '.image"><img class="kpb-project-cover" src="' + esc(cs.image) + '" alt="' + esc(cs.title) + '"></div>' : '') +
+            '<p style="white-space:pre-line;line-height:1.75;" data-editable="customSections.' + idx + '.content">' + esc(cs.content) + '</p>' +
+          '</div>';
+        }
+        sec.innerHTML =
+          '<div class="kpb-custom-inner">' +
+            '<div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--primary,#6366f1);font-weight:700;margin-bottom:0.4rem;" data-editable="customSections.' + idx + '.eyebrow">' + esc(cs.eyebrow || 'Featured') + '</div>' +
+            '<h2 style="font-size:clamp(1.75rem,3vw,2.4rem);font-weight:700;margin-bottom:1.25rem;" data-editable="customSections.' + idx + '.title">' + esc(cs.title) + '</h2>' +
+            innerBody +
+          '</div>';
+        sec.classList.toggle('builder-hidden', cs.enabled === false);
+        sec.setAttribute('data-kpb-locked', lockedMap[cs.id] ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-custom-section="true"]').forEach(function(sec) {
+        if (!activeIds[sec.getAttribute('data-section')]) sec.remove();
+      });
+    }
+  }
+
+  function findTargetElement(sectionId) {
+    if (!sectionId) return null;
+    if (sectionId === 'nav') return document.querySelector('nav[data-element="nav"]');
+    if (sectionId === 'footer') return document.querySelector('footer.site-footer');
+    return document.querySelector('[data-section="' + sectionId + '"]');
+  }
+
+  function setSelectedVisual(sectionId, photoSlot, shouldScroll) {
+    selectedSectionId = sectionId || null;
+    selectedPhotoSlot = photoSlot || null;
+
+    document.querySelectorAll('.kpb-selected').forEach(function(node) {
+      node.classList.remove('kpb-selected');
+    });
+    document.querySelectorAll('.kpb-selected-badge, .kpb-float-bar').forEach(function(node) {
+      node.remove();
+    });
+
+    if (!editMode || window.parent === window) return;
+
+    var secEl = findTargetElement(selectedSectionId);
+    if (secEl) {
+      secEl.classList.add('kpb-selected');
+      var isLocked = secEl.getAttribute('data-kpb-locked') === 'true';
+      var isHidden = secEl.classList.contains('builder-hidden');
+      var isReorderable = selectedSectionId !== 'nav' && selectedSectionId !== 'footer';
+
+      var badge = document.createElement('span');
+      badge.className = 'kpb-selected-badge';
+      badge.textContent = (isLocked ? 'Locked: ' : 'Selected: ') + selectedSectionId;
+      secEl.appendChild(badge);
+
+      var bar = document.createElement('div');
+      bar.className = 'kpb-float-bar';
+      var btns = [];
+      if (isReorderable) {
+        btns.push({ action: 'move-up', label: '↑ Up', title: 'Move section up' });
+        btns.push({ action: 'move-down', label: '↓ Down', title: 'Move section down' });
+        btns.push({ action: 'toggle-hide', label: isHidden ? 'Show' : 'Hide', title: 'Toggle section visibility' });
+        btns.push({ action: 'duplicate', label: 'Duplicate', title: 'Duplicate section as editable block' });
+      }
+      btns.push({ action: 'toggle-lock', label: isLocked ? 'Unlock' : 'Lock', title: isLocked ? 'Unlock section' : 'Lock section' });
+      btns.push({ action: 'inspect', label: 'Design', title: 'Open Inspector' });
+
+      btns.forEach(function(b) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-float-action', b.action);
+        btn.title = b.title;
+        btn.textContent = b.label;
+        btn.addEventListener('click', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.parent.postMessage({
+            type: 'builder-action',
+            action: b.action,
+            sectionId: selectedSectionId
+          }, '*');
+        });
+        bar.appendChild(btn);
+      });
+      secEl.appendChild(bar);
+    }
+
+    var photoEl = null;
+    if (selectedPhotoSlot) {
+      photoEl = document.querySelector('[data-photo-slot="' + selectedPhotoSlot + '"]');
+      if (photoEl) {
+        photoEl.classList.add('kpb-selected');
+      }
+    }
+
+    if (shouldScroll && (photoEl || secEl)) {
+      (photoEl || secEl).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function applyDirectEditOverlays() {
+    if (window.parent === window) return;
+    document.body.dataset.kpbEditMode = editMode ? 'true' : 'false';
+
+    var overlayStyle = ensureStyleTag('builder-edit-overlays');
+    if (!editMode) {
+      overlayStyle.textContent = '';
+      document.querySelectorAll('[contenteditable]').forEach(function(el) {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      });
+      document.querySelectorAll('.kpb-photo-edit-btn, .kpb-sec-pill, .kpb-selected-badge, .kpb-float-bar').forEach(function(el) {
+        el.remove();
+      });
+      document.querySelectorAll('.kpb-selected').forEach(function(el) {
+        el.classList.remove('kpb-selected');
+      });
+      return;
+    }
+
+    overlayStyle.textContent =
+      '[data-editable]:hover { outline: 1.5px dashed rgba(6, 182, 212, 0.78); outline-offset: 3px; border-radius: 4px; cursor: text; }\n' +
+      '[data-editable]:focus { outline: 2px solid #06b6d4; outline-offset: 3px; border-radius: 4px; background: rgba(6, 182, 212, 0.08); }\n' +
+      '[data-section], nav[data-element="nav"], footer.site-footer { position: relative; cursor: pointer; }\n' +
+      '[data-section]:hover, nav[data-element="nav"]:hover, footer.site-footer:hover { outline: 1.5px dashed rgba(139, 92, 246, 0.52); outline-offset: -2px; }\n' +
+      '[data-kpb-locked="true"] { outline: 1.5px dashed rgba(245, 158, 11, 0.55) !important; outline-offset: -2px; }\n' +
+      '[data-kpb-locked="true"] [data-editable] { cursor: not-allowed !important; }\n' +
+      '.kpb-selected { outline: 2px solid #06b6d4 !important; outline-offset: -2px; }\n' +
+      '[data-photo-slot].kpb-selected { outline: 2.5px solid #06b6d4 !important; outline-offset: 2px; }\n' +
+      '.kpb-selected-badge { position: absolute; top: 8px; left: 10px; z-index: 620; padding: 3px 9px; border-radius: 999px; background: #06b6d4; color: #042f49; font-family: Inter, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }\n' +
+      '.kpb-float-bar { position: absolute; top: 8px; right: 12px; z-index: 635; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(15, 17, 25, 0.94); border: 1px solid rgba(6, 182, 212, 0.65); box-shadow: 0 10px 26px rgba(0,0,0,0.48); font-family: Inter, sans-serif; }\n' +
+      '.kpb-float-bar button { border: none; background: rgba(255,255,255,0.08); color: #f8fafc; font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; line-height: 1.2; white-space: nowrap; }\n' +
+      '.kpb-float-bar button:hover { background: #06b6d4; color: #082f49; }\n' +
+      '.kpb-sec-pill { position: absolute; top: 10px; right: 12px; z-index: 600; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(20, 22, 32, 0.92); color: #f3f4f8; border: 1px solid rgba(139, 92, 246, 0.55); font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; opacity: 0; transition: opacity 0.15s; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }\n' +
+      '.kpb-selected > .kpb-sec-pill { display: none !important; }\n' +
+      '[data-section]:hover > .kpb-sec-pill, nav[data-element="nav"]:hover > .kpb-sec-pill, footer.site-footer:hover > .kpb-sec-pill { opacity: 1; }\n' +
+      '[data-photo-slot] { position: relative; cursor: pointer; }\n' +
+      '.kpb-photo-edit-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 610; padding: 8px 14px; border-radius: 999px; background: rgba(15, 17, 25, 0.9); color: #ffffff; border: 1.5px solid #06b6d4; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; opacity: 0; transition: opacity 0.16s, transform 0.16s; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }\n' +
+      '[data-photo-slot]:hover .kpb-photo-edit-btn { opacity: 1; }\n' +
+      '.kpb-photo-edit-btn:hover { background: #06b6d4; color: #082f49; }';
+
+    document.querySelectorAll('[data-editable]').forEach(function(el) {
+      if (el.closest('[data-kpb-locked="true"]')) {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      } else {
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+      }
+    });
+
+    document.querySelectorAll('[data-photo-slot]').forEach(function(wrap) {
+      if (wrap.querySelector('.kpb-photo-edit-btn')) return;
+      var slot = wrap.getAttribute('data-photo-slot');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kpb-photo-edit-btn';
+      btn.textContent = 'Change Photo';
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var hostSec = wrap.closest('[data-section]');
+        if ((hostSec && hostSec.getAttribute('data-kpb-locked') === 'true') || wrap.closest('[data-kpb-locked="true"]')) {
+          var lockedHostId = hostSec ? hostSec.getAttribute('data-section') : null;
+          setSelectedVisual(lockedHostId, slot, false);
+          window.parent.postMessage({
+            type: 'builder-inspect',
+            target: { kind: 'section', sectionId: lockedHostId, fieldPath: null }
+          }, '*');
+          return;
+        }
+        var hostId = hostSec ? hostSec.getAttribute('data-section') : null;
+        setSelectedVisual(hostId, slot, false);
+        window.parent.postMessage({ type: 'builder-request-photo', slot: slot }, '*');
+      });
+      wrap.appendChild(btn);
+    });
+
+    document.querySelectorAll('[data-section]').forEach(function(sec) {
+      if (sec.querySelector(':scope > .kpb-sec-pill')) return;
+      var secId = sec.getAttribute('data-section');
+      var pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'kpb-sec-pill';
+      pill.textContent = 'Design ' + secId;
+      pill.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setSelectedVisual(secId, null, false);
+        window.parent.postMessage({
+          type: 'builder-inspect',
+          target: { kind: 'section', sectionId: secId, fieldPath: null }
+        }, '*');
+      });
+      sec.appendChild(pill);
+    });
+
+    if (selectedSectionId || selectedPhotoSlot) {
+      setSelectedVisual(selectedSectionId, selectedPhotoSlot, false);
+    }
+  }
+
+  var inlineTimer = null;
+  document.addEventListener('input', function(e) {
+    if (!editMode || window.parent === window) return;
+    var el = e.target.closest('[data-editable]');
+    if (!el || el.closest('[data-kpb-locked="true"]')) return;
+    var pathStr = el.getAttribute('data-editable');
+    if (!pathStr) return;
+    var val = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') ? el.value : el.textContent;
+    clearTimeout(inlineTimer);
+    inlineTimer = setTimeout(function() {
+      window.parent.postMessage({ type: 'builder-inline-edit', path: pathStr, value: val }, '*');
+    }, 120);
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!editMode || window.parent === window) return;
+    if (e.target.closest('#kpbLightbox, .kpb-photo-edit-btn, .kpb-sec-pill, .kpb-float-bar')) return;
+
+    var clickedAnchor = e.target.closest('a');
+    if (clickedAnchor) {
+      e.preventDefault();
+    }
+
+    var editableEl = e.target.closest('[data-editable]');
+    var fieldPath = editableEl ? editableEl.getAttribute('data-editable') : null;
+
+    var photoEl = e.target.closest('[data-photo-slot]');
+    if (photoEl) {
+      var slot = photoEl.getAttribute('data-photo-slot');
+      var hostSec = photoEl.closest('[data-section]');
+      var hostId = hostSec ? hostSec.getAttribute('data-section') : null;
+      setSelectedVisual(hostId, slot, false);
+      window.parent.postMessage({
+        type: 'builder-inspect',
+        target: { kind: 'photo', slot: slot, sectionId: hostId, fieldPath: fieldPath }
+      }, '*');
+      return;
+    }
+
+    var navEl = e.target.closest('nav[data-element="nav"]');
+    if (navEl) {
+      setSelectedVisual('nav', null, false);
+      window.parent.postMessage({
+        type: 'builder-inspect',
+        target: { kind: 'nav', sectionId: 'nav', fieldPath: fieldPath }
+      }, '*');
+      return;
+    }
+
+    var footerEl = e.target.closest('footer.site-footer');
+    if (footerEl) {
+      setSelectedVisual('footer', null, false);
+      window.parent.postMessage({
+        type: 'builder-inspect',
+        target: { kind: 'footer', sectionId: 'footer', fieldPath: fieldPath }
+      }, '*');
+      return;
+    }
+
+    var secEl = e.target.closest('[data-section]');
+    if (secEl) {
+      var secId = secEl.getAttribute('data-section');
+      setSelectedVisual(secId, null, false);
+      window.parent.postMessage({
+        type: 'builder-inspect',
+        target: { kind: 'section', sectionId: secId, fieldPath: fieldPath }
+      }, '*');
+    }
+  });
+
+  var api = {
+    hydrateAll: function(state) {
+      if (!state) return;
+      if (state.theme) applyTheme(state.theme);
+      if (state.navigation) applyNavigation(state.navigation);
+      renderDynamicLists(state);
+      syncSimpleEditableFields(state);
+      applyPhotoConfig(state.photo);
+      applySectionsAndOrder(state);
+      applyBuilderEngine(state.builder, state);
+      applySectionStyles(state.sectionStyles);
+      applyDirectEditOverlays();
+    },
+    setEditMode: function(enabled) {
+      editMode = Boolean(enabled);
+      applyDirectEditOverlays();
+    }
+  };
+
+  window.builderAPI = api;
+
+  window.addEventListener('message', function(event) {
+    var msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'builder-ping') {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'builder-ready' }, '*');
+      }
+    } else if (msg.type === 'builder-hydrate') {
+      if (typeof msg.editMode === 'boolean') editMode = msg.editMode;
+      api.hydrateAll(msg.state);
+    } else if (msg.type === 'builder-set-mode') {
+      api.setEditMode(msg.editMode);
+    } else if (msg.type === 'builder-highlight-section') {
+      setSelectedVisual(msg.sectionId || null, null, Boolean(msg.scroll));
+    }
+  });
+
+  function boot() {
+    applyDirectEditOverlays();
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'builder-ready' }, '*');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

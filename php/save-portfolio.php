@@ -10,19 +10,19 @@ $dataDir = '../data/';
 
 // Create directories if they don't exist
 if (!file_exists($uploadDir)) {
-    mkdir($uploadDir, 0777, true);
+    mkdir($uploadDir, 0755, true);
 }
 if (!file_exists($dataDir)) {
-    mkdir($dataDir, 0777, true);
+    mkdir($dataDir, 0755, true);
 }
 
 // Get the portfolio data
 $portfolioData = isset($_POST['portfolioData']) ? $_POST['portfolioData'] : null;
 
-if (!$portfolioData) {
+if (!$portfolioData || strlen($portfolioData) > 5 * 1024 * 1024) {
     echo json_encode([
         'success' => false,
-        'message' => 'No portfolio data provided'
+        'message' => 'No valid portfolio data provided'
     ]);
     exit;
 }

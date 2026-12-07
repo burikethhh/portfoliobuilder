@@ -1,0 +1,27 @@
+{
+  "name": "keth-portfolio-builder",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keth's Portfolio Builder — Free Canva-style Dark Studio with 76 unique templates and DIY Builder Engine.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:client": "vite",
+    "dev:server": "node server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "docker:up": "node scripts/docker-up.mjs",
+    "docker:tunnel": "node scripts/docker-up.mjs --tunnel",
+    "build:templates": "node scripts/build-templates.mjs",
+    "validate:templates": "node scripts/validate-templates.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
