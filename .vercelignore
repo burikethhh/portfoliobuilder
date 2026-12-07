@@ -13,6 +13,7 @@
 /.env
 /.env.*
 /Dockerfile
+/Dockerfile.tunnel
 /.dockerignore
 /docker-compose.yml
 *.bak

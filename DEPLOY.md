@@ -21,16 +21,15 @@ Verify health on the mapped port shown in the output (default `3001`, or `3002`+
 curl http://localhost:3001/api/health
 ```
 
-### Expose an HTTPS URL for Vercel (Free Cloudflare Tunnel)
+### Expose an HTTPS URL for Vercel (Cloudflare Tunnel via `Dockerfile.tunnel`)
 
-Browsers block HTTPS pages (Vercel) from calling `http://localhost` or plain `http://` IPs across networks. Start the optional `tunnel` profile (with adaptive host port selection) to get a free HTTPS URL pointing to your container:
+Browsers block HTTPS pages (`https://portfolio.keth.website`) from calling `http://localhost` or plain `http://` IPs across networks. Start the stack with the Alpine-based `tunnel` service (built from `Dockerfile.tunnel`):
 
 ```powershell
 npm run docker:tunnel
-docker logs keth-portfolio-tunnel
 ```
 
-Look for a line containing `https://<random>.trycloudflare.com` in the logs. That is your public backend URL while your laptop is online.
+When `./data/cloudflared/config.yml` and `./data/cloudflared/credentials.json` exist (configured for **`https://portfolio-api.keth.website`**), `npm run docker:up` automatically starts both `keth-portfolio-api` and `keth-portfolio-tunnel` (pass `-- --no-tunnel` to start only `api`). Otherwise, `tunnel` falls back to `CLOUDFLARE_TUNNEL_TOKEN` or a quick `trycloudflare.com` URL (`docker logs keth-portfolio-tunnel`).
 
 ---
 
@@ -41,39 +40,33 @@ Look for a line containing `https://<random>.trycloudflare.com` in the logs. Tha
    - **Build Command**: `npm run build:templates && npm run build`
    - **Output Directory**: `dist`
    - **Root Redirect**: `/` → `/getting-started.html`
-3. In **Vercel Project Settings → Environment Variables**, add:
-   - `VITE_API_BASE_URL` = `https://<your-tunnel-domain>.trycloudflare.com` (no trailing slash)
+3. In **Vercel Project Settings → Environment Variables**, set:
+   - `VITE_API_BASE_URL` = `https://portfolio-api.keth.website` (no trailing slash)
 4. Trigger a redeploy on Vercel so Vite bakes `VITE_API_BASE_URL` into the static bundle.
 
-*(Note: If you leave `VITE_API_BASE_URL` empty on Vercel, everything except Cloud Save/Load still works 100% client-side with `localStorage` autosave and ZIP/HTML/PHP export.)*
+*(Note: If you leave `VITE_API_BASE_URL` empty on Vercel, everything except Cloud Save/Load and live remote telemetry still works 100% client-side with `localStorage` autosave and ZIP/HTML/PHP export.)*
 
 ---
 
 ## 3. Lock Down CORS Once Live
 
-Copy `.env.example` to `.env` on your laptop and set your exact Vercel domain(s):
+Copy `.env.example` to `.env` on your laptop and set your exact Vercel domain(s) (Compose defaults `CORS_ORIGINS` to `https://portfolio.keth.website,https://*.vercel.app,http://localhost:*,http://127.0.0.1:*`):
 
 ```env
 PORT=3001
-CORS_ORIGINS=https://your-project.vercel.app,https://*.vercel.app,http://localhost:5173
+CORS_ORIGINS=https://portfolio.keth.website,https://*.vercel.app,http://localhost:5173
 ```
 
-Restart the API container to apply:
+Restart the stack to apply:
 
 ```powershell
-docker compose up -d
+npm run docker:up
 ```
 
 ---
 
-## 4. Optional: Keep a Permanent Tunnel URL Across Restarts
+## 4. Keep a Permanent Tunnel URL Across Restarts
 
-Quick `trycloudflare.com` URLs change each time the tunnel container is recreated. For a permanent free subdomain/hostname:
-
-1. Create a free tunnel in the **Cloudflare Zero Trust → Networks → Tunnels** dashboard pointing HTTP traffic to `http://api:3001`.
-2. Add `CLOUDFLARE_TUNNEL_TOKEN=...` to `.env`.
-3. In `docker-compose.yml`, change the `tunnel` service's `command:` line to:
-   ```yaml
-   command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
-   ```
-4. Recreate the stack: `docker compose --profile tunnel up -d`.
+1. `Dockerfile.tunnel` checks `/etc/cloudflared/config.yml` (mounted read-only from gitignored `./data/cloudflared`) first, routing **`https://portfolio-api.keth.website`** -> `http://api:3001`.
+2. Alternatively, set `CLOUDFLARE_TUNNEL_TOKEN=...` in `.env` and remove `./data/cloudflared/config.yml` to authenticate via a Zero Trust token.
+3. Run `npm run docker:tunnel` (or `npm run docker:up` once `config.yml` is present) to bring up both containers cleanly.

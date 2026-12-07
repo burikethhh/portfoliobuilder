@@ -1,0 +1,18 @@
+FROM alpine:latest
+
+RUN apk add --no-cache ca-certificates \
+  && wget -qO /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+  && chmod +x /usr/local/bin/cloudflared \
+  && printf '%s\n' \
+    '#!/bin/sh' \
+    'set -e' \
+    'if [ -f /etc/cloudflared/config.yml ]; then' \
+    '  exec /usr/local/bin/cloudflared tunnel --no-autoupdate --config /etc/cloudflared/config.yml run' \
+    'elif [ -n "${CLOUDFLARE_TUNNEL_TOKEN:-}" ]; then' \
+    '  exec /usr/local/bin/cloudflared tunnel --no-autoupdate run --token "${CLOUDFLARE_TUNNEL_TOKEN}"' \
+    'else' \
+    '  exec /usr/local/bin/cloudflared tunnel --no-autoupdate --url http://api:3001' \
+    'fi' > /usr/local/bin/start-tunnel.sh \
+  && chmod +x /usr/local/bin/start-tunnel.sh
+
+CMD ["/usr/local/bin/start-tunnel.sh"]

@@ -8,20 +8,24 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://portfolio.keth.website,https://*.vercel.app,http://localhost:*,http://127.0.0.1:*}
+      ADMIN_STATS_KEY: ${ADMIN_STATS_KEY:-}
     volumes:
       - ./data:/app/data
       - ./uploads:/app/uploads
 
-  # Optional free HTTPS tunnel so your Vercel HTTPS frontend can reach your laptop Docker backend.
-  # Start with: docker compose --profile tunnel up -d
-  # For a permanent hostname, replace the command below with:
-  #   command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+  # Permanent or quick HTTPS Cloudflare Tunnel so https://portfolio.keth.website can reach the laptop Docker API.
   tunnel:
-    image: cloudflare/cloudflared:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.tunnel
+    image: portfoliobuilder-tunnel:latest
     container_name: keth-portfolio-tunnel
     profiles: ["tunnel"]
     restart: unless-stopped
     depends_on:
       - api
-    command: tunnel --no-autoupdate --url http://api:3001
+    environment:
+      CLOUDFLARE_TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    volumes:
+      - ./data/cloudflared:/etc/cloudflared:ro
