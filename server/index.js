@@ -296,6 +296,17 @@ export function createApp() {
     app.get('/', (_req, res) => {
       res.sendFile(path.join(distDir, 'getting-started.html'));
     });
+  } else {
+    app.get('/', (req, res) => {
+      if (isAuthorizedStatsViewer(req) && !String(process.env.ADMIN_STATS_KEY || '').trim()) {
+        return res.redirect(302, '/admin/stats');
+      }
+      return res.json({
+        ok: true,
+        service: 'keth-portfolio-builder-api',
+        app: 'https://portfolio.keth.website'
+      });
+    });
   }
 
   return app;
